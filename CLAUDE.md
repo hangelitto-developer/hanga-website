@@ -51,6 +51,6 @@
 
 ## 다음 할 일 (대표와 한 단계씩 컨펌하며 진행)
 1. ~~사업 분야 페이지 5개~~ (완료, 문구 대표 확인 필요)
-2. 상담 양식 연결: 코드 완료(`functions/api/inquiry.js`, Supabase 저장 + Resend 메일 알림 + `AUTO_REPLY=1`이면 고객 접수 메일, 첨부는 Storage 비공개 버킷 `inquiry-files`). 실제 Supabase·Resend 계정 연결과 실환경 시험은 아직. 설정 순서는 README.md.
+2. 상담 양식 연결: 코드 완료(`functions/api/inquiry.js`, Supabase 저장 + Resend 메일 알림 + `AUTO_REPLY=1`이면 고객 접수 메일, 첨부는 Storage 비공개 버킷 `inquiry-files`). Supabase: 서울(ap-northeast-2) 프로젝트 `hanga-website`에 표·RLS·버킷 적용 완료(2026-12-20). 처음 만든 아일랜드 프로젝트는 쓰지 않음(대표가 대시보드에서 삭제). Resend 계정, Cloudflare 환경변수, 실환경 시험은 아직. 설정 순서는 README.md.
 3. ~~GitHub 저장소~~ 완료: `hangelitto-developer/hanga-website` (**public**, 기본 브랜치 main) → Cloudflare Pages 연결(빌드 없음, 출력 폴더 루트) → `*.pages.dev`에서 확인 → 도메인 연결.
 - 참고: Supabase 무료 플랜은 활동이 적으면 일주일 뒤 일시정지될 수 있음. 메일 알림을 함께 보내 문의 유실을 막을 것.
