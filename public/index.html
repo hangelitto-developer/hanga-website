@@ -72,7 +72,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 
 <style>
 .hero{position:relative;min-height:min(78vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:repeating-linear-gradient(120deg,#ffffff06 0 2px,transparent 2px 16px),radial-gradient(120% 90% at 70% 40%,#5a4a3e,#2a2420 55%,#141210)}
-.hero::before{content:"";position:absolute;inset:0;background:#0000006b}
+.hero::before{content:"";position:absolute;inset:0;background:#0000006b;z-index:1}
 .hero .w{position:relative;z-index:2;width:100%;padding-block:64px}
 .ctr{text-align:center}
 .hero h1{font-size:clamp(34px,5.8vw,74px);line-height:1.12;font-weight:800;letter-spacing:-.025em;margin:0 auto;max-width:15em}
@@ -121,6 +121,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .bc{background:#fff;color:#1a1a1a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:210px}
 .bc:last-child{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
 .bc .p{position:relative;background:repeating-linear-gradient(135deg,#00000008 0 2px,transparent 2px 12px),#e9ecef}
+.bc .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .bc .p i{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-style:normal;color:#6b737b}
 .bc div+div{padding:24px 24px 22px;display:flex;flex-direction:column;justify-content:center}
 .bc em{font-style:normal;font:800 13px/1 Inter,sans-serif;color:var(--acc)}
@@ -366,8 +367,10 @@ function foot(d){return `<footer class="ft"><div class="w"><div class="fa">${LOG
 <div class="fc"><div><em>${d.f[0]}</em><span>HANGA TRADING</span></div><div><em>${d.f[1]}</em><span>青岛韩嘉行国际贸易有限公司</span></div><div><em>${d.f[2]}</em><span class="ad">${d.addr}</span></div></div>
 <div class="fc"><div><em>Korea</em><span>+82 10-2330-6183</span></div><div><em>E-mail</em><span>hangelita@hanmail.net</span></div><div><em>WeChat</em><span>hangelita88</span></div></div></div>
 <div class="w fb">© 2026 HANGA TRADING · ${d.ceo}</div></footer>`}
+// 메인 사진: HERO = 첫 화면 배경(1920×1080), BIMG = 5대 사업 카드(순서는 SL과 같음). 비어 있으면 회색 빈칸.
+const HERO="",BIMG=["","","","",""];
 function hero(d,v){
-  const ph=`<span class="phl">${d.ph}</span>`;
+  const ph=HERO?`<img class="hbg" src="img/${HERO}" alt="">`:`<span class="phl">${d.ph}</span>`;
   if(v===0)return `<section class="hero">${ph}<div class="w ctr"><h1>${d.h1}</h1><p>${d.desc}</p><div class="bts"><a class="vm" href="#">${d.vm}</a></div></div></section>`;
   if(v===1)return `<section class="hero">${ph}<div class="w ctr"><div class="tg2">FOOD · EQUIPMENT · GLOBAL SOURCING</div><h1>${d.h1}</h1><p>${d.slides[0][1]}</p><div class="bts"><a class="vm f" href="#contact">${d.ask}</a><a class="vm" href="#about">${d.vm}</a></div></div></section>`;
   if(v===2)return `<section class="hero" style="min-height:min(82vh,800px)">${ph}<div class="w lft"><div class="kick">${d.kick}</div><h1 style="max-width:13em">${d.h1}</h1><p>${d.desc}</p><div class="bts"><a class="vm f" href="#contact">${d.ask}</a><a class="vm" href="#">${d.vm}</a></div></div></section>
@@ -375,7 +378,7 @@ function hero(d,v){
   if(v===3)return `<section class="hero">${ph}<div class="w ctr"><div class="sl" id="sl">${d.slides.map((s,i)=>`<div class="${i?"":"on"}"><h1>${s[0]}</h1><p>${s[1]}</p></div>`).join("")}</div><div class="bts"><a class="vm" href="#">${d.vm}</a></div><div class="dots">${d.slides.map((s,i)=>`<button type="button" data-s="${i}" aria-label="${i+1}" aria-current="${!i}"></button>`).join("")}</div></div></section>`;
   return `<section class="hero"><div class="out" aria-hidden="true">HANGA</div>${ph}<div class="w ctr"><div class="yb"><b>30</b><span>${d.yrs}</span></div><h1>${d.h1}</h1><p>${d.desc}</p><div class="bts"><a class="vm" href="#">${d.vm}</a></div></div></section>`;
 }
-function biz(d,l){return `<section class="biz"><div class="w"><div class="t"><small>${d.bizK}</small><h2>${d.bizH}</h2></div><div class="bg">${d.cats.map((c,i)=>`<a class="bc" href="#${SL[i]}"><div class="p"><i>${d.pp}</i></div><div><em>0${i+1}</em><h3>${c[0]}</h3>${l==="en"?"":`<span class="en">${EN[i]}</span>`}<ul>${c[1].map(x=>`<li>${x}</li>`).join("")}</ul></div></a>`).join("")}</div></div></section>`}
+function biz(d,l){return `<section class="biz"><div class="w"><div class="t"><small>${d.bizK}</small><h2>${d.bizH}</h2></div><div class="bg">${d.cats.map((c,i)=>`<a class="bc" href="#${SL[i]}"><div class="p">${BIMG[i]?`<img src="img/${BIMG[i]}" alt="" loading="lazy">`:`<i>${d.pp}</i>`}</div><div><em>0${i+1}</em><h3>${c[0]}</h3>${l==="en"?"":`<span class="en">${EN[i]}</span>`}<ul>${c[1].map(x=>`<li>${x}</li>`).join("")}</ul></div></a>`).join("")}</div></div></section>`}
 function about(d){const a=d.ab;return `<section class="ab2"><div class="w"><div class="ai">${LOGO(34)}</div><h2>${a.h}</h2><p class="abt">${a.p}</p>
 <a class="ov" href="#about"><span class="phl">${a.ph}</span><div><small>COMPANY OVERVIEW</small><b>${a.ovt}</b><span class="vm">${a.more}</span></div></a></div></section>`}
 function proc(d){const p=d.pr;return `<section class="pr"><div class="w"><div class="t"><span class="kk">CONSULTING PROCESS</span><h2>${p.h}</h2><p>${p.p}</p></div><ol class="st">${p.s.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div></section>`}
