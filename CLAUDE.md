@@ -52,7 +52,8 @@
 
 ## 다음 할 일 (대표와 한 단계씩 컨펌하며 진행)
 1. ~~사업 분야 페이지 5개~~ (완료, 문구 대표 확인 필요)
-2. 상담 양식 연결: 코드 완료(`src/inquiry.js`, Supabase 저장 + Resend 메일 알림 + `AUTO_REPLY=1`이면 고객 접수 메일, 첨부는 Storage 비공개 버킷 `inquiry-files`). Supabase: 서울(ap-northeast-2) 프로젝트 `hanga-website`에 표·RLS·버킷 적용 완료(2026-12-20). 처음 만든 아일랜드 프로젝트는 쓰지 않음(대표가 대시보드에서 삭제). Resend 계정, Cloudflare 환경변수, 실환경 시험은 아직. 설정 순서는 README.md.
-3. ~~GitHub 저장소~~ 완료: `hangelitto-developer/hanga-website` (**public**, 기본 브랜치 main) → Cloudflare Workers 프로젝트 `hanga-website` 대표가 생성·GitHub 연결함(첫 빌드는 Pages용 구조라 실패, Workers 구조로 바꿔 다시 올림) → 환경변수 입력 → `*.workers.dev`에서 시험 → 도메인 연결.
+2. 상담 양식 연결: 코드 완료(`src/inquiry.js`, Supabase 저장 + Resend 메일 알림 + `AUTO_REPLY=1`이면 고객 접수 메일, 첨부는 Storage 비공개 버킷 `inquiry-files`). Supabase: 서울(ap-northeast-2) 프로젝트 `hanga-website`에 표·RLS·버킷 적용 완료(2026-12-20). 처음 만든 아일랜드 프로젝트는 쓰지 않음(대표가 대시보드에서 삭제). Cloudflare Worker에 `SUPABASE_URL`·`SUPABASE_SERVICE_ROLE_KEY`(둘 다 Secret) 들어감. 2026-12-20 workers.dev에서 실제 문의 저장 성공 확인(시험 행은 삭제). 남은 것: Resend 메일 알림(`RESEND_API_KEY`, `NOTIFY_TO`, `MAIL_FROM`), 첨부파일 실환경 시험. 설정 순서는 README.md.
+3. ~~GitHub 저장소~~ 완료: `hangelitto-developer/hanga-website` (**public**, 기본 브랜치 main) → Cloudflare Workers 프로젝트 `hanga-website` 대표가 생성·GitHub 연결함(첫 빌드는 Pages용 구조라 실패, Workers 구조로 바꿔 다시 올림) → 주소 https://hanga-website.hangelitto.workers.dev (`workers_dev: true`) → 도메인 연결.
+- Cloudflare·Supabase 커넥터 연결돼 있으면 설정 이름 확인·로그 확인은 Claude가 직접. 비밀 키 값은 대표가 대시보드에서 직접 입력(대표가 Variables and Secrets 화면에서 새 줄 추가를 헷갈려함: 기존 줄 수정 아님, Build 변수 칸 아님).
 - 도메인: hangatrading.com을 Cloudflare에 추가하는 중(네임서버는 아직 안 바꿈). Cloudflare 목록에 메일 기록 3개(MX smtp.google.com, SPF, DKIM google._domainkey) 있음 확인. 네임서버 바꾸기 전 DNSSEC 끄기 확인 필요. Squarespace A 4개·www CNAME은 사이트 연결 때 교체. 대표가 DNS 용어에 익숙하지 않으니 한 번에 한 단계만 안내할 것.
 - 참고: Supabase 무료 플랜은 활동이 적으면 일주일 뒤 일시정지될 수 있음. 메일 알림을 함께 보내 문의 유실을 막을 것.
