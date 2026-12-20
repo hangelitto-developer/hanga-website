@@ -62,3 +62,5 @@
 - Cloudflare·Supabase 커넥터 연결돼 있으면 설정 이름 확인·로그 확인은 Claude가 직접. 비밀 키 값은 대표가 대시보드에서 직접 입력(대표가 Variables and Secrets 화면에서 새 줄 추가를 헷갈려함: 기존 줄 수정 아님, Build 변수 칸 아님).
 - 도메인: hangatrading.com을 Cloudflare에 추가하는 중(네임서버는 아직 안 바꿈). Cloudflare 목록에 메일 기록 3개(MX smtp.google.com, SPF, DKIM google._domainkey) 있음 확인. Squarespace 원본과 Cloudflare의 MX·SPF·DKIM 값 전체 대조 완료(일치, DMARC는 양쪽 다 없음). 2026-12-20 Squarespace DNSSEC이 켜져 있어 대표가 **끔**(2026-12-20). 2026-12-21 이후 Squarespace '도메인 네임서버'에서 ajay.ns.cloudflare.com / keyla.ns.cloudflare.com 으로 변경. Cloudflare 영역 상태는 pending. Squarespace A 4개·www CNAME은 사이트 연결 때 교체. 대표가 DNS 용어에 익숙하지 않으니 한 번에 한 단계만 안내할 것.
 - 참고: Supabase 무료 플랜은 활동이 적으면 일주일 뒤 일시정지될 수 있음. 메일 알림을 함께 보내 문의 유실을 막을 것.
+
+- 2026-12-20 추가: 공장 기자재에 `버터플라이 밸브·밸브류`, `UV 살균기·자외선 살균 램프`(램프는 일본 브랜드 → 글자 가림) 품목, 그리고 `실험·품질관리 장비` 섹션(`biz[n].s={h,it}`, 미세저울)을 넣음. 사진: flowmeter.jpg(상표·자산 스티커 가림), valve.jpg(JMV 각인·로고·상자 글씨 가림), uv.jpg, balance.jpg(상표 가림, 배경 제거), filter.jpg(스트링 와운드+복합 부직포, 대표가 보낸 카탈로그·제조사 사진은 안 씀).
