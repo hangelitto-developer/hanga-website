@@ -9,9 +9,9 @@
 1. https://supabase.com 에서 새 프로젝트 만들기. Region은 **Northeast Asia (Seoul)**.
 2. 왼쪽 **SQL Editor** → `supabase/schema.sql` 내용을 붙여 넣고 **Run**.
    - `inquiries` 표와 첨부파일용 비공개 버킷 `inquiry-files`가 만들어집니다.
-3. **Project Settings → API** 에서 두 값을 적어 둡니다.
-   - Project URL (예: `https://abcd.supabase.co`)
-   - `service_role` 키 (secret). **절대 코드나 채팅에 붙여 넣지 말 것.** Cloudflare에만 넣습니다.
+3. 두 값을 확인해 둡니다.
+   - Project URL: **Project Settings → Data API** (예: `https://abcd.supabase.co`)
+   - 서버용 비밀 키: **Project Settings → API Keys** 의 **Secret key** (`sb_secret_...`). 예전 방식 `service_role` 키도 됩니다. **절대 코드나 채팅에 붙여 넣지 말 것.** Cloudflare에만 넣습니다.
 
 문의 확인: Supabase **Table Editor → inquiries**. 첨부는 **Storage → inquiry-files**.
 
@@ -31,7 +31,7 @@
 | 이름 | 값 | 비고 |
 |---|---|---|
 | `SUPABASE_URL` | Project URL | |
-| `SUPABASE_SERVICE_ROLE_KEY` | service_role 키 | Encrypt |
+| `SUPABASE_SERVICE_ROLE_KEY` | Secret key (`sb_secret_...`) 또는 service_role 키 | Encrypt |
 | `RESEND_API_KEY` | Resend 키 | Encrypt |
 | `NOTIFY_TO` | 알림 받을 주소 (쉼표로 여러 개) | |
 | `MAIL_FROM` | `한가트레이딩 <onboarding@resend.dev>` | 도메인 인증 후 바꾸기 |
