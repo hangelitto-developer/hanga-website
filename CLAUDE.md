@@ -23,7 +23,9 @@
 - 품목 설명 문구는 초안(대표 확인 전). 사양·수치 주장은 넣지 않았음.
 - 언어 3개: ko / zh(简体, `zh-CN`) / en. 문구는 스크립트 안 `T`, `X`, `Y`, `Z`, `CC` 객체에 언어별로 있음. 선택 언어는 localStorage `hanga-lang`.
 - 남아 있는 시안 시절 코드: 변형 `v`는 1(B 시안)로 고정. `hero()`의 다른 분기(v 0,2,3,4)와 관련 CSS는 정리해도 됨.
-- `window.claude?.hot`, `<meta name="claude:search">`는 claude.ai 미리보기용. 실제 사이트에선 무해하지만 정리해도 됨.
+- `window.claude?.hot`는 claude.ai 미리보기용 흔적(무해, 정리해도 됨). `claude:search` 메타는 삭제함.
+- 링크 미리보기: `<head>`의 og 태그 + `public/og.png`(1200×630), 탭 아이콘 `favicon.svg`·`apple-touch-icon.png`. **og:url·og:image가 workers.dev 주소라 도메인 연결 후 https://hangatrading.com 으로 바꿀 것.**
+- 통계: Cloudflare Web Analytics(쿠키 없음), 본문 끝 beacon 스크립트. 사이트 host는 workers.dev로 등록됨, 도메인 연결 후 Web Analytics에서 도메인 추가 필요할 수 있음. 해시 라우팅이라 페이지별 구분은 안 됨. GA4는 대표가 측정 ID 주면 추가(개인정보 문구에 통계 수집 한 줄 필요).
 
 ## 디자인 결정
 - 참고 사이트: RoboCook(robocookeng.imweb.me) 느낌을 대표가 가장 선호. 구성: 상단 색 띠 → 흰 헤더(로고·검색·아이콘) → 메뉴 줄 → 전체 화면 어두운 사진 히어로 + 큰 중앙 제목 + 테두리 버튼 → 짙은 바탕 사업 카드 → 가운데 정렬 소개 + 사진 배너 → 좌우 분할 CTA → 하단.
