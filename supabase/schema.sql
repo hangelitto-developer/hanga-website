@@ -25,3 +25,8 @@ alter table public.inquiries enable row level security;
 -- alter table public.inquiries add column if not exists inquiry_type text;
 -- alter table public.inquiries add column if not exists attachments text[];
 -- alter table public.inquiries add column if not exists product text;
+
+-- 첨부파일 보관용 비공개 버킷 (외부 공개 안 함, 서버 키로만 올리고 내려받음)
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('inquiry-files', 'inquiry-files', false, 10485760)
+on conflict (id) do nothing;

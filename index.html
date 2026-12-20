@@ -259,6 +259,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .fm summary{cursor:pointer;min-height:32px}
 .sb{width:100%;min-height:58px;border:0;background:var(--red);color:#fff;font-weight:800;font-size:18px}
 .sb:hover{background:#a82f26}
+.sb:disabled{opacity:.65;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .nt{font-size:13.5px;color:#777;margin:12px 0 0;text-align:center}
 .okb{text-align:center;padding:40px 10px}
 .okb b{display:block;font-size:24px;margin:16px 0 10px}
@@ -391,16 +393,17 @@ function contactPage(d){const c=d.C,f=c.f;const req=`<span class="rq">*</span>`;
 <div class="fd"><label class="l" for="tel">${f.ph}${req}</label><input type="tel" id="tel" autocomplete="tel"><div class="er" id="e-tel"></div></div>
 <div class="fd"><label class="l" for="em">${f.em}</label><input type="email" id="em" autocomplete="email"></div></div>
 <div class="fd" style="margin-bottom:22px"><label class="l" for="msg">${f.msg}${req}</label><textarea id="msg" placeholder="${f.msgp}"></textarea><div class="er" id="e-msg"></div></div>
-<label class="l" for="att">${f.file}</label><div class="fl2"><input type="file" id="att" multiple accept=".jpg,.jpeg,.png,.pdf,.xls,.xlsx,.csv"><span>${f.filep}</span></div>
+<label class="l" for="att">${f.file}</label><div class="fl2"><input type="file" id="att" multiple accept=".jpg,.jpeg,.png,.pdf,.xls,.xlsx,.csv"><span>${f.filep}</span></div><div class="er" id="e-att"></div>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" id="hpw" tabindex="-1" autocomplete="off"></label></div>
 <label class="ag"><input type="checkbox" id="agr"><span>${f.agree}${req}</span></label><details><summary>${f.pvs}</summary><p>${f.pv}</p></details><div class="er" id="e-agr" style="margin:-14px 0 16px 32px"></div>
-<button class="sb" type="submit">${f.send}</button><p class="nt">${f.note}</p></form>`}</div></div></section>`}
+<button class="sb" type="submit">${f.send}</button><div class="er" id="e-send" role="alert" style="text-align:center"></div><p class="nt">${f.note}</p></form>`}</div></div></section>`}
 const CC={
 ko:{menu:["회사 소개","자동화 설비","식품가공·포장설비","공장 기자재","식품공장 소모품","식품공장 컨설팅"],C:{btn:"상담 및 견적문의",h:"상담 및 견적문의",lead:"고객의 현장 고민,<br>한가트레이딩과 함께 해결하십시오.",p:["설비 도입, 공정 자동화, 생산성 향상, 원가절감, 기자재 및 소모품 구매 등 식품공장 운영과 관련된 다양한 문의를 환영합니다.","풍부한 식품 제조현장 경험과 글로벌 소싱 네트워크를 바탕으로 고객의 요구사항에 적합한 경쟁력 있는 솔루션을 제안해 드리겠습니다.","현재 사용 중인 설비의 사진, 제품 규격서 또는 개선하고자 하는 공정에 대한 자료를 함께 보내주시면 더욱 구체적인 상담이 가능합니다."],last:"작은 소모품 하나부터 생산라인 구축까지, 한가트레이딩이 함께하겠습니다.",direct:"바로 연락하기",copy:"이메일 주소 복사",copied:"복사했어요",wqr:"WeChat QR 코드 자리",types:["제품 및 설비 견적","공정개선 및 자동화 상담","공장 신설·증설 컨설팅","신규 제품 소싱 의뢰","기타 사업 및 제휴 문의"],
-f:{type:"문의 유형",cat:"관심 사업분야",sel:"선택해 주세요",etc:"기타",co:"회사명",nm:"담당자명",ph:"연락처",em:"이메일",msg:"상담 및 문의 내용",msgp:"필요한 제품과 수량, 현재 설비나 개선하고 싶은 공정을 적어 주세요.",file:"첨부파일",filep:"사진·도면·제품 사양서 (JPG, PNG, PDF, Excel)",agree:"개인정보 수집 및 이용에 동의합니다.",pvs:"내용 보기",pv:"수집 항목: 회사명, 담당자명, 연락처, 이메일, 문의 내용, 첨부파일<br>이용 목적: 상담 및 견적 회신<br>보유 기간: 회사 방침 확정 후 기재",send:"문의 보내기",req:"필수 항목입니다",agr:"개인정보 수집 및 이용에 동의해 주세요",note:"시안 단계라 아직 실제로 전송되지는 않습니다.",ok:"문의가 접수되었습니다",okp:"시안 화면입니다. 사이트가 연결되면 이 내용이 대표님 메일과 관리 목록으로 바로 전달됩니다.",again:"새 문의 작성"}}},
+f:{type:"문의 유형",cat:"관심 사업분야",sel:"선택해 주세요",etc:"기타",co:"회사명",nm:"담당자명",ph:"연락처",em:"이메일",msg:"상담 및 문의 내용",msgp:"필요한 제품과 수량, 현재 설비나 개선하고 싶은 공정을 적어 주세요.",file:"첨부파일",filep:"사진·도면·제품 사양서 (JPG, PNG, PDF, Excel)",agree:"개인정보 수집 및 이용에 동의합니다.",pvs:"내용 보기",pv:"수집 항목: 회사명, 담당자명, 연락처, 이메일, 문의 내용, 첨부파일<br>이용 목적: 상담 및 견적 회신<br>보유 기간: 회사 방침 확정 후 기재",send:"문의 보내기",req:"필수 항목입니다",agr:"개인정보 수집 및 이용에 동의해 주세요",note:"보통 1영업일 안에 연락드립니다.",sending:"보내는 중…",fail:"전송하지 못했습니다. 잠시 후 다시 시도하시거나 전화·이메일로 연락 주세요.",big:"첨부는 5개까지, 파일당 10MB까지 가능합니다.",ok:"문의가 접수되었습니다",okp:"내용을 확인한 뒤 담당자가 연락드리겠습니다.",again:"새 문의 작성"}}},
 zh:{menu:["关于我们","自动化设备","食品加工·包装设备","工厂材料与配件","食品工厂耗材","食品工厂咨询"],C:{btn:"咨询与询价",h:"咨询与询价",lead:"工厂现场的难题，<br>与韩嘉行一起解决。",p:["欢迎咨询设备引进、工艺自动化、提高生产效率、降低成本、采购工厂材料及耗材等与食品工厂运营相关的各类问题。","我们将凭借丰富的食品制造现场经验与全球采购网络，为客户提出符合需求、具有竞争力的解决方案。","如能同时提供现有设备照片、产品规格书或希望改善的工艺资料，我们可以给出更具体的方案。"],last:"从一件小耗材到整条生产线，韩嘉行与您同行。",direct:"直接联系",copy:"复制邮箱地址",copied:"已复制",wqr:"微信二维码位置",types:["产品及设备报价","工艺改善及自动化咨询","工厂新建·扩建咨询","新产品采购委托","其他业务及合作"],
-f:{type:"咨询类型",cat:"关注的业务领域",sel:"请选择",etc:"其他",co:"公司名称",nm:"联系人",ph:"联系电话",em:"邮箱",msg:"咨询内容",msgp:"请填写所需产品与数量、现有设备或希望改善的工艺。",file:"附件",filep:"照片·图纸·产品规格书（JPG、PNG、PDF、Excel）",agree:"同意收集和使用个人信息。",pvs:"查看内容",pv:"收集项目：公司名称、联系人、联系电话、邮箱、咨询内容、附件<br>使用目的：咨询与报价回复<br>保存期限：待公司政策确定后填写",send:"提交咨询",req:"此项为必填",agr:"请同意收集和使用个人信息",note:"目前为样稿，尚未实际发送。",ok:"咨询已提交",okp:"这是样稿页面。网站上线后，内容将直接发送到负责人邮箱与管理列表。",again:"填写新的咨询"}}},
+f:{type:"咨询类型",cat:"关注的业务领域",sel:"请选择",etc:"其他",co:"公司名称",nm:"联系人",ph:"联系电话",em:"邮箱",msg:"咨询内容",msgp:"请填写所需产品与数量、现有设备或希望改善的工艺。",file:"附件",filep:"照片·图纸·产品规格书（JPG、PNG、PDF、Excel）",agree:"同意收集和使用个人信息。",pvs:"查看内容",pv:"收集项目：公司名称、联系人、联系电话、邮箱、咨询内容、附件<br>使用目的：咨询与报价回复<br>保存期限：待公司政策确定后填写",send:"提交咨询",req:"此项为必填",agr:"请同意收集和使用个人信息",note:"通常在1个工作日内与您联系。",sending:"发送中…",fail:"发送失败。请稍后再试，或通过电话·邮箱联系我们。",big:"附件最多5个，每个不超过10MB。",ok:"咨询已提交",okp:"我们确认内容后将尽快与您联系。",again:"填写新的咨询"}}},
 en:{menu:["About Us","Automation & Robotics","Processing & Packaging","Factory Materials","Consumables","Consulting"],C:{btn:"Contact Us",h:"Consultation & Quotes",lead:"Bring us your factory's challenges.<br>We'll solve them together.",p:["We welcome any question about running a food factory: new equipment, process automation, productivity, cost reduction, or buying materials and consumables.","Drawing on deep food manufacturing experience and our global sourcing network, we'll propose a competitive solution that fits your needs.","Photos of your current equipment, product specifications or details of the process you want to improve help us give you a more specific answer."],last:"From a single consumable to a complete production line, Hanga Trading is with you.",direct:"Contact us directly",copy:"Copy email address",copied:"Copied",wqr:"WeChat QR code placeholder",types:["Product & equipment quote","Process improvement & automation","New plant & expansion consulting","New product sourcing","Other business & partnerships"],
-f:{type:"Inquiry type",cat:"Business area",sel:"Please select",etc:"Other",co:"Company",nm:"Contact name",ph:"Phone",em:"Email",msg:"Your inquiry",msgp:"Tell us the products and quantities you need, your current equipment, or the process you want to improve.",file:"Attachments",filep:"Photos · drawings · specs (JPG, PNG, PDF, Excel)",agree:"I agree to the collection and use of my personal information.",pvs:"Details",pv:"Collected: company, contact name, phone, email, inquiry, attachments<br>Purpose: replying to consultations and quotes<br>Retention: to be set by company policy",send:"Send inquiry",req:"Required",agr:"Please agree to the collection and use of personal information",note:"This is a draft page, so nothing is actually sent yet.",ok:"Inquiry received",okp:"This is a draft page. Once the site is connected, inquiries go straight to the owner's email and the admin list.",again:"Write a new inquiry"}}}};
+f:{type:"Inquiry type",cat:"Business area",sel:"Please select",etc:"Other",co:"Company",nm:"Contact name",ph:"Phone",em:"Email",msg:"Your inquiry",msgp:"Tell us the products and quantities you need, your current equipment, or the process you want to improve.",file:"Attachments",filep:"Photos · drawings · specs (JPG, PNG, PDF, Excel)",agree:"I agree to the collection and use of my personal information.",pvs:"Details",pv:"Collected: company, contact name, phone, email, inquiry, attachments<br>Purpose: replying to consultations and quotes<br>Retention: to be set by company policy",send:"Send inquiry",req:"Required",agr:"Please agree to the collection and use of personal information",note:"We usually reply within one business day.",sending:"Sending…",fail:"We couldn't send your inquiry. Please try again shortly, or reach us by phone or email.",big:"Up to 5 attachments, 10MB each.",ok:"Inquiry received",okp:"We'll review it and get back to you shortly.",again:"Write a new inquiry"}}}};
 for(const l in CC)Object.assign(T[l],CC[l]);
 const SL=["automation","processing","materials","consumables","consulting"];
 const B={
@@ -545,8 +548,17 @@ document.addEventListener("submit",e=>{if(e.target.id!=="cf")return;e.preventDef
  chk("tp",!!document.querySelector('#cf [name=tp]:checked'),f.req);
  for(const id of["cat","co","nm","tel","msg"])chk(id,document.getElementById(id).value.trim()!=="",f.req);
  chk("agr",document.getElementById("agr").checked,f.agr);
+ const fl=[...document.getElementById("att").files];
+ chk("att",fl.length<=5&&fl.every(x=>x.size<=10485760),f.big);
  if(bad){(document.getElementById(bad==="tp"?"tp0":bad)).focus();return}
- sent=true;saved={};render();document.getElementById("fmw").scrollIntoView({block:"center"})});
+ const g=id=>document.getElementById(id).value.trim(),fd=new FormData();
+ fd.append("inquiry_type",document.querySelector('#cf [name=tp]:checked').value);
+ for(const[k,id]of[["category","cat"],["product","prd"],["company","co"],["name","nm"],["phone","tel"],["email","em"],["message","msg"],["website","hpw"]])fd.append(k,g(id));
+ fd.append("agree","1");fd.append("lang",lang);fl.forEach(x=>fd.append("files",x));
+ const btn=e.target.querySelector(".sb"),es=document.getElementById("e-send");btn.disabled=true;btn.textContent=f.sending;es.textContent="";
+ fetch("/api/inquiry",{method:"POST",body:fd}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw 0}))
+ .then(()=>{sent=true;saved={};render();document.getElementById("fmw").scrollIntoView({block:"center"})})
+ .catch(()=>{btn.disabled=false;btn.textContent=f.send;es.textContent=f.fail})});
 document.addEventListener("click",e=>{
   const l=e.target.closest("[data-l]"),t=e.target.closest("[data-v]"),s=e.target.closest("[data-s]"),a=e.target.closest('a[href="#"]');
   if(a)e.preventDefault();
