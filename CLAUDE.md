@@ -11,12 +11,13 @@
 - 중국어 상호는 **韩嘉行** (다른 이름 쓰지 말 것)
 
 ## 기술 스택 (확정)
-- GitHub(코드) → Cloudflare Pages(호스팅, 자동 배포) → Supabase(Seoul 리전, 문의 저장)
+- GitHub(코드) → Cloudflare Workers + 정적 자산(호스팅, main 푸시 시 자동 배포. 대시보드가 Pages 대신 Workers로 만들어서 그에 맞춤) → Supabase(Seoul 리전, 문의 저장)
 - 도메인 hangatrading.com: Google Workspace에서 구매, 회사 메일이 묶여 있음. **DNS를 Cloudflare로 옮길 때 MX·SPF·DKIM 기록을 반드시 옮길 것** (안 하면 메일 끊김). 도메인 연결은 맨 마지막.
-- 비밀값(Supabase service_role 키, DB 비밀번호)은 절대 커밋하지 말 것. Cloudflare Pages 환경변수(암호화)에만 저장.
+- 비밀값(Supabase service_role 키, DB 비밀번호)은 절대 커밋하지 말 것. Cloudflare Worker 환경변수(Secret)에만 저장.
 
 ## 현재 상태
-- `index.html` 한 파일. 해시 라우팅: `#home`(기본) / `#about` / `#contact` / 사업 분야 `#automation` `#processing` `#materials` `#consumables` `#consulting` (`SL` 배열)
+- 구조: `public/index.html`(사이트 전체), `src/worker.js`(진입점, `/api/inquiry`만 처리), `src/inquiry.js`(문의 접수), `wrangler.jsonc`(이름 `hanga-website`, `keep_vars: true`).
+- 해시 라우팅: `#home`(기본) / `#about` / `#contact` / 사업 분야 `#automation` `#processing` `#materials` `#consumables` `#consulting` (`SL` 배열)
 - 사업 분야 페이지: 내용은 `B` 객체(언어별 `B.biz[0..4]`: `l` 소개, `f` 주력 설비(선택), `it` 품목 `[이름, 설명, 문의유형 번호]`), 틀은 `bizPage()`. 06 추가 시 `SL`·`cats`·`B.biz`에 한 칸씩 추가.
 - 품목의 견적문의 버튼 → `#contact?b=<slug>&i=<번호>` → `pre()`가 문의 유형·관심 사업분야(값은 slug)·문의 제품(`prd`) 자동 입력 후 주소를 `#contact`로 정리.
 - 품목 설명 문구는 초안(대표 확인 전). 사양·수치 주장은 넣지 않았음.
@@ -51,6 +52,7 @@
 
 ## 다음 할 일 (대표와 한 단계씩 컨펌하며 진행)
 1. ~~사업 분야 페이지 5개~~ (완료, 문구 대표 확인 필요)
-2. 상담 양식 연결: 코드 완료(`functions/api/inquiry.js`, Supabase 저장 + Resend 메일 알림 + `AUTO_REPLY=1`이면 고객 접수 메일, 첨부는 Storage 비공개 버킷 `inquiry-files`). Supabase: 서울(ap-northeast-2) 프로젝트 `hanga-website`에 표·RLS·버킷 적용 완료(2026-12-20). 처음 만든 아일랜드 프로젝트는 쓰지 않음(대표가 대시보드에서 삭제). Resend 계정, Cloudflare 환경변수, 실환경 시험은 아직. 설정 순서는 README.md.
-3. ~~GitHub 저장소~~ 완료: `hangelitto-developer/hanga-website` (**public**, 기본 브랜치 main) → Cloudflare Pages 연결(빌드 없음, 출력 폴더 루트) → `*.pages.dev`에서 확인 → 도메인 연결.
+2. 상담 양식 연결: 코드 완료(`src/inquiry.js`, Supabase 저장 + Resend 메일 알림 + `AUTO_REPLY=1`이면 고객 접수 메일, 첨부는 Storage 비공개 버킷 `inquiry-files`). Supabase: 서울(ap-northeast-2) 프로젝트 `hanga-website`에 표·RLS·버킷 적용 완료(2026-12-20). 처음 만든 아일랜드 프로젝트는 쓰지 않음(대표가 대시보드에서 삭제). Resend 계정, Cloudflare 환경변수, 실환경 시험은 아직. 설정 순서는 README.md.
+3. ~~GitHub 저장소~~ 완료: `hangelitto-developer/hanga-website` (**public**, 기본 브랜치 main) → Cloudflare Workers 프로젝트 `hanga-website` 대표가 생성·GitHub 연결함(첫 빌드는 Pages용 구조라 실패, Workers 구조로 바꿔 다시 올림) → 환경변수 입력 → `*.workers.dev`에서 시험 → 도메인 연결.
+- 도메인: hangatrading.com을 Cloudflare에 추가하는 중(네임서버는 아직 안 바꿈). Cloudflare 목록에 메일 기록 3개(MX smtp.google.com, SPF, DKIM google._domainkey) 있음 확인. 네임서버 바꾸기 전 DNSSEC 끄기 확인 필요. Squarespace A 4개·www CNAME은 사이트 연결 때 교체. 대표가 DNS 용어에 익숙하지 않으니 한 번에 한 단계만 안내할 것.
 - 참고: Supabase 무료 플랜은 활동이 적으면 일주일 뒤 일시정지될 수 있음. 메일 알림을 함께 보내 문의 유실을 막을 것.

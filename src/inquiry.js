@@ -1,10 +1,10 @@
-// 상담 및 견적문의 접수: POST /api/inquiry (multipart/form-data)
+// 상담 및 견적문의 접수: POST /api/inquiry (multipart/form-data), src/worker.js에서 호출
 // 1) 첨부파일 → Supabase Storage (비공개 버킷)
 // 2) 문의 내용 → Supabase inquiries 표
 // 3) 대표 메일 알림 (Resend). 저장이 실패해도 메일은 보내서 문의를 잃지 않게 함
 // 4) 고객 접수 확인 메일 (선택, AUTO_REPLY=1 일 때)
 //
-// Cloudflare Pages 환경변수 (Settings > Variables and Secrets, 비밀값은 Encrypt):
+// Cloudflare Worker 환경변수 (Settings > Variables and Secrets, 비밀값은 Secret):
 //   SUPABASE_URL              예: https://xxxx.supabase.co
 //   SUPABASE_SERVICE_ROLE_KEY 비밀값
 //   SUPABASE_BUCKET           선택, 기본 inquiry-files
@@ -116,7 +116,7 @@ ${problems.length ? `<p style="color:#b3261e">확인 필요:<br>${problems.map(e
   return json({ ok: true, id });
 }
 
-export const onRequest = () => json({ ok: false, error: "method_not_allowed" }, 405);
+
 
 async function sendMail(env, { to, subject, html, reply_to }) {
   try {
