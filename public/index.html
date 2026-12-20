@@ -300,6 +300,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .fg .tx{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:22px 24px 24px}
 .fg h3{font-size:22px;margin:0 0 8px;font-weight:800}
 .fg p{flex:1;margin:0 0 20px;color:#4a4f57;font-size:16px;line-height:1.7}
+.fg.one{grid-template-columns:1fr}
+@media(min-width:761px){.fg.one li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.fg.one .ph{aspect-ratio:auto;min-height:340px}.fg.one .tx{justify-content:center;padding:36px 40px}.fg.one h3{font-size:26px}.fg.one p{flex:none;font-size:17px;line-height:1.8;margin-bottom:26px}}
 .pl{display:grid;gap:12px;list-style:none;margin:0;padding:0}
 .pl li{background:#fff;display:grid;grid-template-columns:220px minmax(0,1fr) auto;align-items:center;column-gap:28px;padding-right:24px}
 .pl .ph{align-self:stretch;min-height:140px}
@@ -439,8 +441,8 @@ ko:{B:{q:"견적문의",qc:"상담 신청",feat:"주력 설비",rest:"그 밖의
 ["가열·살균·혼합설비","소스, 국물, 잼 등의 가열 조리와 살균, 원료 혼합에 쓰는 설비입니다."],
 ["충전기·포장기","액상·분말·고형 제품을 정량 충전하고 파우치나 용기에 포장합니다."],
 ["식품 생산라인","설비를 하나씩 따로 사는 대신, 원료 투입부터 포장까지 한 라인으로 묶어 제안합니다."]]},
-{l:"위생 기준에 맞는 벽체, 문, 배관부터 세척과 조명까지 식품공장 시설에 필요한 기자재를 공급합니다.",it:[
-["스테인리스 복합판넬","물 세척이 잦은 식품공장의 벽체와 천장에 쓰는 스테인리스 판넬입니다."],
+{l:"위생 기준에 맞는 벽체, 문, 배관부터 세척과 조명까지 식품공장 시설에 필요한 기자재를 공급합니다.",fh:"주력 품목",rh:"그 밖의 기자재",f:[
+["스테인리스 복합판넬","물 세척이 잦은 생산실, 포장실, 전처리실의 벽체와 천장을 스테인리스로 마감합니다. 표면이 매끄러워 세척과 위생 관리가 쉽고, 습기와 부식에 강해 오래 씁니다. 자재 공급부터 현장 설치까지 함께 진행합니다."]],it:[
 ["스테인리스 위생문","세척과 관리가 쉬운 구조의 스테인리스 출입문으로, 작업장 구역을 나눌 때 씁니다."],
 ["세척용 릴호스","벽이나 천장에 달아 쓰는 감김식 세척 호스로, 호스가 바닥에 늘어지지 않습니다."],
 ["유량계·스팀필터","원료와 용수 사용량을 재는 유량계, 스팀 배관의 이물을 거르는 필터입니다."],
@@ -472,8 +474,8 @@ zh:{B:{q:"询价",qc:"申请咨询",feat:"主力设备",rest:"其他经营设备
 ["加热·杀菌·混合设备","用于酱料、汤类、果酱等加热烹煮、杀菌及原料混合的设备。"],
 ["灌装机·包装机","对液体、粉末、固体产品定量灌装，并完成袋装或容器包装。"],
 ["食品生产线","不必逐台采购设备，我们将从投料到包装整合为一条生产线提出方案。"]]},
-{l:"从符合卫生标准的墙体、门、管道，到清洗与照明，供应食品工厂设施所需的材料与配件。",it:[
-["不锈钢复合板","用于经常水洗的食品工厂墙体与天花板的不锈钢板材。"],
+{l:"从符合卫生标准的墙体、门、管道，到清洗与照明，供应食品工厂设施所需的材料与配件。",fh:"主力产品",rh:"其他材料与配件",f:[
+["不锈钢复合板","以不锈钢饰面经常水洗的生产间、包装间、前处理间的墙体与天花板。表面光滑，便于清洗与卫生管理，耐潮湿、耐腐蚀，经久耐用。从材料供应到现场安装，全程负责。"]],it:[
 ["不锈钢卫生门","便于清洗与管理的不锈钢门，用于划分作业区域。"],
 ["清洗用卷管器","安装在墙面或天花板上的卷绕式清洗软管，软管不会拖在地面。"],
 ["流量计·蒸汽过滤器","测量原料与用水用量的流量计，以及滤除蒸汽管道杂质的过滤器。"],
@@ -505,8 +507,8 @@ en:{B:{q:"Get a quote",qc:"Request a consultation",feat:"Featured equipment",res
 ["Heating · sterilizing · mixing","For cooking, sterilizing and blending sauces, soups, jams and more."],
 ["Fillers · packaging machines","Measured filling and pouch or container packing for liquid, powder and solid products."],
 ["Food production lines","Instead of buying machines one by one, we propose a single line from ingredient feed to packing."]]},
-{l:"Hygienic walls, doors and piping, plus washdown and lighting: the materials a food plant's facilities need.",it:[
-["Stainless composite panels","Stainless panels for the walls and ceilings of food plants that are washed down often."],
+{l:"Hygienic walls, doors and piping, plus washdown and lighting: the materials a food plant's facilities need.",fh:"Featured product",rh:"Other materials",f:[
+["Stainless composite panels","Stainless finishing for the walls and ceilings of production, packing and prep rooms that are washed down often. The smooth surface is easy to clean and keep hygienic, and it resists moisture and corrosion for long service. We handle everything from supply to on-site installation."]],it:[
 ["Stainless hygienic doors","Stainless doors that are easy to clean and maintain, used to separate production zones."],
 ["Washdown hose reels","Wall- or ceiling-mounted retractable hoses that keep hoses off the floor."],
 ["Flow meters · steam filters","Meters for ingredient and water use, and filters that remove debris from steam lines."],
@@ -529,7 +531,7 @@ function bizPage(d,l,n){const b=d.B,x=b.biz[n],s=SL[n],cs=n===4,q=cs?b.qc:b.q,pl
  const row=it=>`<li><div class="ph"><i>${pl}</i></div><div class="tx"><h3>${it[0]}</h3><p>${it[1]}</p></div><a class="qb" href="#contact?b=${s}&i=${k++}">${q}</a></li>`;
  const big=it=>`<li><div class="ph"><i>${pl}</i></div><div class="tx"><h3>${it[0]}</h3><p>${it[1]}</p><a class="qb" href="#contact?b=${s}&i=${k++}">${q}</a></div></li>`;
  return `<section class="sh"><span class="phl">${d.ph}</span><div class="w"><div class="bc2"><a href="#home">${d.ap.home}</a> › ${d.cats[n][0]}</div><h1>${d.cats[n][0]}</h1>${l==="en"?"":`<p class="en2">${EN[n]}</p>`}<p class="ld">${x.l}</p></div></section>
-<section class="bp"><div class="w">${x.f?`<h2>${b.feat}</h2><ul class="fg">${x.f.map(big).join("")}</ul><h2 class="gp">${b.rest}</h2>`:`<h2>${cs?b.svc:b.list}</h2>`}<ul class="pl">${x.it.map(row).join("")}</ul></div></section>
+<section class="bp"><div class="w">${x.f?`<h2>${x.fh||b.feat}</h2><ul class="fg${x.f.length===1?" one":""}">${x.f.map(big).join("")}</ul><h2 class="gp">${x.rh||b.rest}</h2>`:`<h2>${cs?b.svc:b.list}</h2>`}<ul class="pl">${x.it.map(row).join("")}</ul></div></section>
 ${cs?proc(d):""}<section class="bl"><div class="w"><h2>${b.other}</h2><div class="bls">${d.cats.map((c,i)=>`<a href="#${SL[i]}"${i===n?' aria-current="page"':""}><em>0${i+1}</em><b>${c[0]}</b>${l==="en"?"":`<span>${EN[i]}</span>`}</a>`).join("")}</div></div></section>`}
 let sent=false,saved={};
 const FS=()=>{const o={};document.querySelectorAll("#cf [id]").forEach(e=>{if(e.type==="file"||e.classList.contains("er"))return;o[e.id]=/radio|checkbox/.test(e.type)?e.checked:e.value});return o};
