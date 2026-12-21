@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 </style>
 
 <style>
-.hero{position:relative;min-height:min(78vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:repeating-linear-gradient(120deg,#ffffff06 0 2px,transparent 2px 16px),radial-gradient(120% 90% at 70% 40%,#5a4a3e,#2a2420 55%,#141210)}
+.hero{position:relative;min-height:min(78vh,760px);display:flex;align-items:center;color:#fff;overflow:hidden;background:radial-gradient(120% 90% at 70% 30%,#323849,#1b1e27 55%,#121419)}
 .hero::before{content:"";position:absolute;inset:0;background:#0000006b;z-index:1}
 .hero .w{position:relative;z-index:2;width:100%;padding-block:64px}
 .ctr{text-align:center}
@@ -368,9 +368,9 @@ function foot(d){return `<footer class="ft"><div class="w"><div class="fa">${LOG
 <div class="fc"><div><em>Korea</em><span>+82 10-2330-6183</span></div><div><em>E-mail</em><span>hangelita@hanmail.net</span></div><div><em>WeChat</em><span>hangelita88</span></div></div></div>
 <div class="w fb">© 2026 HANGA TRADING · ${d.ceo}</div></footer>`}
 // 메인 사진: HERO = 첫 화면 배경(1920×1080), BIMG = 5대 사업 카드(순서는 SL과 같음). 비어 있으면 회색 빈칸.
-const HERO="hero.jpg",BIMG=["","card-processing.jpg","card-materials.jpg","card-consumables.jpg","card-consulting.jpg"];
+const HERO="",BIMG=["","card-processing.jpg","card-materials.jpg","card-consumables.jpg","card-consulting.jpg"];
 function hero(d,v){
-  const ph=HERO?`<img class="hbg" src="img/${HERO}" alt="">`:`<span class="phl">${d.ph}</span>`;
+  const ph=HERO?`<img class="hbg" src="img/${HERO}" alt="">`:"";
   if(v===0)return `<section class="hero">${ph}<div class="w ctr"><h1>${d.h1}</h1><p>${d.desc}</p><div class="bts"><a class="vm" href="#">${d.vm}</a></div></div></section>`;
   if(v===1)return `<section class="hero">${ph}<div class="w ctr"><div class="tg2">FOOD · EQUIPMENT · GLOBAL SOURCING</div><h1>${d.h1}</h1><p>${d.slides[0][1]}</p><div class="bts"><a class="vm f" href="#contact">${d.ask}</a><a class="vm" href="#about">${d.vm}</a></div></div></section>`;
   if(v===2)return `<section class="hero" style="min-height:min(82vh,800px)">${ph}<div class="w lft"><div class="kick">${d.kick}</div><h1 style="max-width:13em">${d.h1}</h1><p>${d.desc}</p><div class="bts"><a class="vm f" href="#contact">${d.ask}</a><a class="vm" href="#">${d.vm}</a></div></div></section>
@@ -441,7 +441,7 @@ ko:{B:{q:"견적문의",qc:"상담 신청",feat:"주력 설비",rest:"그 밖의
 ["로봇 기반 공정 자동화","투입, 정렬, 포장처럼 반복되는 작업 구간을 찾아 로봇으로 바꾸는 방안을 설계합니다."]]},
 {l:"원료 세척부터 가공, 살균, 충전과 포장까지 식품 생산 공정의 설비를 공급합니다.",lh:"취급 설비",it:[
 ["자동포장기","분말, 액상, 소스, 고형 제품을 정량 충전하고 봉합과 절단까지 자동으로 처리합니다. 스틱형, 삼면·사면 실링 파우치 등 제품에 맞는 방식으로 구성합니다."],
-["여과기","규조토 같은 여과 보조제를 써서 식용유, 시럽, 음료 같은 액상 원료의 불순물을 걸러냅니다."],
+["여과기","규조토, 활성탄 등의 여과·흡착 보조제를 활용하여 액상 원료의 불순물, 부유물 및 색소 등을 제거하는 설비입니다. 식용유, 음료, 주류, 소스, 절임염수 등 다양한 식음료 제조공정에 적용하여 제품의 품질 향상과 생산공정의 효율화를 지원합니다."],
 ["맞춤 제작 식품용 보관탱크","용량, 크기, 배관 위치를 공장 조건에 맞춰 스테인리스로 주문 제작하는 원료·용수 보관탱크입니다. 제작부터 포장, 운송까지 챙겨 공급합니다."],
 ["기타","세척기·절단기·탈피기, 가열·살균·혼합설비, 충전기·포장기, 원료 투입부터 포장까지 묶은 식품 생산라인 등 다른 가공·포장 설비도 공장 조건에 맞춰 찾아 드립니다."]]},
 {l:"위생 기준에 맞는 벽체, 문, 배관부터 세척과 조명까지 식품공장 시설에 필요한 기자재를 공급합니다.",fh:"주력 품목",rh:"그 밖의 기자재",f:[
@@ -473,7 +473,7 @@ zh:{B:{q:"询价",qc:"申请咨询",feat:"主力设备",rest:"其他经营设备
 ["机器人工艺自动化","找出投料、理料、包装等重复作业环节，设计以机器人替代的方案。"]]},
 {l:"供应从原料清洗到加工、杀菌、灌装与包装的食品生产工艺设备。",lh:"经营设备",it:[
 ["自动包装机","将粉末、液体、酱料、固体产品定量灌装，并自动完成封口与切断。可按产品配置条状、三边·四边封等包装形式。"],
-["过滤机","以硅藻土等为助滤剂，滤除食用油、糖浆、饮料等液体原料中的杂质。"],
+["过滤机","利用硅藻土、活性炭等过滤·吸附助剂，去除液体原料中的杂质、悬浮物及色素等的设备。可用于食用油、饮料、酒类、酱料、腌渍盐水等多种食品饮料生产工序，帮助提升产品品质与生产效率。"],
 ["定制食品储罐","按工厂条件定制容量、尺寸与接管位置的不锈钢原料·用水储罐，从制作、包装到运输全程负责供应。"],
 ["其他","清洗机·切割机·去皮机、加热·杀菌·混合设备、灌装机·包装机，以及从投料到包装整合的食品生产线等其他加工·包装设备，也可按工厂条件为您寻找。"]]},
 {l:"从符合卫生标准的墙体、门、管道，到清洗与照明，供应食品工厂设施所需的材料与配件。",fh:"主力产品",rh:"其他材料与配件",f:[
@@ -505,7 +505,7 @@ en:{B:{q:"Get a quote",qc:"Request a consultation",feat:"Featured equipment",res
 ["Robotic process automation","We find repetitive steps such as feeding, aligning and packing, and design how robots can take them over."]]},
 {l:"Equipment for every stage of food production, from washing raw materials to processing, sterilizing, filling and packing.",lh:"Equipment we supply",it:[
 ["Automatic packaging machines","Fill powders, liquids, sauces and solids in measured doses, then seal and cut automatically. Configured for stick packs, three- or four-side seal pouches and more to suit your product."],
-["Filtration systems","Uses filter aids such as diatomaceous earth to remove impurities from liquids such as edible oil, syrup and beverages."],
+["Filtration systems","Equipment that uses filter and adsorption aids such as diatomaceous earth and activated carbon to remove impurities, suspended solids and color from liquid ingredients. Used in edible oil, beverage, liquor, sauce and pickling brine production to improve product quality and process efficiency."],
 ["Custom food storage tanks","Stainless tanks for ingredients and water, built to order for your capacity, size and nozzle positions. We handle fabrication, packing and shipping."],
 ["Others","Other processing and packaging equipment, such as washers, cutters and peelers, heating, sterilizing and mixing equipment, fillers, and complete lines from ingredient feed to packing, sourced to fit your plant."]]},
 {l:"Hygienic walls, doors and piping, plus washdown and lighting: the materials a food plant's facilities need.",fh:"Featured product",rh:"Other materials",f:[

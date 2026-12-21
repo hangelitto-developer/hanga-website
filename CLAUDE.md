@@ -95,3 +95,5 @@
 - 2026-12-21 메인 사업 카드 사진: BIMG[1] 식품가공·포장설비 = card-processing.jpg(AI, 파우치 포장기), BIMG[2] 공장 기자재 = card-materials.jpg(AI, 판넬 복도·위생문·릴호스), BIMG[4] 컨설팅 = card-consulting.jpg(AI, 현장 상담), BIMG[3] 소모품 = card-consumables.jpg(AI, 소모품 선반). 메인·페이지 사진 자리 모두 채움(자동화 설비 카드 BIMG[0]은 숨김이라 비어 있음).
 - 2026-12-21 메인 공장 기자재 카드 세 번째 줄 `유량계·스팀필터` → `세척용 릴호스`(清洗用卷管器 / Washdown hose reels).
 - 2026-12-21 도메인 연결 완료: 네임서버 Cloudflare로 변경(20:58), 영역 Active(21:00). Squarespace 사이트 기록(A 4줄, www CNAME) 삭제, Worker `hanga-website`에 hangatrading.com·www.hangatrading.com 사용자 지정 도메인 연결(wrangler.jsonc `routes`에도 적음). 메일 기록(MX·SPF·DKIM)과 _domainconnect는 그대로. workers.dev 주소도 계속 켜 둠. 남은 것: Web Analytics에 도메인 추가 확인, 카카오 공유 디버거 캐시 초기화, Resend 도메인 인증(MAIL_FROM noreply@, AUTO_REPLY=1), 첨부파일 시험, 칭다오에서 접속 확인.
+- 2026-12-21 대표 요청: 메인 첫 화면 배경 사진 뺌(HERO=""; hero.jpg 파일은 남겨 둠, 다시 쓰려면 HERO에 이름만 넣으면 됨). 사진 없을 때 자리 표시 글자·줄무늬 대신 짙은 남색 그라데이션 바탕. 사업 카드 사진 4장은 유지.
+- 2026-12-21 여과기 설명을 대표가 준 문구로 교체(규조토·활성탄, 식용유·음료·주류·소스·절임염수), defilter.jpg는 대표가 보낸 AI 사진(여과기 두 대)으로 교체, 위아래는 반전·흐림으로 늘려 16:10, 작은 라벨·화면 흐림.
