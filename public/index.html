@@ -442,6 +442,7 @@ ko:{B:{q:"견적문의",qc:"상담 신청",feat:"주력 설비",rest:"그 밖의
 {l:"원료 세척부터 가공, 살균, 충전과 포장까지 식품 생산 공정의 설비를 공급합니다.",lh:"취급 설비",it:[
 ["자동포장기","분말, 액상, 소스, 고형 제품을 정량 충전하고 봉합과 절단까지 자동으로 처리합니다. 스틱형, 삼면·사면 실링 파우치 등 제품에 맞는 방식으로 구성합니다."],
 ["산업용 스팀 컨벡션 오븐","스팀과 열풍을 활용하여 식품을 증숙, 가열 및 조리하는 설비입니다. 육류, 채소, 간편식 등 다양한 제품의 조리공정에 적용할 수 있습니다."],
+["밀폐형 가열·교반 탱크","소스, 액상 원료 등의 혼합과 가열에 적용하는 밀폐형 탱크입니다. 용량, 재질, 교반 방식 및 배관 구성을 공정 조건에 맞춰 제안합니다."],
 ["여과기","규조토, 활성탄 등의 여과·흡착 보조제를 활용하여 액상 원료의 불순물, 부유물 및 색소 등을 제거하는 설비입니다. 식용유, 음료, 주류, 소스, 절임염수 등 다양한 식음료 제조공정에 적용하여 제품의 품질 향상과 생산공정의 효율화를 지원합니다."],
 ["맞춤 제작 식품용 보관탱크","용량, 크기, 배관 위치를 공장 조건에 맞춰 스테인리스로 주문 제작하는 원료·용수 보관탱크입니다. 제작부터 포장, 운송까지 챙겨 공급합니다."],
 ["기타","세척기·절단기·탈피기, 가열·살균·혼합설비, 충전기·포장기, 원료 투입부터 포장까지 묶은 식품 생산라인 등 다른 가공·포장 설비도 공장 조건에 맞춰 찾아 드립니다."]]},
@@ -475,6 +476,7 @@ zh:{B:{q:"询价",qc:"申请咨询",feat:"主力设备",rest:"其他经营设备
 {l:"供应从原料清洗到加工、杀菌、灌装与包装的食品生产工艺设备。",lh:"经营设备",it:[
 ["自动包装机","将粉末、液体、酱料、固体产品定量灌装，并自动完成封口与切断。可按产品配置条状、三边·四边封等包装形式。"],
 ["工业蒸汽对流烤箱","利用蒸汽和热风对食品进行蒸熟、加热及烹调的设备，可用于肉类、蔬菜、方便食品等多种产品的烹调工序。"],
+["密闭式加热搅拌罐","用于酱料、液体原料等混合与加热的密闭式罐体。可根据工艺条件，为您提出容量、材质、搅拌方式及管路配置方案。"],
 ["过滤机","利用硅藻土、活性炭等过滤·吸附助剂，去除液体原料中的杂质、悬浮物及色素等的设备。可用于食用油、饮料、酒类、酱料、腌渍盐水等多种食品饮料生产工序，帮助提升产品品质与生产效率。"],
 ["定制食品储罐","按工厂条件定制容量、尺寸与接管位置的不锈钢原料·用水储罐，从制作、包装到运输全程负责供应。"],
 ["其他","清洗机·切割机·去皮机、加热·杀菌·混合设备、灌装机·包装机，以及从投料到包装整合的食品生产线等其他加工·包装设备，也可按工厂条件为您寻找。"]]},
@@ -508,6 +510,7 @@ en:{B:{q:"Get a quote",qc:"Request a consultation",feat:"Featured equipment",res
 {l:"Equipment for every stage of food production, from washing raw materials to processing, sterilizing, filling and packing.",lh:"Equipment we supply",it:[
 ["Automatic packaging machines","Fill powders, liquids, sauces and solids in measured doses, then seal and cut automatically. Configured for stick packs, three- or four-side seal pouches and more to suit your product."],
 ["Industrial steam convection ovens","Use steam and hot air to steam, heat and cook food. Suitable for a wide range of products such as meat, vegetables and ready meals."],
+["Sealed heating and mixing tanks","Sealed tanks for mixing and heating sauces and other liquid ingredients. Capacity, material, agitation method and piping are proposed to suit your process."],
 ["Filtration systems","Equipment that uses filter and adsorption aids such as diatomaceous earth and activated carbon to remove impurities, suspended solids and color from liquid ingredients. Used in edible oil, beverage, liquor, sauce and pickling brine production to improve product quality and process efficiency."],
 ["Custom food storage tanks","Stainless tanks for ingredients and water, built to order for your capacity, size and nozzle positions. We handle fabrication, packing and shipping."],
 ["Others","Other processing and packaging equipment, such as washers, cutters and peelers, heating, sterilizing and mixing equipment, fillers, and complete lines from ingredient feed to packing, sourced to fit your plant."]]},
@@ -534,9 +537,9 @@ en:{B:{q:"Get a quote",qc:"Request a consultation",feat:"Featured equipment",res
 ["Custom equipment sourcing","For hard-to-find equipment, we search Korean and Chinese manufacturers and source it to your specs.",3]]}]}}};
 for(const l in B)Object.assign(T[l],B[l]);
 // 품목 사진: "사업분야번호-품목순서"(주력 먼저) → public/img 파일. 제조사 사진은 허락 받은 것만.
-const IMG={"1-0":"autopack.jpg","1-1":"oven.jpg","1-2":"defilter.jpg","1-3":"tank.jpg","2-0":["panel-main.jpg","panel-1.jpg","panel-2.jpg","panel-3.jpg"],"2-1":"door.jpg","2-2":"reel.jpg","2-3":"flowmeter.jpg","2-4":"steamfilter.jpg","2-5":"valve.jpg","2-6":"cart.jpg","2-8":"balance.jpg","3-0":"gloves.jpg","3-1":"tape.jpg","3-2":"filter.jpg","4-0":"cs-plan.jpg","4-1":"cs-layout.jpg","4-2":"cs-line.jpg","4-3":"cs-workers.jpg","4-4":"cs-sourcing.jpg"};
+const IMG={"1-0":"autopack.jpg","1-1":"oven.jpg","1-2":"mixtank.jpg","1-3":"defilter.jpg","1-4":"tank.jpg","2-0":["panel-main.jpg","panel-1.jpg","panel-2.jpg","panel-3.jpg"],"2-1":"door.jpg","2-2":"reel.jpg","2-3":"flowmeter.jpg","2-4":"steamfilter.jpg","2-5":"valve.jpg","2-6":"cart.jpg","2-8":"balance.jpg","3-0":"gloves.jpg","3-1":"tape.jpg","3-2":"filter.jpg","4-0":"cs-plan.jpg","4-1":"cs-layout.jpg","4-2":"cs-line.jpg","4-3":"cs-workers.jpg","4-4":"cs-sourcing.jpg"};
 const IMGCAP={"2-0":{ko:"위생성과 청결성을 높이고, 공간의 완성도를 높여주는 벽면 솔루션",zh:"提升卫生与洁净度，让空间更完整的墙面解决方案",en:"Wall finishing that raises hygiene, cleanliness and the finish of your space"}};
-const NOPH={"1-4":1,"2-7":1,"3-3":1};
+const NOPH={"1-5":1,"2-7":1,"3-3":1};
 const ALL=(b)=>[...(b.f||[]),...b.it,...(b.s?b.s.it:[])];
 function bizPage(d,l,n){const b=d.B,x=b.biz[n],s=SL[n],cs=n===4,q=cs?b.qc:b.q,pl=cs?b.ph2:d.pp;let k=0;
  const ph=()=>{const id=n+"-"+k,f=IMG[id];if(!f)return `<i>${pl}</i>`;if(!Array.isArray(f))return `<img src="img/${f}" alt="" loading="lazy">`;const c=IMGCAP[id];
