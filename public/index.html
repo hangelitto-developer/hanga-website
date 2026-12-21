@@ -368,7 +368,7 @@ function foot(d){return `<footer class="ft"><div class="w"><div class="fa">${LOG
 <div class="fc"><div><em>Korea</em><span>+82 10-2330-6183</span></div><div><em>E-mail</em><span>hangelita@hanmail.net</span></div><div><em>WeChat</em><span>hangelita88</span></div></div></div>
 <div class="w fb">© 2026 HANGA TRADING · ${d.ceo}</div></footer>`}
 // 메인 사진: HERO = 첫 화면 배경(1920×1080), BIMG = 5대 사업 카드(순서는 SL과 같음). 비어 있으면 회색 빈칸.
-const HERO="hero.jpg",BIMG=["","card-processing.jpg","","",""];
+const HERO="hero.jpg",BIMG=["","card-processing.jpg","card-materials.jpg","",""];
 function hero(d,v){
   const ph=HERO?`<img class="hbg" src="img/${HERO}" alt="">`:`<span class="phl">${d.ph}</span>`;
   if(v===0)return `<section class="hero">${ph}<div class="w ctr"><h1>${d.h1}</h1><p>${d.desc}</p><div class="bts"><a class="vm" href="#">${d.vm}</a></div></div></section>`;
