@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한가트레이딩 HANGA TRADING</title>
-<meta name="description" content="식품공장 자동화 설비, 가공·포장설비, 공장 기자재, 소모품, 공장 컨설팅. 한국 본사 · 중국 칭다오 법인. 한국어 · 中文 · English 상담.">
+<meta name="description" content="식품공장 가공·포장설비, 공장 기자재, 소모품, 공장 컨설팅. 한국 본사 · 중국 칭다오 법인. 한국어 · 中文 · English 상담.">
 <meta name="theme-color" content="#1b1e27">
 <!-- 링크 미리보기 (카카오톡·문자·페이스북). 도메인 연결 후 주소를 https://hangatrading.com 으로 바꿀 것 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="한가트레이딩 HANGA TRADING">
 <meta property="og:title" content="한가트레이딩 HANGA TRADING">
-<meta property="og:description" content="식품공장 자동화 설비, 가공·포장설비, 공장 기자재, 소모품, 공장 컨설팅. 한국 본사 · 중국 칭다오 법인. 한국어 · 中文 · English 상담.">
+<meta property="og:description" content="식품공장 가공·포장설비, 공장 기자재, 소모품, 공장 컨설팅. 한국 본사 · 중국 칭다오 법인. 한국어 · 中文 · English 상담.">
 <meta property="og:url" content="https://hanga-website.hangelitto.workers.dev/">
 <meta property="og:image" content="https://hanga-website.hangelitto.workers.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -119,7 +119,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .biz h2{font-size:clamp(28px,3.4vw,40px);margin:0;font-weight:800}
 .bg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .bc{background:#fff;color:#1a1a1a;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:210px}
-.bc:last-child{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
+.bc:last-child{grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}.bg.ev .bc:last-child{grid-column:auto;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
 .bc .p{position:relative;background:repeating-linear-gradient(135deg,#00000008 0 2px,transparent 2px 12px),#e9ecef}
 .bc .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .bc .p i{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-style:normal;color:#6b737b}
@@ -210,14 +210,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .cg span{font-size:15px;color:#b9bcc4}
 .bl{padding:clamp(48px,6vw,84px) 0}
 .bl h2{font-size:clamp(26px,3vw,36px);margin:0 0 28px;font-weight:800}
-.bls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid #1b1e27}
+.bls{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));border-top:2px solid #1b1e27}
 .bls a{padding:22px 16px 24px;border-right:1px solid #e4e6ea;border-bottom:1px solid #e4e6ea}
 .bls a:hover{background:#f4f5f7}.bls a:hover b{color:var(--red)}
 .bls em{font-style:normal;font:800 13px/1 Inter,sans-serif;color:var(--red)}
 .bls b{display:block;font-size:18px;margin:10px 0 4px}
 .bls span{font-size:13.5px;color:#7a808a}
 .mn nav a[aria-current=page]{color:var(--red)}
-@media(max-width:900px){.ap .w{grid-template-columns:1fr}.cg{grid-template-columns:1fr 1fr}.bls{grid-template-columns:1fr 1fr}.bls a:last-child{grid-column:span 2}}
+@media(max-width:900px){.ap .w{grid-template-columns:1fr}.cg{grid-template-columns:1fr 1fr}.bls{grid-template-columns:1fr 1fr}.bls a:last-child{grid-column:span 2}.bls.ev a:last-child{grid-column:auto}}
 @media(max-width:520px){.cg{grid-template-columns:1fr}}
 </style>
 <style>
@@ -327,15 +327,15 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 <script>
 {
 const T={
-ko:{brand:"한가트레이딩",ann:"견적·상담은 한국어 · 中文 · English로 가능합니다",search:"#규조토여과기 #자동포장기 #스트레치필름",ic:["견적요청","상담","카탈로그"],menu:["회사 소개","자동화 설비","가공·포장설비","공장 기자재","소모품","컨설팅","문의하기"],kick:"FOOD FACTORY TOTAL SOLUTIONS",h1:"식품공장의 경쟁력을 높이는<br>전문 솔루션 파트너",desc:"자동화 설비부터 가공·포장설비, 공장 기자재, 소모품, 공장 컨설팅까지. 식품공장에 필요한 모든 것을 한 곳에서 해결합니다.",vm:"자세히 보기",ask:"상담 문의",yrs:"년 식품 제조·공장 운영 경험",slides:[["식품공장의 경쟁력을 높이는<br>전문 솔루션 파트너","설비, 기자재, 소모품, 컨설팅까지 한 곳에서."],["자동화로 바꾸는<br>식품공장의 생산 현장","협동로봇과 팔레타이저로 반복 작업을 줄입니다."],["30년 현장 경험으로<br>공장을 함께 설계합니다","신설·증설 기획부터 설비 소싱, 설치까지."]],ph:"현장 사진 자리 · 1920×1080",pp:"제품 사진",bizK:"OUR BUSINESS",bizH:"5대 사업 분야",
+ko:{brand:"한가트레이딩",ann:"견적·상담은 한국어 · 中文 · English로 가능합니다",search:"#규조토여과기 #자동포장기 #스트레치필름",ic:["견적요청","상담","카탈로그"],menu:["회사 소개","자동화 설비","가공·포장설비","공장 기자재","소모품","컨설팅","문의하기"],kick:"FOOD FACTORY TOTAL SOLUTIONS",h1:"식품공장의 경쟁력을 높이는<br>전문 솔루션 파트너",desc:"자동화 설비부터 가공·포장설비, 공장 기자재, 소모품, 공장 컨설팅까지. 식품공장에 필요한 모든 것을 한 곳에서 해결합니다.",vm:"자세히 보기",ask:"상담 문의",yrs:"년 식품 제조·공장 운영 경험",slides:[["식품공장의 경쟁력을 높이는<br>전문 솔루션 파트너","설비, 기자재, 소모품, 컨설팅까지 한 곳에서."],["자동화로 바꾸는<br>식품공장의 생산 현장","협동로봇과 팔레타이저로 반복 작업을 줄입니다."],["30년 현장 경험으로<br>공장을 함께 설계합니다","신설·증설 기획부터 설비 소싱, 설치까지."]],ph:"현장 사진 자리 · 1920×1080",pp:"제품 사진",bizK:"OUR BUSINESS",bizH:"사업 분야",
 cats:[["자동화 설비",["협동로봇·팔레타이저","전동 핸드카","자동 이송·적재설비"]],["식품가공·포장설비",["세척기·절단기·탈피기","충전기·포장기","규조토 여과설비"]],["공장 기자재",["스테인리스 복합판넬","스테인리스 위생문","유량계·스팀필터"]],["식품공장 소모품",["니트릴·PU 장갑","스트레치필름·기계식 테이프","카트리지 필터"]],["식품공장 컨설팅",["공장 신설·증설 기획","공정 설계·레이아웃","생산성 향상·원가절감"]]],
 names:["레드 정중앙","블루 스틸","좌측 정렬 + 사업 바","슬라이드형","대형 아웃라인 글자"],
 notes:["보내주신 사이트와 가장 가까운 구성. 빨간 띠, 사진 위 큰 중앙 제목, 테두리 버튼.","같은 틀에 짙은 파랑. 한국·중국·글로벌 표시로 소싱 역량을 앞에 둡니다.","제목을 왼쪽에 두고, 사진 아래쪽에 5대 사업 바를 겹쳐 바로 들어가게 합니다.","사진과 문구 3장이 자동으로 넘어갑니다. 설비·자동화·컨설팅을 차례로 보여줍니다.","사진 뒤에 큰 HANGA 외곽선 글자와 30년 배지. 브랜드 존재감을 가장 크게 줍니다."]},
-zh:{brand:"韩佳贸易",ann:"可使用韩语 · 中文 · English 进行询价与咨询",search:"#硅藻土过滤机 #自动包装机 #缠绕膜",ic:["询价","咨询","目录"],menu:["关于我们","自动化设备","加工·包装设备","工厂材料","耗材","工厂咨询","联系我们"],kick:"FOOD FACTORY TOTAL SOLUTIONS",h1:"提升食品工厂竞争力的<br>专业解决方案伙伴",desc:"从自动化设备、食品加工包装设备、工厂材料、耗材到工厂咨询，一站式满足食品工厂的所有需求。",vm:"了解更多",ask:"咨询洽谈",yrs:"年食品制造与工厂运营经验",slides:[["提升食品工厂竞争力的<br>专业解决方案伙伴","设备、材料、耗材与咨询，一站式解决。"],["用自动化改变<br>食品工厂生产现场","协作机器人与码垛机 减少重复作业。"],["以30年现场经验<br>共同规划工厂","从新建扩建规划到设备采购与安装。"]],ph:"现场照片位置 · 1920×1080",pp:"产品照片",bizK:"OUR BUSINESS",bizH:"五大业务领域",
+zh:{brand:"韩佳贸易",ann:"可使用韩语 · 中文 · English 进行询价与咨询",search:"#硅藻土过滤机 #自动包装机 #缠绕膜",ic:["询价","咨询","目录"],menu:["关于我们","自动化设备","加工·包装设备","工厂材料","耗材","工厂咨询","联系我们"],kick:"FOOD FACTORY TOTAL SOLUTIONS",h1:"提升食品工厂竞争力的<br>专业解决方案伙伴",desc:"从自动化设备、食品加工包装设备、工厂材料、耗材到工厂咨询，一站式满足食品工厂的所有需求。",vm:"了解更多",ask:"咨询洽谈",yrs:"年食品制造与工厂运营经验",slides:[["提升食品工厂竞争力的<br>专业解决方案伙伴","设备、材料、耗材与咨询，一站式解决。"],["用自动化改变<br>食品工厂生产现场","协作机器人与码垛机 减少重复作业。"],["以30年现场经验<br>共同规划工厂","从新建扩建规划到设备采购与安装。"]],ph:"现场照片位置 · 1920×1080",pp:"产品照片",bizK:"OUR BUSINESS",bizH:"业务领域",
 cats:[["自动化设备",["协作机器人·码垛机","电动搬运车","自动输送·码垛设备"]],["食品加工·包装设备",["清洗机·切割机·去皮机","灌装机·包装机","硅藻土过滤设备"]],["工厂材料与配件",["不锈钢复合板","不锈钢卫生门","流量计·蒸汽过滤器"]],["食品工厂耗材",["丁腈·PU手套","缠绕膜·机用胶带","滤芯"]],["食品工厂咨询",["新建·扩建工厂规划","工艺设计·布局","提高效率·降低成本"]]],
 names:["红色居中","蓝色钢铁","左对齐+业务栏","轮播型","大号描边字"],
 notes:["最接近参考网站：红色横条、照片上居中大标题、描边按钮。","同一结构改为深蓝色，突出韩国·中国·全球采购能力。","标题靠左，照片底部叠加五大业务栏。","三张照片与文案自动轮播：设备、自动化、咨询。","照片背后大号HANGA描边字与30年标识，品牌感最强。"]},
-en:{brand:"Hanga Trading",ann:"Quotes and consultations in Korean · Chinese · English",search:"#diatomite filter #packaging machine #stretch film",ic:["Quote","Chat","Catalog"],menu:["About","Automation","Processing","Materials","Consumables","Consulting","Contact"],kick:"FOOD FACTORY TOTAL SOLUTIONS",h1:"Your expert solutions partner<br>for competitive food factories",desc:"From automation and processing and packaging equipment to factory materials, consumables and consulting — everything a food factory needs, in one place.",vm:"View more",ask:"Talk to us",yrs:"years in food manufacturing and plant operations",slides:[["Your expert solutions partner<br>for competitive food factories","Equipment, materials, consumables and consulting in one place."],["Automation that changes<br>the factory floor","Cobots and palletizers take on repetitive work."],["30 years on the floor,<br>designing factories with you","From new plant planning to sourcing and installation."]],ph:"Photo placeholder · 1920×1080",pp:"Product photo",bizK:"OUR BUSINESS",bizH:"Five business areas",
+en:{brand:"Hanga Trading",ann:"Quotes and consultations in Korean · Chinese · English",search:"#diatomite filter #packaging machine #stretch film",ic:["Quote","Chat","Catalog"],menu:["About","Automation","Processing","Materials","Consumables","Consulting","Contact"],kick:"FOOD FACTORY TOTAL SOLUTIONS",h1:"Your expert solutions partner<br>for competitive food factories",desc:"From automation and processing and packaging equipment to factory materials, consumables and consulting — everything a food factory needs, in one place.",vm:"View more",ask:"Talk to us",yrs:"years in food manufacturing and plant operations",slides:[["Your expert solutions partner<br>for competitive food factories","Equipment, materials, consumables and consulting in one place."],["Automation that changes<br>the factory floor","Cobots and palletizers take on repetitive work."],["30 years on the floor,<br>designing factories with you","From new plant planning to sourcing and installation."]],ph:"Photo placeholder · 1920×1080",pp:"Product photo",bizK:"OUR BUSINESS",bizH:"Business areas",
 cats:[["Automation & Robotics",["Cobots · palletizers","Electric pallet trucks","Automated conveying & stacking"]],["Food Processing & Packaging",["Washers · cutters · peelers","Fillers · packaging machines","Diatomite filtration"]],["Factory Materials & Components",["Stainless composite panels","Stainless hygienic doors","Flow meters · steam filters"]],["Food Factory Consumables",["Nitrile · PU gloves","Stretch film · machine tape","Cartridge filters"]],["Food Factory Consulting",["New plant & expansion planning","Process design & layout","Productivity & cost reduction"]]],
 names:["Red centered","Blue steel","Left + business bar","Slider","Giant outline type"],
 notes:["Closest to your reference: red bar, big centered title on photo, outline button.","Same frame in deep blue, leading with Korea · China · Global sourcing.","Title on the left, five-business bar overlapping the photo bottom.","Three photos and messages rotate: equipment, automation, consulting.","Giant HANGA outline letters behind and a 30-year badge for the strongest brand presence."]}
@@ -362,7 +362,7 @@ function head(d,v){return `<div class="ann">${d.ann}</div>
 <header class="hd"><div class="w"><a class="wm" href="#home" aria-label="HANGA TRADING">${LOGO(40)}<span><b>HANGA</b><span class="tr">TRADING</span></span></a>
 <form class="sr" onsubmit="return false"><input id="q" type="search" placeholder="${d.search}" aria-label="search"><button type="submit" aria-label="search">${S('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>')}</button></form>
 <div class="ic">${d.ic.map((t,i)=>`<a href="${i<2?"#contact":"#"}">${S(IC[i])}<span>${t}</span></a>`).join("")}</div>${LG("lg2")}</div></header>
-<div class="mn"><div class="w"><nav>${d.menu.map((m,i)=>{const h=i?SL[i-1]:"about";return `<a href="#${h}"${page===h?' aria-current="page"':""}>${m}</a>`}).join("")}</nav><a class="cbt" href="#contact"${page==="contact"?' aria-current="page"':""}>${d.C.btn}</a>${LG("")}</div></div>
+<div class="mn"><div class="w"><nav>${d.menu.map((m,i)=>{const h=i?SL[i-1]:"about";return OFF[h]?"":`<a href="#${h}"${page===h?' aria-current="page"':""}>${m}</a>`}).join("")}</nav><a class="cbt" href="#contact"${page==="contact"?' aria-current="page"':""}>${d.C.btn}</a>${LG("")}</div></div>
 <div class="fl"><a href="tel:+821023306183">${S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}${d.call}</a><a href="#contact">${S(IC[1])}WeChat</a></div>`}
 function foot(d){return `<footer class="ft"><div class="w"><div class="fa">${LOGO(48)}<div><b>HANGA</b><span class="tr">TRADING</span><p>FOOD · EQUIPMENT · GLOBAL SOURCING</p></div></div>
 <div class="fc"><div><em>${d.f[0]}</em><span>HANGA TRADING</span></div><div><em>${d.f[1]}</em><span>青岛韩嘉行国际贸易有限公司</span></div><div><em>${d.f[2]}</em><span class="ad">${d.addr}</span></div></div>
@@ -375,11 +375,11 @@ function hero(d,v){
   if(v===0)return `<section class="hero">${ph}<div class="w ctr"><h1>${d.h1}</h1><p>${d.desc}</p><div class="bts"><a class="vm" href="#">${d.vm}</a></div></div></section>`;
   if(v===1)return `<section class="hero">${ph}<div class="w ctr"><div class="tg2">FOOD · EQUIPMENT · GLOBAL SOURCING</div><h1>${d.h1}</h1><p>${d.slides[0][1]}</p><div class="bts"><a class="vm f" href="#contact">${d.ask}</a><a class="vm" href="#about">${d.vm}</a></div></div></section>`;
   if(v===2)return `<section class="hero" style="min-height:min(82vh,800px)">${ph}<div class="w lft"><div class="kick">${d.kick}</div><h1 style="max-width:13em">${d.h1}</h1><p>${d.desc}</p><div class="bts"><a class="vm f" href="#contact">${d.ask}</a><a class="vm" href="#">${d.vm}</a></div></div></section>
-<div class="cb"><div class="w">${d.cats.map((c,i)=>`<a href="#"><em>0${i+1}</em><b>${c[0]}</b></a>`).join("")}</div></div>`;
+<div class="cb"><div class="w">${d.cats.map((c,i)=>OFF[SL[i]]?"":`<a href="#"><em>0${NUM[i]}</em><b>${c[0]}</b></a>`).join("")}</div></div>`;
   if(v===3)return `<section class="hero">${ph}<div class="w ctr"><div class="sl" id="sl">${d.slides.map((s,i)=>`<div class="${i?"":"on"}"><h1>${s[0]}</h1><p>${s[1]}</p></div>`).join("")}</div><div class="bts"><a class="vm" href="#">${d.vm}</a></div><div class="dots">${d.slides.map((s,i)=>`<button type="button" data-s="${i}" aria-label="${i+1}" aria-current="${!i}"></button>`).join("")}</div></div></section>`;
   return `<section class="hero"><div class="out" aria-hidden="true">HANGA</div>${ph}<div class="w ctr"><div class="yb"><b>30</b><span>${d.yrs}</span></div><h1>${d.h1}</h1><p>${d.desc}</p><div class="bts"><a class="vm" href="#">${d.vm}</a></div></div></section>`;
 }
-function biz(d,l){return `<section class="biz"><div class="w"><div class="t"><small>${d.bizK}</small><h2>${d.bizH}</h2></div><div class="bg">${d.cats.map((c,i)=>`<a class="bc" href="#${SL[i]}"><div class="p">${BIMG[i]?`<img src="img/${BIMG[i]}" alt="" loading="lazy">`:`<i>${d.pp}</i>`}</div><div><em>0${i+1}</em><h3>${c[0]}</h3>${l==="en"?"":`<span class="en">${EN[i]}</span>`}<ul>${c[1].map(x=>`<li>${x}</li>`).join("")}</ul></div></a>`).join("")}</div></div></section>`}
+function biz(d,l){return `<section class="biz"><div class="w"><div class="t"><small>${d.bizK}</small><h2>${d.bizH}</h2></div><div class="bg${VN%2?"":" ev"}">${d.cats.map((c,i)=>OFF[SL[i]]?"":`<a class="bc" href="#${SL[i]}"><div class="p">${BIMG[i]?`<img src="img/${BIMG[i]}" alt="" loading="lazy">`:`<i>${d.pp}</i>`}</div><div><em>0${NUM[i]}</em><h3>${c[0]}</h3>${l==="en"?"":`<span class="en">${EN[i]}</span>`}<ul>${c[1].map(x=>`<li>${x}</li>`).join("")}</ul></div></a>`).join("")}</div></div></section>`}
 function about(d){const a=d.ab;return `<section class="ab2"><div class="w"><div class="ai">${LOGO(34)}</div><h2>${a.h}</h2><p class="abt">${a.p}</p>
 <a class="ov" href="#about"><span class="phl">${a.ph}</span><div><small>COMPANY OVERVIEW</small><b>${a.ovt}</b><span class="vm">${a.more}</span></div></a></div></section>`}
 function proc(d){const p=d.pr;return `<section class="pr"><div class="w"><div class="t"><span class="kk">CONSULTING PROCESS</span><h2>${p.h}</h2><p>${p.p}</p></div><ol class="st">${p.s.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div></section>`}
@@ -399,7 +399,7 @@ for(const l in Y)Object.assign(T[l],Y[l]);
 function aboutPage(d,l){const a=d.ap;return `<section class="sh"><span class="phl">${d.ph}</span><div class="w"><div class="bc2"><a href="#home">${a.home}</a> › ${d.menu[0]}</div><h1>${a.h}</h1><p class="en2">Your Trusted Partner for Food Factory Solutions</p></div></section>
 <section class="ap"><div class="w"><p class="lead">${a.p[0]}</p><div class="bd">${a.p.slice(1).map(x=>`<p>${x}</p>`).join("")}</div></div></section>
 <section class="cr"><div class="w"><div class="t"><h2>${a.ch}</h2><p>${a.cp}</p></div><div class="cg">${a.c.map((x,i)=>`<div><b>0${i+1}</b><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("")}</div></div></section>
-<section class="bl"><div class="w"><h2>${a.bh}</h2><div class="bls">${d.cats.map((c,i)=>`<a href="#${SL[i]}"><em>0${i+1}</em><b>${c[0]}</b>${l==="en"?"":`<span>${EN[i]}</span>`}</a>`).join("")}</div></div></section>`}
+<section class="bl"><div class="w"><h2>${a.bh}</h2><div class="bls${VN%2?"":" ev"}" style="--n:${VN}">${d.cats.map((c,i)=>OFF[SL[i]]?"":`<a href="#${SL[i]}"><em>0${NUM[i]}</em><b>${c[0]}</b>${l==="en"?"":`<span>${EN[i]}</span>`}</a>`).join("")}</div></div></section>`}
 const Z={
 ko:{ap:{home:"홈",h:"식품공장을 이해하는 기업,<br>식품공장의 경쟁력을 높이는 파트너",p:["한가트레이딩(HANGA TRADING)은 식품 제조산업에 대한 깊은 이해와 풍부한 현장 경험을 바탕으로 식품공장의 생산성 향상, 원가절감 및 공정 최적화를 지원하는 종합 솔루션 전문기업입니다.","30년간 식품 제조, 공장 구축, 생산 운영 및 공정개선 경험을 바탕으로 고객의 제조환경과 운영 특성에 적합한 설비, 기자재 및 소모품을 제안하고 공급합니다.","한국과 중국의 사업 거점을 기반으로 경쟁력 있는 제조사를 발굴하고, 품질과 가격경쟁력, 현장 적용성 및 유지관리 효율성을 종합적으로 고려하여 고객에게 최적의 솔루션을 제공하고자 합니다.","자동화 설비, 식품가공·포장설비, 공장 기자재, 식품공장 소모품 공급부터 공장 설계 및 운영 컨설팅까지 식품 제조현장에 필요한 다양한 사업을 전개하고 있습니다.","한가트레이딩은 단순한 제품 공급을 넘어 고객의 현장 고민을 함께 해결하고, 지속적인 공정개선과 제조경쟁력 향상을 지원하는 신뢰받는 비즈니스 파트너가 되겠습니다."],ch:"제조사를 고르는 네 가지 기준",cp:"한국과 중국의 거점에서 발굴한 제조사를 이 기준으로 종합 검토합니다.",c:[["품질","식품 현장에서 오래 쓸 수 있는가"],["가격경쟁력","투자 대비 효과가 분명한가"],["현장 적용성","고객의 공정과 환경에 맞는가"],["유지관리 효율성","관리와 수리가 쉬운가"]],bh:"사업 분야"}},
 zh:{ap:{home:"首页",h:"懂食品工厂的企业，<br>提升食品工厂竞争力的伙伴",p:["韩嘉行（HANGA TRADING）凭借对食品制造业的深刻理解与丰富的现场经验，是一家支持食品工厂提高生产效率、降低成本、优化工艺的综合解决方案专业企业。","依托30年在食品制造、工厂建设、生产运营及工艺改善方面的经验，我们根据客户的生产环境与运营特点，提出并供应合适的设备、材料与耗材。","以韩国与中国的业务据点为基础，我们发掘具有竞争力的制造商，综合考虑品质、价格竞争力、现场适用性与维护效率，为客户提供最佳解决方案。","从自动化设备、食品加工包装设备、工厂材料、食品工厂耗材的供应，到工厂设计与运营咨询，我们开展食品制造现场所需的多项业务。","韩嘉行将超越单纯的产品供应，与客户共同解决现场难题，支持持续的工艺改善与制造竞争力提升，成为值得信赖的商业伙伴。"],ch:"选择制造商的四项标准",cp:"在韩国与中国据点发掘的制造商，均按以下标准综合评估。",c:[["品质","能否在食品现场长期使用"],["价格竞争力","投资效益是否明确"],["现场适用性","是否适合客户的工艺与环境"],["维护效率","管理与维修是否便利"]],bh:"业务领域"}},
@@ -411,7 +411,7 @@ function contactPage(d){const c=d.C,f=c.f;const req=`<span class="rq">*</span>`;
 <button type="button" id="cpy">${c.copy}</button><div class="qr"><figure><img src="qr-wechat.png" width="120" height="120" alt="WeChat QR"><figcaption>WeChat</figcaption></figure><figure><img src="qr-kakao.png" width="120" height="120" alt="KakaoTalk QR"><figcaption>${c.kakao}</figcaption></figure><p>${c.wqr}</p></div></div></div>
 <div class="fm" id="fmw">${sent?`<div class="okb">${LOGO(40)}<b>${f.ok}</b><p>${f.okp}</p><button type="button" id="again">${f.again}</button></div>`:`<form id="cf" novalidate>
 <fieldset><legend>${f.type}${req}</legend><div class="chips">${c.types.map((t,i)=>`<label><input type="radio" name="tp" id="tp${i}" value="${t}"><span>${t}</span></label>`).join("")}</div><div class="er" id="e-tp"></div></fieldset>
-<div class="g2"><div class="fd"><label class="l" for="cat">${f.cat}${req}</label><select id="cat"><option value="">${f.sel}</option>${d.cats.map((x,i)=>`<option value="${SL[i]}">${x[0]}</option>`).join("")}<option value="etc">${f.etc}</option></select><div class="er" id="e-cat"></div></div>
+<div class="g2"><div class="fd"><label class="l" for="cat">${f.cat}${req}</label><select id="cat"><option value="">${f.sel}</option>${d.cats.map((x,i)=>OFF[SL[i]]?"":`<option value="${SL[i]}">${x[0]}</option>`).join("")}<option value="etc">${f.etc}</option></select><div class="er" id="e-cat"></div></div>
 <div class="fd"><label class="l" for="prd">${d.B.prd}</label><input type="text" id="prd" placeholder="${d.B.prdp}"></div>
 <div class="fd"><label class="l" for="co">${f.co}${req}</label><input type="text" id="co" autocomplete="organization"><div class="er" id="e-co"></div></div>
 <div class="fd"><label class="l" for="nm">${f.nm}${req}</label><input type="text" id="nm" autocomplete="name"><div class="er" id="e-nm"></div></div>
@@ -431,6 +431,8 @@ en:{menu:["About Us","Automation & Robotics","Processing & Packaging","Factory M
 f:{type:"Inquiry type",cat:"Business area",sel:"Please select",etc:"Other",co:"Company",nm:"Contact name",ph:"Phone",em:"Email",msg:"Your inquiry",msgp:"Tell us the products and quantities you need, your current equipment, or the process you want to improve.",file:"Attachments",filep:"Photos · drawings · specs (JPG, PNG, PDF, Excel)",agree:"I agree to the collection and use of my personal information.",pvs:"Details",pv:"Collected: company, contact name, phone, email, inquiry, attachments<br>Purpose: replying to consultations and quotes<br>Retention: to be set by company policy",send:"Send inquiry",req:"Required",agr:"Please agree to the collection and use of personal information",note:"We usually reply within one business day.",sending:"Sending…",fail:"We couldn't send your inquiry. Please try again shortly, or reach us by phone or email.",big:"Up to 5 attachments, 10MB each.",ok:"Inquiry received",okp:"We'll review it and get back to you shortly.",again:"Write a new inquiry"}}}};
 for(const l in CC)Object.assign(T[l],CC[l]);
 const SL=["automation","processing","materials","consumables","consulting"];
+// 목록에서 숨길 사업 분야(내용은 그대로 둠). 다시 보이려면 여기서 빼면 됨.
+const OFF={automation:1},NUM=[];let VN=0;{let j=0;SL.forEach((x,i)=>{NUM[i]=OFF[x]?0:++j});VN=j}
 const B={
 ko:{B:{q:"견적문의",qc:"상담 신청",feat:"주력 설비",rest:"그 밖의 취급 설비",list:"취급 품목",svc:"컨설팅 분야",other:"다른 사업 분야",ph2:"현장 사진",prd:"문의 제품",prdp:"예: 자동포장기",biz:[
 {l:"사람이 반복하던 운반·적재·포장 작업을 설비가 맡도록, 공장 규모와 공정에 맞춰 자동화를 제안합니다.",it:[
@@ -547,10 +549,10 @@ function bizPage(d,l,n){const b=d.B,x=b.biz[n],s=SL[n],cs=n===4,q=cs?b.qc:b.q,pl
  const big=it=>`<li><div class="ph">${ph()}</div><div class="tx"><h3>${it[0]}</h3><p>${it[1]}</p><a class="qb" href="#contact?b=${s}&i=${k++}">${q}</a></div></li>`;
  return `<section class="sh"><span class="phl">${d.ph}</span><div class="w"><div class="bc2"><a href="#home">${d.ap.home}</a> › ${d.cats[n][0]}</div><h1>${d.cats[n][0]}</h1>${l==="en"?"":`<p class="en2">${EN[n]}</p>`}<p class="ld">${x.l}</p></div></section>
 <section class="bp"><div class="w">${x.f?`<h2>${x.fh||b.feat}</h2><ul class="fg${x.f.length===1?" one":""}">${x.f.map(big).join("")}</ul><h2 class="gp">${x.rh||b.rest}</h2>`:`<h2>${x.lh||(cs?b.svc:b.list)}</h2>`}<ul class="pl">${x.it.map(row).join("")}</ul>${x.s?`<h2 class="gp">${x.s.h}</h2><ul class="pl">${x.s.it.map(row).join("")}</ul>`:""}</div></section>
-${cs?proc(d):""}<section class="bl"><div class="w"><h2>${b.other}</h2><div class="bls">${d.cats.map((c,i)=>`<a href="#${SL[i]}"${i===n?' aria-current="page"':""}><em>0${i+1}</em><b>${c[0]}</b>${l==="en"?"":`<span>${EN[i]}</span>`}</a>`).join("")}</div></div></section>`}
+${cs?proc(d):""}<section class="bl"><div class="w"><h2>${b.other}</h2><div class="bls${VN%2?"":" ev"}" style="--n:${VN}">${d.cats.map((c,i)=>OFF[SL[i]]?"":`<a href="#${SL[i]}"${i===n?' aria-current="page"':""}><em>0${NUM[i]}</em><b>${c[0]}</b>${l==="en"?"":`<span>${EN[i]}</span>`}</a>`).join("")}</div></div></section>`}
 let sent=false,saved={};
 const FS=()=>{const o={};document.querySelectorAll("#cf [id]").forEach(e=>{if(e.type==="file"||e.classList.contains("er"))return;o[e.id]=/radio|checkbox/.test(e.type)?e.checked:e.value});return o};
-const PG=h=>{h=h.split("?")[0].slice(1);return h==="about"||h==="contact"||SL.includes(h)?h:"home"};
+const PG=h=>{h=h.split("?")[0].slice(1);return h==="about"||h==="contact"||SL.includes(h)&&!OFF[h]?h:"home"};
 function pre(h){const m=h.match(/^#contact\?(.+)$/);if(!m)return;const q=new URLSearchParams(m[1]),n=SL.indexOf(q.get("b")),it=n<0?null:ALL(T[lang].B.biz[n])[+q.get("i")];
  history.replaceState(null,"","#contact");if(!it)return;sent=false;saved={...saved,cat:SL[n],prd:it[0]};for(let k=0;k<5;k++)saved["tp"+k]=k===(it[2]||0)}
 let page=PG(location.hash);
