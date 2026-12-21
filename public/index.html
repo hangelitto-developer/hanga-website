@@ -374,7 +374,7 @@ const IC=['<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>','<
 function head(d,v){return `<div class="ann">${d.ann}</div>
 <header class="hd"><div class="w"><a class="wm" href="#home" aria-label="HANGA TRADING">${LOGO(40)}<span><b>HANGA</b><span class="tr">TRADING</span></span></a>
 <form class="sr" onsubmit="return false"><input id="q" type="search" placeholder="${d.search}" aria-label="search"><button type="submit" aria-label="search">${S('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>')}</button></form>
-<div class="ic">${d.ic.map((t,i)=>`<a href="${i<2?"#contact":"#"}">${S(IC[i])}<span>${t}</span></a>`).join("")}</div>${LG("lg2")}</div></header>
+<div class="ic">${d.ic.map((t,i)=>`<a href="${i<2?"#contact":"/catalog.pdf"}"${i==2?' target="_blank" rel="noopener"':""}>${S(IC[i])}<span>${t}</span></a>`).join("")}</div>${LG("lg2")}</div></header>
 <div class="mn"><div class="w"><nav>${d.menu.map((m,i)=>{const h=i?SL[i-1]:"about";return OFF[h]?"":`<a href="#${h}"${page===h?' aria-current="page"':""}>${m}</a>`}).join("")}</nav><a class="cbt" href="#contact"${page==="contact"?' aria-current="page"':""}>${d.C.btn}</a>${LG("")}</div></div>
 <div class="fl"><a href="tel:+821023306183">${S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}${d.call}</a><a href="#contact">${S(IC[1])}WeChat</a></div>`}
 function foot(d){return `<footer class="ft"><div class="w"><div class="fa">${LOGO(48)}<div><b>HANGA</b><span class="tr">TRADING</span><p>FOOD · EQUIPMENT · GLOBAL SOURCING</p></div></div>
