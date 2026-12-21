@@ -8,5 +8,10 @@
   "keep_vars": true,
   // hanga-website.<계정>.workers.dev 주소 켜기 (도메인 연결 전 시험용)
   "workers_dev": true,
+  // 회사 도메인 (2026-12-21 연결). 배포해도 연결이 유지되도록 여기에도 적어 둠
+  "routes": [
+    { "pattern": "hangatrading.com", "custom_domain": true },
+    { "pattern": "www.hangatrading.com", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }

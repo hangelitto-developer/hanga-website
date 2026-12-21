@@ -24,7 +24,7 @@
 - 언어 3개: ko / zh(简体, `zh-CN`) / en. 문구는 스크립트 안 `T`, `X`, `Y`, `Z`, `CC` 객체에 언어별로 있음. 선택 언어는 localStorage `hanga-lang`.
 - 남아 있는 시안 시절 코드: 변형 `v`는 1(B 시안)로 고정. `hero()`의 다른 분기(v 0,2,3,4)와 관련 CSS는 정리해도 됨.
 - `window.claude?.hot`는 claude.ai 미리보기용 흔적(무해, 정리해도 됨). `claude:search` 메타는 삭제함.
-- 링크 미리보기: `<head>`의 og 태그 + `public/og.png`(1200×630), 탭 아이콘 `favicon.svg`·`apple-touch-icon.png`. **og:url·og:image가 workers.dev 주소라 도메인 연결 후 https://hangatrading.com 으로 바꿀 것.**
+- 링크 미리보기: `<head>`의 og 태그 + `public/og.png`(1200×630), 탭 아이콘 `favicon.svg`·`apple-touch-icon.png`. og:url·og:image는 https://hangatrading.com (2026-12-21 변경).
 - 통계: Cloudflare Web Analytics(쿠키 없음), 본문 끝 beacon 스크립트. 사이트 host는 workers.dev로 등록됨, 도메인 연결 후 Web Analytics에서 도메인 추가 필요할 수 있음. 해시 라우팅이라 페이지별 구분은 안 됨. GA4는 대표가 측정 ID 주면 추가(개인정보 문구에 통계 수집 한 줄 필요).
 
 ## 디자인 결정
@@ -94,3 +94,4 @@
 - 2026-12-21 메인 첫 화면 배경 hero.jpg(대표가 보낸 AI 공장 전경, 1920×1080으로 맞춤). 사진이 들어가서 첫 화면 자리 표시 글자도 사라짐.
 - 2026-12-21 메인 사업 카드 사진: BIMG[1] 식품가공·포장설비 = card-processing.jpg(AI, 파우치 포장기), BIMG[2] 공장 기자재 = card-materials.jpg(AI, 판넬 복도·위생문·릴호스), BIMG[4] 컨설팅 = card-consulting.jpg(AI, 현장 상담), BIMG[3] 소모품 = card-consumables.jpg(AI, 소모품 선반). 메인·페이지 사진 자리 모두 채움(자동화 설비 카드 BIMG[0]은 숨김이라 비어 있음).
 - 2026-12-21 메인 공장 기자재 카드 세 번째 줄 `유량계·스팀필터` → `세척용 릴호스`(清洗用卷管器 / Washdown hose reels).
+- 2026-12-21 도메인 연결 완료: 네임서버 Cloudflare로 변경(20:58), 영역 Active(21:00). Squarespace 사이트 기록(A 4줄, www CNAME) 삭제, Worker `hanga-website`에 hangatrading.com·www.hangatrading.com 사용자 지정 도메인 연결(wrangler.jsonc `routes`에도 적음). 메일 기록(MX·SPF·DKIM)과 _domainconnect는 그대로. workers.dev 주소도 계속 켜 둠. 남은 것: Web Analytics에 도메인 추가 확인, 카카오 공유 디버거 캐시 초기화, Resend 도메인 인증(MAIL_FROM noreply@, AUTO_REPLY=1), 첨부파일 시험, 칭다오에서 접속 확인.
