@@ -1,0 +1,2 @@
+Pretendard (github.com/orioncactus/pretendard), Inter, Noto Sans SC:
+all licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
