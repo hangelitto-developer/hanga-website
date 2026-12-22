@@ -620,12 +620,12 @@ function bizPage(d,l,n){const b=d.B,x=b.biz[n],s=SL[n],cs=n===4,q=cs?b.qc:b.q,pl
 ${cs?proc(d):""}<section class="bl"><div class="w"><h2>${b.other}</h2><div class="bls${VN%2?"":" ev"}" style="--n:${VN}">${d.cats.map((c,i)=>OFF[SL[i]]?"":`<a href="#${SL[i]}"${i===n?' aria-current="page"':""}><em>0${NUM[i]}</em><b>${c[0]}</b>${l==="en"?"":`<span>${EN[i]}</span>`}</a>`).join("")}</div></div></section>`}
 
 // A/S 페이지. open:false면 메뉴에 안 보이고 주소(#care)로만 열림. 대표 승인 후 true로 바꾸면 메뉴에 나옴
-const CARE={nav:"A/S·기술지원",tab:"as",open:false,sent:false};
+const CARE={nav:"A/S·기술지원",tab:"as",open:false,sent:false,tel:"1234-5678"}; // tel은 임시 번호. 진짜 번호가 정해지면 바꾸고 아래 .tl2를 전화 링크(a href="tel:")로 되돌릴 것
 const careSel=(id,l,o)=>`<div class="fd"><label class="l" for="${id}">${l}<span class="rq">*</span></label><select id="${id}" data-rq><option value="">선택해 주세요</option>${o.map(x=>`<option>${x}</option>`).join("")}</select><div class="er" id="e-${id}"></div></div>`;
 const careIn=(id,l,p,r,t)=>`<div class="fd"><label class="l" for="${id}">${l}${r?'<span class="rq">*</span>':""}</label><input type="${t||"text"}" id="${id}" placeholder="${p||""}"${r?" data-rq":""}><div class="er" id="e-${id}"></div></div>`;
 const REG=["서울·경기","인천","강원","대전·세종·충청","광주·전라","대구·경북","부산·울산·경남","제주"];
 function careForm(){const a=CARE.tab==="as",ck=(n,o,t)=>`<div class="chips">${o.map(x=>`<label><input type="${t}" name="${n}" value="${x}"><span>${x}</span></label>`).join("")}</div>`;
- if(CARE.sent)return `<div class="cok" id="cok" tabindex="-1"><h3>${a?"A/S 신청이 접수되었습니다":"협력업체 등록 신청이 접수되었습니다"}</h3><p>내용을 확인한 뒤 담당자가 연락드리겠습니다.${a?"<br>생산이 멈춘 상황이라면 010-2330-6183으로 전화해 주세요.":""}</p><button type="button" data-care="${CARE.tab}">새로 작성하기</button></div>`;
+ if(CARE.sent)return `<div class="cok" id="cok" tabindex="-1"><h3>${a?"A/S 신청이 접수되었습니다":"협력업체 등록 신청이 접수되었습니다"}</h3><p>내용을 확인한 뒤 담당자가 연락드리겠습니다.${a?"<br>생산이 멈춘 상황이라면 "+CARE.tel+"로 전화해 주세요.":""}</p><button type="button" data-care="${CARE.tab}">새로 작성하기</button></div>`;
  return `<div class="ctab" role="tablist"><button type="button" role="tab" data-care="as" aria-selected="${a}">A/S 신청</button><button type="button" role="tab" data-care="pt" aria-selected="${!a}">협력업체 등록</button></div>
 <form class="fm" id="caref" novalidate>${a?`<fieldset><legend>지금 상태<span class="rq">*</span></legend>${ck("st",ST,"radio")}<div class="er" id="e-st"></div></fieldset>
 <div class="g2">${careIn("k1","설비 종류","예: 자동포장기",1)}${careIn("k2","제조사·모델명","모르면 비워 두세요")}${careSel("k3","공장 지역",REG)}${careIn("k4","회사명","",1)}${careIn("k5","담당자명","",1)}${careIn("k6","연락처","",1,"tel")}</div>
@@ -648,7 +648,7 @@ const FV=[["접수","신청서나 전화로 증상과 사진을 받습니다."],
 const FQ=[["한가트레이딩에서 사지 않은 기계도 되나요?","신청하실 수 있습니다. 기종과 제조사를 확인한 뒤 지원할 수 있는지 먼저 알려 드립니다."],["비용은 어떻게 정해지나요?","출장비, 수리비, 부품비로 나누어 견적을 드립니다. 동의하시기 전에는 수리를 시작하지 않습니다."],["도면이나 매뉴얼이 없는데 괜찮나요?","명판 사진을 보내 주세요. 칭다오 법인이 중국 제조사에 자료를 요청합니다. 제조사가 없어졌거나 자료를 주지 않으면 현품을 보고 대체 부품을 찾습니다."],["어느 지역까지 방문하나요?","지역별 협력업체를 늘려 가고 있습니다. 공장 지역을 적어 주시면 방문할 수 있는지 확인해 드립니다."],["부품만 살 수도 있나요?","네. 신청서에서 ‘부품만 필요해요’를 고르고 부품 사진이나 규격을 보내 주세요."]];
 const sub=["지금 바로 도움이 필요합니다","소음, 불량, 반복되는 오류","모델명을 몰라도 됩니다","고장 나기 전에 미리"];
 return `${CARE.open?"":'<p class="pvw">공개 전 확인용 페이지입니다</p>'}<section class="sh ch"><div class="w"><div><div class="bc2"><a href="#home">${d.ap.home}</a> › ${CARE.nav}</div><h1>A/S·기술지원</h1><p class="en2">HANGA CARE</p><p class="ld">중국산 설비가 고장 나면 누구에게 연락해야 할까요.<br>국내 기술자와 중국 제조사를 한 창구에서 연결합니다.</p><a class="ptl" href="#care" data-care="pt" data-go>수리업체이신가요? 협력업체 등록</a></div>
-<div class="qk"><h2>어떤 도움이 필요하세요?</h2>${ST.map((t,i)=>`<button type="button" data-care="as" data-go data-st="${i}"><span>${t}<small>${sub[i]}</small></span><i aria-hidden="true">→</i></button>`).join("")}<a class="tl2" href="tel:+821023306183"><span>급하면 전화가 빠릅니다</span><b>010-2330-6183</b></a></div></div></section>
+<div class="qk"><h2>어떤 도움이 필요하세요?</h2>${ST.map((t,i)=>`<button type="button" data-care="as" data-go data-st="${i}"><span>${t}<small>${sub[i]}</small></span><i aria-hidden="true">→</i></button>`).join("")}<div class="tl2"><span>급하면 전화가 빠릅니다</span><b>${CARE.tel}</b></div></div></div></section>
 <section class="sx"><div class="w"><h2>이런 문제로 연락하세요</h2><p class="in">원인을 몰라도 괜찮습니다. 보이는 증상만 알려 주시면 됩니다.</p><dl class="pb">${PB.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></div></section>
 <section class="rl"><div class="w"><h2>공장은 한 곳에만 연락하면 됩니다</h2><p class="in">중국 제조사와의 통역, 도면 요청, 부품 주문을 고객이 직접 하지 않아도 됩니다.</p><ul><li><b>고객 공장</b><span>증상과 사진을 보냅니다.</span></li><li class="ln" aria-hidden="true"></li><li class="me"><b>한가트레이딩</b><span>원인을 확인하고, 견적을 검토하고, 일정을 맞춥니다.</span></li><li class="ln" aria-hidden="true"></li><li class="two"><div><b>국내 전문 기술자</b><span>현장을 방문해 점검하고 수리합니다.</span></div><div><b>칭다오 법인과 중국 제조사</b><span>도면, 제어 프로그램, 부품 규격을 확인합니다.</span></div></li></ul></div></section>
 <section class="sx g"><div class="w"><h2>접수부터 기록까지</h2><p class="in">단계마다 담당자가 진행 상황을 알려 드립니다.</p><ol class="fv">${FV.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div></section>
@@ -671,7 +671,7 @@ document.addEventListener("submit",e=>{if(e.target.id!=="caref")return;e.prevent
  const btn=F.querySelector(".sb"),old=btn.textContent,es=$("e-care");btn.disabled=true;btn.textContent="보내는 중…";es.textContent="";
  fetch("/api/inquiry",{method:"POST",body:fd}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw 0}))
  .then(()=>{CARE.sent=true;const w=document.querySelector("#cform .fw");if(!w)return;w.innerHTML=careForm();$("cok").scrollIntoView({block:"center"});$("cok").focus({preventScroll:true})})
- .catch(()=>{btn.disabled=false;btn.textContent=old;es.textContent="전송하지 못했습니다. 잠시 후 다시 시도하시거나 010-2330-6183으로 전화해 주세요."})});
+ .catch(()=>{btn.disabled=false;btn.textContent=old;es.textContent="전송하지 못했습니다. 잠시 후 다시 시도하시거나 "+CARE.tel+"로 전화해 주세요."})});
 let sent=false,saved={};
 const FS=()=>{const o={};document.querySelectorAll("#cf [id]").forEach(e=>{if(e.type==="file"||e.classList.contains("er"))return;o[e.id]=/radio|checkbox/.test(e.type)?e.checked:e.value});return o};
 const PG=h=>{h=h.split("?")[0].slice(1);return h==="about"||h==="contact"||h==="care"||SL.includes(h)&&!OFF[h]?h:"home"};
