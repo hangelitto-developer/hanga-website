@@ -13,8 +13,8 @@
 //   MAIL_FROM                 보내는 주소, 예: 한가트레이딩 <noreply@hangatrading.com>
 //   AUTO_REPLY                "1" 이면 고객에게 접수 확인 메일
 
-const CATS = ["automation", "processing", "materials", "consumables", "consulting", "etc"];
-const CAT_KO = { automation: "자동화 설비", processing: "식품가공·포장설비", materials: "공장 기자재", consumables: "식품공장 소모품", consulting: "식품공장 컨설팅", etc: "기타" };
+const CATS = ["automation", "processing", "materials", "consumables", "consulting", "etc", "as", "partner"];
+const CAT_KO = { automation: "자동화 설비", processing: "식품가공·포장설비", materials: "공장 기자재", consumables: "식품공장 소모품", consulting: "식품공장 컨설팅", etc: "기타", as: "A/S·기술지원", partner: "협력업체 등록" };
 const LANGS = ["ko", "zh", "en"];
 const MAX_FILES = 5;
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
