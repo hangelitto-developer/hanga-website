@@ -107,3 +107,4 @@
 - 2026-12-21 대표 요청: mixtank.jpg·tiltkettle.jpg 양옆 흐림(모자이크처럼 보임) 없앰 → 세로 사진에서 기계 부분만 16:10으로 잘라 씀. 작은 경고 스티커 흐림도 뺌.
 - 2026-12-21 컨설팅 "생산성 향상·원가절감"(4-2, cs-line.jpg)을 대표가 보낸 AI 사진(컨베이어 라인+태블릿 작업자)으로 교체.
 - 2026-12-21 카탈로그 PDF: 대표가 시안 07(미니멀 여백, 로고 빨강·금색)을 골라 public/catalog.pdf(9쪽, 약 1.9MB)로 올림. 상단 "카탈로그" 버튼(아이콘 i==2)이 /catalog.pdf를 새 탭으로 연다. 생성 스크립트는 세션 scratchpad(cat/final.py)에만 있었음. 사이트 내용이 바뀌면 PDF도 다시 만들어야 함. 이미지에 CSS filter를 쓰면 PDF가 10MB 넘게 커지니 쓰지 말 것.
+- 2026-12-22 홈 화면 아이콘·앱처럼 실행(PWA): manifest.webmanifest(이름 "한가트레이딩", standalone), icon-192/512/maskable-512.png, apple-touch-icon.png(180, 흰 바탕 H), favicon.ico+svg, sw.js(페이지는 항상 인터넷에서 받고 끊겼을 때만 /offline 안내. 사이트 내용은 저장 안 함), offline.html. 로컬 wrangler dev에서 크롬 설치 조건 오류 0, 오프라인 화면 확인. 실제 갤럭시·아이폰 확인은 아직.

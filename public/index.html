@@ -17,8 +17,16 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<!-- 브라우저 탭 아이콘, 휴대전화 홈 화면 아이콘(갤럭시·아이폰), 앱처럼 실행 -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="application-name" content="한가트레이딩">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한가트레이딩">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="/fonts/pretendard/pretendard.css">
 <link rel="stylesheet" href="/fonts/google/google.css">
 <style>
@@ -610,6 +618,7 @@ function reveal(){
   }
 }
 render();
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
 addEventListener("hashchange",()=>{page=PG(location.hash);pre(location.hash);scrollTo(0,0);render()});
 window.claude?.hot?.snapshot?.(()=>({form:{...saved,...FS()}}));
 document.addEventListener("input",e=>{const x=e.target.closest("#cf [id]");if(x){const er=document.getElementById("e-"+(x.name==="tp"?"tp":x.id));if(er)er.textContent=""}});
