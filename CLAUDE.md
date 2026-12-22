@@ -110,3 +110,4 @@
 - 2026-12-22 홈 화면 아이콘·앱처럼 실행(PWA): manifest.webmanifest(이름 "한가트레이딩", standalone), icon-192/512/maskable-512.png, apple-touch-icon.png(180, 흰 바탕 H), favicon.ico+svg, sw.js(페이지는 항상 인터넷에서 받고 끊겼을 때만 /offline 안내. 사이트 내용은 저장 안 함), offline.html. 로컬 wrangler dev에서 크롬 설치 조건 오류 0, 오프라인 화면 확인. 실제 갤럭시·아이폰 확인은 아직.
 - 2026-12-22 A/S 페이지(#care) 임시 공개: 메뉴에는 없고 https://hangatrading.com/#care 주소로만 열림(대표 확인용). 승인되면 index.html의 `CARE.open`을 true로. 신청서는 /api/inquiry로 저장(category `as`/`partner`). 한국어만 있음, 메뉴에 올리기 전 zh/en 필요. 전국 A/S망이 있다고 쓰지 말 것.
 - 2026-12-22 A/S 페이지 전화번호는 임시 번호 1234-5678(CARE.tel, 눌러도 연결 안 됨). 메뉴에 올리기 전에 진짜 번호로 꼭 바꿀 것. 사이트 나머지 번호는 그대로.
+- 2026-12-22 A/S 페이지를 한국어 메뉴에 올림(CARE.menu). 중문·영문 메뉴는 번역 전이라 숨김. 임시 번호라 "준비 중" 띠 유지, 내용·번호 확정 후 CARE.open=true.
