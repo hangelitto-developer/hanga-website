@@ -359,7 +359,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .pb{border-top:2px solid #1b1e27;margin:0}
 .pb div{display:grid;grid-template-columns:15em minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid #e4e6ea}
 .pb dt{font-weight:800;font-size:18px}.pb dd{margin:0;color:#4a4f57;font-size:16.5px;line-height:1.65}
-.rl{background:#1b1e27;color:#fff;padding:clamp(52px,7vw,88px) 0}.rl h2{color:#fff!important}.rl .in{color:#c9ccd3;font-size:17px;margin:0 0 32px}.ptl{display:flex;justify-content:space-between;gap:16px;max-width:30em;margin-top:32px;padding:20px 0 10px;font-weight:700;font-size:17px;border-top:1px solid #ffffff55}.ptl i{font:800 18px Inter;font-style:normal}.ch .ch1{font-size:clamp(23px,2.5vw,32px);line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:22px 0 16px;color:#fff}
+.rl{background:#1b1e27;color:#fff;padding:clamp(52px,7vw,88px) 0}.rl h2{color:#fff!important}.rl .in{color:#c9ccd3;font-size:17px;margin:0 0 32px}.ch .ch1{font-size:clamp(23px,2.5vw,32px);line-height:1.45;font-weight:800;letter-spacing:-.02em;margin:22px 0 16px;color:#fff}
 .rl ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.15fr) 56px minmax(0,1.25fr);align-items:stretch}
 .rl li{border:1px solid #ffffff38;padding:22px}.rl li.me{background:var(--red);border-color:var(--red)}.rl li.ln{border:0;padding:0;align-self:center;height:2px;background:var(--gold)}
 .rl b{display:block;font-size:19px;margin-bottom:6px}.rl span{color:#d5d8de;font-size:15.5px;line-height:1.6;display:block}.rl .me span{color:#fff}.rl li.two{border:0;padding:0;display:grid;gap:12px}.rl .two div{border:1px solid #ffffff38;padding:18px 22px}
@@ -370,10 +370,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .fq{border-top:2px solid #1b1e27}.fq details{border-bottom:1px solid #e4e6ea}.fq summary{cursor:pointer;font-weight:700;font-size:18px;padding:20px 4px;min-height:44px}.fq p{margin:0;padding:0 4px 22px;color:#4a4f57;font-size:16.5px;line-height:1.75;max-width:46em}
 .cf{background:#f4f5f7;padding:clamp(52px,7vw,96px) 0}
 .cf>.w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,4vw,60px);align-items:start}
-.ctab{display:grid;grid-template-columns:1fr 1fr}
-.ctab button{min-height:60px;border:0;background:#e2e5ea;color:#4a4f57;font-weight:700;font-size:17px}
-.ctab button[aria-selected=true]{background:#fff;color:#1b1e27;box-shadow:inset 0 4px var(--red)}
-.cf .fm{border-top:0}
+.cf .cft{font-size:22px;font-weight:800;margin:0 0 22px}
 .cf ol{list-style:none;margin:0 0 28px;padding:0;counter-reset:c}
 .cf ol li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);padding:15px 0;border-bottom:1px solid #d9dde2}
 .cf ol li::before{content:counter(c);font:900 20px/1.3 Inter,sans-serif;color:var(--red)}
@@ -383,7 +380,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 @media(min-width:900px) and (max-width:1200px){.mn nav a{padding-left:8px;padding-right:8px;font-size:14.5px}}
 .lim{color:#5d626a;font-size:14.5px;line-height:1.7;margin:18px 0 0}
 @media(max-width:900px){.ch .w,.cf>.w{grid-template-columns:1fr}.rl ul{grid-template-columns:1fr}.rl li.ln{width:2px;height:22px;justify-self:center}.fv{grid-template-columns:1fr}.fv li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:16px 0;border-bottom:1px solid #d9dde2}.fv li::before{grid-row:1/3}.fv b{margin:0 0 2px}.pb div{grid-template-columns:1fr;gap:4px;padding:16px 0}.cf .fw{order:-1}.cf .fm{order:0}}
-@media(max-width:560px){.ch .bts a{flex:1;padding:0 10px;font-size:16px}.ctab button{font-size:16px}}
+@media(max-width:560px){.ch .bts a{flex:1;padding:0 10px;font-size:16px}}
 </style>
 <main id="stage"></main>
 
@@ -621,53 +618,47 @@ function bizPage(d,l,n){const b=d.B,x=b.biz[n],s=SL[n],cs=n===4,q=cs?b.qc:b.q,pl
 ${cs?proc(d):""}<section class="bl"><div class="w"><h2>${b.other}</h2><div class="bls${VN%2?"":" ev"}" style="--n:${VN}">${d.cats.map((c,i)=>OFF[SL[i]]?"":`<a href="#${SL[i]}"${i===n?' aria-current="page"':""}><em>0${NUM[i]}</em><b>${c[0]}</b>${l==="en"?"":`<span>${EN[i]}</span>`}</a>`).join("")}</div></div></section>`}
 
 // A/S 페이지. menu:한국어 메뉴에 표시(중문·영문은 번역 전이라 숨김). open:false면 "준비 중" 띠가 보임. 내용과 전화번호 확정 후 true
-const CARE={nav:"A/S·기술지원",tab:"as",menu:true,open:false,sent:false,tel:"1234-5678"}; // tel은 임시 번호. 진짜 번호가 정해지면 바꾸고 아래 .tl2를 전화 링크(a href="tel:")로 되돌릴 것
+const CARE={nav:"A/S·기술지원",menu:true,open:false,sent:false,tel:"1234-5678"}; // tel은 임시 번호. 진짜 번호가 정해지면 바꾸고 아래 .tl2를 전화 링크(a href="tel:")로 되돌릴 것
 const careSel=(id,l,o)=>`<div class="fd"><label class="l" for="${id}">${l}<span class="rq">*</span></label><select id="${id}" data-rq><option value="">선택해 주세요</option>${o.map(x=>`<option>${x}</option>`).join("")}</select><div class="er" id="e-${id}"></div></div>`;
 const careIn=(id,l,p,r,t)=>`<div class="fd"><label class="l" for="${id}">${l}${r?'<span class="rq">*</span>':""}</label><input type="${t||"text"}" id="${id}" placeholder="${p||""}"${r?" data-rq":""}><div class="er" id="e-${id}"></div></div>`;
 const REG=["서울·경기","인천","강원","대전·세종·충청","광주·전라","대구·경북","부산·울산·경남","제주"];
-function careForm(){const a=CARE.tab==="as",ck=(n,o,t)=>`<div class="chips">${o.map(x=>`<label><input type="${t}" name="${n}" value="${x}"><span>${x}</span></label>`).join("")}</div>`;
- if(CARE.sent)return `<div class="cok" id="cok" tabindex="-1"><h3>${a?"A/S 신청이 접수되었습니다":"협력업체 등록 신청이 접수되었습니다"}</h3><p>내용을 확인한 뒤 담당자가 연락드리겠습니다.${a?"<br>생산이 멈춘 상황이라면 "+CARE.tel+"로 전화해 주세요.":""}</p><button type="button" data-care="${CARE.tab}">새로 작성하기</button></div>`;
- return `<div class="ctab" role="tablist"><button type="button" role="tab" data-care="as" aria-selected="${a}">A/S 신청</button><button type="button" role="tab" data-care="pt" aria-selected="${!a}">협력업체 등록</button></div>
-<form class="fm" id="caref" novalidate>${a?`<fieldset><legend>지금 상태<span class="rq">*</span></legend>${ck("st",ST,"radio")}<div class="er" id="e-st"></div></fieldset>
+function careForm(){const ck=(n,o,t)=>`<div class="chips">${o.map(x=>`<label><input type="${t}" name="${n}" value="${x}"><span>${x}</span></label>`).join("")}</div>`;
+ if(CARE.sent)return `<div class="cok" id="cok" tabindex="-1"><h3>A/S 신청이 접수되었습니다</h3><p>내용을 확인한 뒤 담당자가 연락드리겠습니다.<br>생산이 멈춘 상황이라면 ${CARE.tel}로 전화해 주세요.</p><button type="button" data-care>새로 작성하기</button></div>`;
+ return `<form class="fm" id="caref" novalidate><h3 class="cft">A/S 신청</h3><fieldset><legend>지금 상태<span class="rq">*</span></legend>${ck("st",ST,"radio")}<div class="er" id="e-st"></div></fieldset>
 <div class="g2">${careIn("k1","설비 종류","예: 자동포장기",1)}${careIn("k2","제조사·모델명","모르면 비워 두세요")}${careSel("k3","공장 지역",REG)}${careIn("k4","회사명","",1)}${careIn("k5","담당자명","",1)}${careIn("k6","연락처","",1,"tel")}</div>
 <div class="fd" style="margin-bottom:22px"><label class="l" for="k7">고장 증상<span class="rq">*</span></label><textarea id="k7" data-rq placeholder="언제부터 어떤 문제가 있는지, 화면에 뜬 오류 번호가 있으면 함께 적어 주세요."></textarea><div class="er" id="e-k7"></div></div>
-<div class="fd"><label class="l" for="k8">사진 첨부</label><div class="fl2"><input type="file" id="k8" multiple accept=".jpg,.jpeg,.png,.pdf"><span>설비 전체, 고장 부위, 명판 사진이 있으면 원인을 더 빨리 찾습니다. (JPG, PNG, PDF 5개까지)</span></div><div class="er" id="e-k8"></div></div>`
-:`<fieldset><legend>전문분야<span class="rq">*</span> (여러 개 선택)</legend>${ck("sp",["식품·포장기계","전기·PLC 제어","로봇·자동화","펌프·모터·감속기","스테인리스·위생배관","냉동·공조·스팀"],"checkbox")}<div class="er" id="e-sp"></div></fieldset>
-<div class="g2">${careIn("k1","업체명 또는 성함","",1)}${careIn("k2","담당자명","",1)}${careIn("k6","연락처","",1,"tel")}${careIn("k9","이메일","",0,"email")}${careSel("k3","활동 지역",REG)}${careIn("k10","경력","예: 15년",1)}</div>
-<div class="fd" style="margin-bottom:22px"><label class="l" for="k7">주요 수리 경험과 자격증</label><textarea id="k7" placeholder="다뤄 본 설비와 제조사, 보유한 자격증, 가입한 보험을 적어 주세요."></textarea></div>
-<div class="fd"><label class="l" for="k8">회사 소개서·자격증 첨부</label><div class="fl2"><input type="file" id="k8" multiple accept=".jpg,.jpeg,.png,.pdf"><span>JPG, PNG, PDF 5개까지, 하나에 10MB 이하</span></div><div class="er" id="e-k8"></div></div>`}
+<div class="fd"><label class="l" for="k8">사진 첨부</label><div class="fl2"><input type="file" id="k8" multiple accept=".jpg,.jpeg,.png,.pdf"><span>설비 전체, 고장 부위, 명판 사진이 있으면 원인을 더 빨리 찾습니다. (JPG, PNG, PDF 5개까지)</span></div><div class="er" id="e-k8"></div></div>
 <input type="text" id="khp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-<label class="ag"><input type="checkbox" id="kag"><span>개인정보 수집·이용에 동의합니다<span class="rq">*</span></span></label><details><summary>내용 보기</summary><p>수집 항목: 회사명, 담당자명, 연락처${a?"":", 이메일, 경력"}, 신청 내용, 첨부파일<br>이용 목적: ${a?"A/S 상담과 견적 회신":"협력업체 등록 검토와 연락"}<br>보유 기간: 회사 방침 확정 후 기재</p></details><div class="er" id="e-kag"></div>
-<button class="sb" type="submit" style="margin-top:14px">${a?"A/S 신청하기":"협력업체 등록하기"}</button><div class="er" id="e-care"></div></form>`}
+<label class="ag"><input type="checkbox" id="kag"><span>개인정보 수집·이용에 동의합니다<span class="rq">*</span></span></label><details><summary>내용 보기</summary><p>수집 항목: 회사명, 담당자명, 연락처, 신청 내용, 첨부파일<br>이용 목적: A/S 상담과 견적 회신<br>보유 기간: 회사 방침 확정 후 기재</p></details><div class="er" id="e-kag"></div>
+<button class="sb" type="submit" style="margin-top:14px">A/S 신청하기</button><div class="er" id="e-care"></div></form>`}
 const ST=["생산이 멈췄어요","가동은 되지만 이상이 있어요","부품만 필요해요","정기점검을 원해요"];
 const SV=x=>`<svg viewBox="0 0 92 69" fill="none" stroke="#1b1e27" stroke-width="2" aria-hidden="true">${x}</svg>`;
 const PH3=[[SV('<rect x="17" y="16" width="58" height="37" fill="#eceef1"/><circle cx="22" cy="21" r="1.2"/><circle cx="70" cy="21" r="1.2"/><circle cx="22" cy="48" r="1.2"/><circle cx="70" cy="48" r="1.2"/><path d="M28 26h22M28 41h30"/><path stroke="#c63a2f" stroke-width="4" d="M28 33.500h36"/>'),"명판","제조사, 모델명, 제조번호가 적힌 금속판"],[SV('<path d="M12 57h68M20 57V31h30v26M50 43h26v14M27 31l-6-14h28l-6 14" fill="#eceef1"/><circle cx="57" cy="50" r="3"/><circle cx="69" cy="50" r="3"/>'),"설비 전체","한 걸음 물러나 앞뒤가 다 보이게"],[SV('<rect x="17" y="13" width="58" height="43" fill="#eceef1"/><path stroke="#c63a2f" stroke-width="3" d="M46 21v14M46 40v3"/><path d="M27 50h38"/>'),"고장 부위와 오류 화면","멈춘 자리, 터치 화면에 뜬 번호"]];
-function careSide(){const a=CARE.tab==="as";return a?`<h2>사진 세 장이면<br>원인을 더 빨리 찾습니다</h2><p style="color:#4a4f57;font-size:17px;line-height:1.75;margin:0 0 14px">같은 기계라도 제조사와 모델에 따라 부품이 다릅니다. 가능한 것만 보내 주세요.</p><ul class="sh3">${PH3.map(x=>`<li>${x[0]}<div><b>${x[1]}</b><span>${x[2]}</span></div></li>`).join("")}</ul><p class="lim">협력망을 넓혀 가는 단계라 지역과 기종에 따라 지원이 어려울 수 있습니다. 가능한지 먼저 확인해 알려 드립니다.</p>`
-:`<h2>함께할 기술업체를 찾습니다</h2><p style="color:#4a4f57;font-size:17px;line-height:1.75;margin:0 0 20px">식품공장 설비를 고칠 수 있는 전문업체와 기술자를 모십니다. 설비의 도면과 부품은 칭다오 법인이 제조사와 확인해 돕습니다.</p><ol><li><b>등록</b><span>전문분야와 활동 지역을 알려 주세요.</span></li><li><b>확인</b><span>경력, 자격, 보험을 확인합니다.</span></li><li><b>협의</b><span>수리비 기준과 책임 범위를 정하고 계약합니다.</span></li><li><b>연결</b><span>지역과 분야가 맞는 수리 건을 안내합니다.</span></li></ol>`}
+function careSide(){return `<h2>사진 세 장이면<br>원인을 더 빨리 찾습니다</h2><p style="color:#4a4f57;font-size:17px;line-height:1.75;margin:0 0 14px">같은 기계라도 제조사와 모델에 따라 부품이 다릅니다. 가능한 것만 보내 주세요.</p><ul class="sh3">${PH3.map(x=>`<li>${x[0]}<div><b>${x[1]}</b><span>${x[2]}</span></div></li>`).join("")}</ul><p class="lim">협력망을 넓혀 가는 단계라 지역과 기종에 따라 지원이 어려울 수 있습니다. 가능한지 먼저 확인해 알려 드립니다.</p>`}
 function carePage(d){const PB=[["포장기·충전기","실링이 터지거나 새는 경우, 중량이 맞지 않는 경우, 봉투나 필름이 걸리는 경우"],["컨베이어·이송 설비","벨트가 한쪽으로 쏠리는 경우, 모터나 감속기에서 소리나 열이 나는 경우"],["가열·교반 설비","온도가 오르지 않는 경우, 교반기가 떨리거나 멈추는 경우, 스팀이 새는 경우"],["여과기·탱크·배관","압력이 떨어지는 경우, 밸브나 이음새에서 새는 경우"],["전기·제어","터치 화면이 켜지지 않거나 오류가 반복되는 경우, 인버터·서보모터·센서 이상"],["교체부품","단종됐거나 모델명을 몰라서 부품을 구하지 못하는 경우"]];
 const FV=[["접수","신청서나 전화로 증상과 사진을 받습니다."],["원인 확인","담당자가 전화로 확인하고, 필요하면 제조사에 자료를 요청합니다."],["견적 검토","수리업체 견적을 저희가 한 번 더 살펴본 뒤 안내합니다."],["수리","비용과 일정에 동의하시면 전문 기술자가 방문합니다."],["기록","고친 내용과 바꾼 부품을 남겨 다음 고장에 대비합니다."]];
 const FQ=[["한가트레이딩에서 사지 않은 기계도 되나요?","신청하실 수 있습니다. 기종과 제조사를 확인한 뒤 지원할 수 있는지 먼저 알려 드립니다."],["비용은 어떻게 정해지나요?","출장비, 수리비, 부품비로 나누어 견적을 드립니다. 동의하시기 전에는 수리를 시작하지 않습니다."],["도면이나 매뉴얼이 없는데 괜찮나요?","명판 사진을 보내 주세요. 칭다오 법인이 현지 제조사에 자료를 요청합니다. 제조사가 없어졌거나 자료를 주지 않으면 현품을 보고 대체 부품을 찾습니다."],["어느 지역까지 방문하나요?","지역별 협력업체를 늘려 가고 있습니다. 공장 지역을 적어 주시면 방문할 수 있는지 확인해 드립니다."],["부품만 살 수도 있나요?","네. 신청서에서 ‘부품만 필요해요’를 고르고 부품 사진이나 규격을 보내 주세요."]];
 const sub=["지금 바로 도움이 필요합니다","소음, 불량, 반복되는 오류","모델명을 몰라도 됩니다","고장 나기 전에 미리"];
-return `${CARE.open?"":'<p class="pvw">준비 중인 페이지입니다. 전화번호는 임시 번호입니다.</p>'}<section class="sh ch"><div class="w"><div><div class="bc2"><a href="#home">${d.ap.home}</a> › ${CARE.nav}</div><h1>A/S·기술지원</h1><p class="en2">HANGA CARE</p><p class="ch1">설비 공급에서 사후관리까지,<br>한가트레이딩이 함께합니다.</p><p class="ld">국내 전문 기술업체와 현지 제조사를 연계하여<br>고객의 안정적인 생산 운영을 지원합니다.</p><a class="ptl" href="#care" data-care="pt" data-go>A/S 전문 협력업체 모집 및 등록<i aria-hidden="true">→</i></a></div>
-<div class="qk"><h2>어떤 도움이 필요하세요?</h2>${ST.map((t,i)=>`<button type="button" data-care="as" data-go data-st="${i}"><span>${t}<small>${sub[i]}</small></span><i aria-hidden="true">→</i></button>`).join("")}<div class="tl2"><span>급하면 전화가 빠릅니다</span><b>${CARE.tel}</b></div></div></div></section>
+return `${CARE.open?"":'<p class="pvw">준비 중인 페이지입니다. 전화번호는 임시 번호입니다.</p>'}<section class="sh ch"><div class="w"><div><div class="bc2"><a href="#home">${d.ap.home}</a> › ${CARE.nav}</div><h1>A/S·기술지원</h1><p class="en2">HANGA CARE</p><p class="ch1">설비 공급에서 사후관리까지,<br>한가트레이딩이 함께합니다.</p><p class="ld">국내 전문 기술업체와 현지 제조사를 연계하여<br>고객의 안정적인 생산 운영을 지원합니다.</p></div>
+<div class="qk"><h2>어떤 도움이 필요하세요?</h2>${ST.map((t,i)=>`<button type="button" data-care data-go data-st="${i}"><span>${t}<small>${sub[i]}</small></span><i aria-hidden="true">→</i></button>`).join("")}<div class="tl2"><span>급하면 전화가 빠릅니다</span><b>${CARE.tel}</b></div></div></div></section>
 <section class="sx"><div class="w"><h2>이런 문제로 연락하세요</h2><p class="in">원인을 몰라도 괜찮습니다. 보이는 증상만 알려 주시면 됩니다.</p><dl class="pb">${PB.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></div></section>
 <section class="rl"><div class="w"><h2>공장은 한 곳에만 연락하면 됩니다</h2><p class="in">현지 제조사와의 통역, 도면 요청, 부품 주문을 고객이 직접 하지 않아도 됩니다.</p><ul><li><b>고객 공장</b><span>증상과 사진을 보냅니다.</span></li><li class="ln" aria-hidden="true"></li><li class="me"><b>한가트레이딩</b><span>원인을 확인하고, 견적을 검토하고, 일정을 맞춥니다.</span></li><li class="ln" aria-hidden="true"></li><li class="two"><div><b>국내 전문 기술자</b><span>현장을 방문해 점검하고 수리합니다.</span></div><div><b>칭다오 법인과 현지 제조사</b><span>도면, 제어 프로그램, 부품 규격을 확인합니다.</span></div></li></ul></div></section>
 <section class="sx g"><div class="w"><h2>접수부터 기록까지</h2><p class="in">단계마다 담당자가 진행 상황을 알려 드립니다.</p><ol class="fv">${FV.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div></section>
 <section class="cf" id="cform" style="background:#e9ecf0"><div class="w"><div>${careSide()}</div><div class="fw">${careForm()}</div></div></section>
 <section class="sx"><div class="w"><h2>자주 묻는 질문</h2><div class="fq" style="margin-top:24px">${FQ.map((x,i)=>`<details${i?"":" open"}><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join("")}</div></div></section>`}
-document.addEventListener("click",e=>{const c=e.target.closest("[data-care]");if(!c)return;e.preventDefault();CARE.tab=c.dataset.care;CARE.sent=false;document.querySelector("#cform .w").innerHTML=`<div>${careSide()}</div><div class="fw">${careForm()}</div>`;if(c.dataset.st)document.querySelectorAll("#caref [name=st]")[+c.dataset.st].checked=true;if(c.hasAttribute("data-go"))document.querySelector("#cform .fw").scrollIntoView({behavior:"smooth",block:"start"});else document.querySelector(`.ctab [data-care=${CARE.tab}]`).focus()});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-care]");if(!c)return;e.preventDefault();CARE.sent=false;document.querySelector("#cform .w").innerHTML=`<div>${careSide()}</div><div class="fw">${careForm()}</div>`;if(c.dataset.st)document.querySelectorAll("#caref [name=st]")[+c.dataset.st].checked=true;document.querySelector("#cform .fw").scrollIntoView({behavior:"smooth",block:"start"})});
 document.addEventListener("input",e=>{const x=e.target.closest("#caref input,#caref select,#caref textarea");if(x){const er=document.getElementById("e-"+(x.name||x.id));if(er)er.textContent=""}});
-document.addEventListener("submit",e=>{if(e.target.id!=="caref")return;e.preventDefault();const F=e.target,a=CARE.tab==="as",$=id=>document.getElementById(id),g=id=>$(id)?$(id).value.trim():"";let bad=null;
+document.addEventListener("submit",e=>{if(e.target.id!=="caref")return;e.preventDefault();const F=e.target,$=id=>document.getElementById(id),g=id=>$(id)?$(id).value.trim():"";let bad=null;
  const chk=(id,ok,msg,el)=>{$("e-"+id).textContent=ok?"":msg;if(!ok&&!bad)bad=el};
- const grp=a?"st":"sp",pick=[...F.querySelectorAll(`[name=${grp}]:checked`)].map(x=>x.value);
- chk(grp,pick.length>0,"필수 항목입니다",F.querySelector(`[name=${grp}]`));
+ const pick=[...F.querySelectorAll("[name=st]:checked")].map(x=>x.value);
+ chk("st",pick.length>0,"필수 항목입니다",F.querySelector("[name=st]"));
  F.querySelectorAll("[data-rq]").forEach(x=>chk(x.id,x.value.trim()!=="","필수 항목입니다",x));
  const fl=[...$("k8").files];
  chk("k8",fl.length<=5&&fl.every(x=>x.size<=10485760&&/\.(jpe?g|png|pdf)$/i.test(x.name)),"JPG, PNG, PDF 파일만 5개까지, 하나에 10MB 이하로 올려 주세요.",$("k8"));
  chk("kag",$("kag").checked,"개인정보 수집·이용에 동의해 주세요",$("kag"));
  if(bad){bad.focus();return}
- const L=(a?[["지금 상태",pick.join(", ")],["설비 종류",g("k1")],["제조사·모델명",g("k2")],["공장 지역",g("k3")],["고장 증상","\n"+g("k7")]]:[["전문분야",pick.join(", ")],["활동 지역",g("k3")],["경력",g("k10")],["수리 경험·자격증",g("k7")&&"\n"+g("k7")]]).filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join("\n");
- const fd=new FormData(),V={inquiry_type:a?"A/S 신청 - "+pick[0]:"협력업체 등록",category:a?"as":"partner",product:a?[g("k1"),g("k2")].filter(Boolean).join(" / "):"",company:g(a?"k4":"k1"),name:g(a?"k5":"k2"),phone:g("k6"),email:g("k9"),message:L,website:g("khp"),agree:"1",lang:"ko"};
+ const L=[["지금 상태",pick.join(", ")],["설비 종류",g("k1")],["제조사·모델명",g("k2")],["공장 지역",g("k3")],["고장 증상","\n"+g("k7")]].filter(x=>x[1]).map(x=>x[0]+": "+x[1]).join("\n");
+ const fd=new FormData(),V={inquiry_type:"A/S 신청 - "+pick[0],category:"as",product:[g("k1"),g("k2")].filter(Boolean).join(" / "),company:g("k4"),name:g("k5"),phone:g("k6"),message:L,website:g("khp"),agree:"1",lang:"ko"};
  for(const k in V)fd.append(k,V[k]);fl.forEach(x=>fd.append("files",x));
  const btn=F.querySelector(".sb"),old=btn.textContent,es=$("e-care");btn.disabled=true;btn.textContent="보내는 중…";es.textContent="";
  fetch("/api/inquiry",{method:"POST",body:fd}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw 0}))

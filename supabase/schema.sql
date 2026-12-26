@@ -5,7 +5,7 @@ create table if not exists public.inquiries (
   id            bigint generated always as identity primary key,
   created_at    timestamptz not null default now(),
   inquiry_type  text,                       -- 문의 유형
-  category      text,                       -- 관심 사업분야 (automation/processing/materials/consumables/consulting/etc/as/partner)
+  category      text,                       -- 관심 사업분야 (automation/processing/materials/consumables/consulting/etc/as)
   product       text,                       -- 문의 제품 (사업 분야 페이지의 견적문의 버튼으로 자동 입력)
   company       text not null,              -- 회사명
   name          text not null,              -- 담당자명
