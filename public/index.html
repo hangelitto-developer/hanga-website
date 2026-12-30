@@ -382,6 +382,28 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 @media(max-width:900px){.ch .w,.cf>.w{grid-template-columns:1fr}.rl ul{grid-template-columns:1fr}.rl li.ln{width:2px;height:22px;justify-self:center}.fv{grid-template-columns:1fr}.fv li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:16px 0;border-bottom:1px solid #d9dde2}.fv li::before{grid-row:1/3}.fv b{margin:0 0 2px}.pb div{grid-template-columns:1fr;gap:4px;padding:16px 0}.cf .fw{order:-1}.cf .fm{order:0}}
 @media(max-width:560px){.ch .bts a{flex:1;padding:0 10px;font-size:16px}}
 </style>
+<style>
+/* 첫 화면 소식 팝업 */
+#pop{border:0;padding:0;margin:auto;width:min(900px,calc(100vw - 32px));max-height:min(calc(100dvh - 32px),760px);background:#fff;color:#1b1e27;overflow:hidden}
+#pop[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#pop::backdrop{background:#0d0f14b8}
+#pop .pi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);overflow:auto}
+#pop .pm{border-top:5px solid var(--red);min-height:0;position:relative}
+#pop .pm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+#pop .pt{padding:34px 34px 28px;border-top:5px solid var(--gold)}
+#pop .pt .pk{font:800 14px Inter,var(--f);color:#8a6a22;margin:0 0 10px}
+#pop h2{font-size:27px;line-height:1.35;font-weight:800;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+#pop .pt p{font-size:16px;line-height:1.7;color:#3f444c;margin:0 0 12px}
+#pop ol{list-style:none;margin:20px 0;padding:0;border-top:1px solid #d9dde2}
+#pop ol li{display:grid;grid-template-columns:9em minmax(0,1fr);padding:9px 0;border-bottom:1px solid #d9dde2;font-size:15.5px}
+#pop ol b{font-weight:700}#pop ol span{color:#3f444c}
+#pop .pa{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#pop .pa a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;font-weight:700;font-size:16px;border:1.5px solid var(--red);background:var(--red);color:#fff;white-space:nowrap}
+#pop .pa a+a{background:none;border-color:#1b1e27;color:#1b1e27}
+#pop .pz{display:flex;justify-content:space-between;background:#1b1e27}
+#pop .pz button{border:0;background:none;color:#fff;min-height:52px;padding:0 22px;font-size:15.5px;font-weight:600}
+@media(max-width:700px){#pop .pi{grid-template-columns:1fr}#pop .pm{height:260px}#pop .pm img{object-position:50% 24%}#pop .pt{padding:22px 20px;border-top:0}#pop h2{font-size:22px}}
+</style>
 <main id="stage"></main>
 
 <script>
@@ -401,13 +423,13 @@ names:["Red centered","Blue steel","Left + business bar","Slider","Giant outline
 notes:["Closest to your reference: red bar, big centered title on photo, outline button.","Same frame in deep blue, leading with Korea · China · Global sourcing.","Title on the left, five-business bar overlapping the photo bottom.","Three photos and messages rotate: equipment, automation, consulting.","Giant HANGA outline letters behind and a 30-year badge for the strongest brand presence."]}
 };
 const X={
-ko:{brand:"한가트레이딩",ann:"한국 +82 10-2330-6183 · WeChat hangelita88 · 한국어 · 中文 · English 상담",call:"전화",f:["한국 본사","중국 법인","주소"],addr:"山东省青岛市城阳区城阳街道长城路89号广告产业园36号楼510户",ceo:"대표 한승욱",
+ko:{brand:"한가트레이딩",ann:"한국 031-308-8989 · WeChat hangelita88 · 한국어 · 中文 · English 상담",call:"전화",f:["한국 본사","중국 법인","주소"],addr:"山东省青岛市城阳区城阳街道长城路89号广告产业园36号楼510户",ceo:"대표 한승욱",
 names:["레드 정중앙","네이비 골드","좌측 정렬 + 사업 바","슬라이드형","대형 아웃라인 글자"],
 notes:["명함의 레드를 주색으로. 참고 사이트와 가장 가까운 구성: 띠, 사진 위 큰 중앙 제목, 테두리 버튼.","명함 뒷면처럼 짙은 네이비 띠와 골드 포인트. 한국·중국·글로벌 표시로 소싱 역량을 앞에 둡니다.","제목을 왼쪽에 두고, 사진 아래쪽에 5대 사업 바를 겹쳐 바로 들어가게 합니다.","사진과 문구 3장이 자동으로 넘어갑니다. 설비·자동화·컨설팅을 차례로 보여줍니다.","사진 뒤에 큰 HANGA 외곽선 글자와 30년 배지. 브랜드 존재감을 가장 크게 줍니다."]},
-zh:{brand:"韩嘉行",ann:"韩国 +82 10-2330-6183 · 微信 hangelita88 · 韩语 · 中文 · English 咨询",call:"电话",f:["韩国总部","中国法人","地址"],addr:"山东省青岛市城阳区城阳街道长城路89号广告产业园36号楼510户",ceo:"总经理 韩承郁",
+zh:{brand:"韩嘉行",ann:"韩国 +82 31-308-8989 · 微信 hangelita88 · 韩语 · 中文 · English 咨询",call:"电话",f:["韩国总部","中国法人","地址"],addr:"山东省青岛市城阳区城阳街道长城路89号广告产业园36号楼510户",ceo:"总经理 韩承郁",
 names:["红色居中","藏青金色","左对齐+业务栏","轮播型","大号描边字"],
 notes:["以名片红色为主色，最接近参考网站：横条、照片上居中大标题、描边按钮。","如名片背面，深藏青横条配金色点缀，突出韩国·中国·全球采购能力。","标题靠左，照片底部叠加五大业务栏。","三张照片与文案自动轮播：设备、自动化、咨询。","照片背后大号HANGA描边字与30年标识，品牌感最强。"]},
-en:{brand:"Hanga Trading",ann:"Korea +82 10-2330-6183 · WeChat hangelita88 · Korean · 中文 · English",call:"Call",f:["Korea HQ","China entity","Address"],addr:"Room 510, Bldg 36, Advertising Industrial Park, 89 Changcheng Rd, Chengyang, Qingdao, Shandong",ceo:"Han Seung Wook, Managing Director",
+en:{brand:"Hanga Trading",ann:"Korea +82 31-308-8989 · WeChat hangelita88 · Korean · 中文 · English",call:"Call",f:["Korea HQ","China entity","Address"],addr:"Room 510, Bldg 36, Advertising Industrial Park, 89 Changcheng Rd, Chengyang, Qingdao, Shandong",ceo:"Han Seung Wook, Managing Director",
 names:["Red centered","Navy & gold","Left + business bar","Slider","Giant outline type"],
 notes:["Brand red leads. Closest to your reference: bar, big centered title on photo, outline button.","Like the back of your card: deep navy bar with gold accents, leading with Korea · China · Global.","Title on the left, five-business bar overlapping the photo bottom.","Three photos and messages rotate: equipment, automation, consulting.","Giant HANGA outline letters behind and a 30-year badge for the strongest brand presence."]}};
 for(const l in X)Object.assign(T[l],X[l]);
@@ -423,10 +445,10 @@ function head(d,v){return `<div class="ann">${d.ann}</div>
 <form class="sr" onsubmit="return false"><input id="q" type="search" placeholder="${d.search}" aria-label="search"><button type="submit" aria-label="search">${S('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>')}</button></form>
 <div class="ic">${d.ic.map((t,i)=>`<a href="${i<2?"#contact":"/catalog.pdf"}"${i==2?' target="_blank" rel="noopener"':""}>${S(IC[i])}<span>${t}</span></a>`).join("")}</div>${LG("lg2")}</div></header>
 <div class="mn"><div class="w"><nav>${d.menu.map((m,i)=>{const h=i?SL[i-1]:"about";return OFF[h]?"":`<a href="#${h}"${page===h?' aria-current="page"':""}>${m}</a>`}).join("")}${CARE.menu&&lang==="ko"?`<a href="#care"${page==="care"?' aria-current="page"':""}>${CARE.nav}</a>`:""}</nav><a class="cbt" href="#contact"${page==="contact"?' aria-current="page"':""}>${d.C.btn}</a>${LG("")}</div></div>
-<div class="fl"><a href="tel:+821023306183">${S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}${d.call}</a><a href="#contact">${S(IC[1])}WeChat</a></div>`}
+<div class="fl"><a href="tel:+82313088989">${S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}${d.call}</a><a href="#contact">${S(IC[1])}WeChat</a></div>`}
 function foot(d){return `<footer class="ft"><div class="w"><div class="fa">${LOGO(48)}<div><b>HANGA</b><span class="tr">TRADING</span><p>FOOD · EQUIPMENT · GLOBAL SOURCING</p></div></div>
 <div class="fc"><div><em>${d.f[0]}</em><span>HANGA TRADING</span></div><div><em>${d.f[1]}</em><span>青岛韩嘉行国际贸易有限公司</span></div><div><em>${d.f[2]}</em><span class="ad">${d.addr}</span></div></div>
-<div class="fc"><div><em>Korea</em><span>+82 10-2330-6183</span></div><div><em>E-mail</em><span>hangelita@hanmail.net</span></div><div><em>WeChat</em><span>hangelita88</span></div></div></div>
+<div class="fc"><div><em>Korea</em><span>+82 31-308-8989</span></div><div><em>E-mail</em><span>hangelita@hanmail.net</span></div><div><em>WeChat</em><span>hangelita88</span></div></div></div>
 <div class="w fb">© 2026 HANGA TRADING · ${d.ceo}</div></footer>`}
 // 메인 사진: HERO = 첫 화면 배경(1920×1080), BIMG = 5대 사업 카드(순서는 SL과 같음). 비어 있으면 회색 빈칸.
 const HERO="",BIMG=["","card-processing.jpg","card-materials.jpg","card-consumables.jpg","card-consulting.jpg"];
@@ -444,7 +466,7 @@ function about(d){const a=d.ab;return `<section class="ab2"><div class="w"><div 
 <a class="ov" href="#about"><span class="phl">${a.ph}</span><div><small>COMPANY OVERVIEW</small><b>${a.ovt}</b><span class="vm">${a.more}</span></div></a></div></section>`}
 function proc(d){const p=d.pr;return `<section class="pr"><div class="w"><div class="t"><span class="kk">CONSULTING PROCESS</span><h2>${p.h}</h2><p>${p.p}</p></div><ol class="st">${p.s.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div></section>`}
 function cta(d){const c=d.cx;return `<section class="cx"><div><h3>${c.q[0]}</h3><p>${c.q[1]}</p><a class="vm" href="#contact">${c.q[2]}</a></div>
-<div><h3>${c.c[0]}</h3><p>${c.c[1]}</p><div class="tel"><a href="tel:+821023306183"><em>Korea</em><span>+82 10-2330-6183</span></a><a href="#"><em>WeChat</em><span>hangelita88</span></a></div></div></section>`}
+<div><h3>${c.c[0]}</h3><p>${c.c[1]}</p><div class="tel"><a href="tel:+82313088989"><em>Korea</em><span>+82 31-308-8989</span></a><a href="#"><em>WeChat</em><span>hangelita88</span></a></div></div></section>`}
 const Y={
 ko:{ab:{h:"작은 소모품 하나부터<br>생산라인 구축까지",p:"한가트레이딩은 30년간 식품 제조 및 공장 운영 경험과 한국·중국의 글로벌 소싱 네트워크를 기반으로 자동화 설비, 식품가공·포장설비, 공장 기자재 및 소모품을 공급합니다.<br><br>현장 중심의 전문 컨설팅과 경쟁력 있는 설비 제안을 통해 고객의 생산성 향상, 원가절감 및 공정 최적화를 지원합니다.<br><br><strong>제품 공급을 넘어 고객의 제조경쟁력 향상까지 함께합니다.</strong>",p1:["식품 제조·공장 운영 경험","현장을 아는 사람이 제안합니다"],p2:["한국 본사 · 칭다오 법인","두 나라에서 직접 소싱하고 관리합니다"],p3:["설비부터 소모품, 컨설팅까지","한 창구에서 모두 해결합니다"],more:"자세히 보기",ovt:"30년 식품 제조·공장 운영 경험<br>한국 본사 · 중국 칭다오 법인",ph:"대표 현장 사진 자리"},
 pr:{h:"컨설팅 진행 절차",p:"현장 진단부터 설치·안정화까지 한 흐름으로 함께합니다.",s:[["현장 진단","생산라인과 작업 동선을 직접 점검합니다"],["개선 기획","문제점, 목표, 투자 범위를 정리합니다"],["공정 설계","레이아웃과 설비 구성을 설계합니다"],["설비 소싱","한국·중국 제조사에서 맞춤 조달합니다"],["설치·실행","설치, 시운전, 안정화까지 지원합니다"]]},
@@ -467,7 +489,7 @@ en:{ap:{home:"Home",h:"A company that understands food factories,<br>a partner t
 for(const l in Z)Object.assign(T[l],Z[l]);
 function contactPage(d){const c=d.C,f=c.f;const req=`<span class="rq">*</span>`;return `<section class="sh"><div class="w"><div class="bc2"><a href="#home">${d.ap.home}</a> › ${c.btn}</div><div class="tg2" style="margin-bottom:14px">CONTACT US</div><h1>${c.h}</h1></div></section>
 <section class="cp"><div class="w"><div class="ci"><h2>${c.lead}</h2>${c.p.map(x=>`<p>${x}</p>`).join("")}<p class="lst">${c.last}</p>
-<div class="dc"><h3>${c.direct}</h3><div class="r"><em>Korea</em><a href="tel:+821023306183">010-2330-6183</a></div><div class="r"><em>China</em><a href="tel:+8618375426702">+86 183-7542-6702</a></div><div class="r"><em>E-mail</em><span>hangelita@hanmail.net</span></div><div class="r"><em>WeChat</em><span>hangelita88</span></div>
+<div class="dc"><h3>${c.direct}</h3><div class="r"><em>Korea</em><a href="tel:+82313088989">031-308-8989</a></div><div class="r"><em>China</em><a href="tel:+8618375426702">+86 183-7542-6702</a></div><div class="r"><em>E-mail</em><span>hangelita@hanmail.net</span></div><div class="r"><em>WeChat</em><span>hangelita88</span></div>
 <button type="button" id="cpy">${c.copy}</button><div class="qr"><figure><img src="qr-wechat.png" width="120" height="120" alt="WeChat QR"><figcaption>WeChat</figcaption></figure><figure><img src="qr-kakao.png" width="120" height="120" alt="KakaoTalk QR"><figcaption>${c.kakao}</figcaption></figure><p>${c.wqr}</p></div></div></div>
 <div class="fm" id="fmw">${sent?`<div class="okb">${LOGO(40)}<b>${f.ok}</b><p>${f.okp}</p><button type="button" id="again">${f.again}</button></div>`:`<form id="cf" novalidate>
 <fieldset><legend>${f.type}${req}</legend><div class="chips">${c.types.map((t,i)=>`<label><input type="radio" name="tp" id="tp${i}" value="${t}"><span>${t}</span></label>`).join("")}</div><div class="er" id="e-tp"></div></fieldset>
@@ -617,8 +639,8 @@ function bizPage(d,l,n){const b=d.B,x=b.biz[n],s=SL[n],cs=n===4,q=cs?b.qc:b.q,pl
 <section class="bp"><div class="w">${x.f?`<h2>${x.fh||b.feat}</h2><ul class="fg${x.f.length===1?" one":""}">${x.f.map(big).join("")}</ul><h2 class="gp">${x.rh||b.rest}</h2>`:`<h2>${x.lh||(cs?b.svc:b.list)}</h2>`}<ul class="pl">${x.it.map(row).join("")}</ul>${x.s?`<h2 class="gp">${x.s.h}</h2><ul class="pl">${x.s.it.map(row).join("")}</ul>`:""}</div></section>
 ${cs?proc(d):""}<section class="bl"><div class="w"><h2>${b.other}</h2><div class="bls${VN%2?"":" ev"}" style="--n:${VN}">${d.cats.map((c,i)=>OFF[SL[i]]?"":`<a href="#${SL[i]}"${i===n?' aria-current="page"':""}><em>0${NUM[i]}</em><b>${c[0]}</b>${l==="en"?"":`<span>${EN[i]}</span>`}</a>`).join("")}</div></div></section>`}
 
-// A/S 페이지. menu:한국어 메뉴에 표시(중문·영문은 번역 전이라 숨김). open:false면 "준비 중" 띠가 보임. 내용과 전화번호 확정 후 true
-const CARE={nav:"A/S·기술지원",menu:true,open:false,sent:false,tel:"1234-5678"}; // tel은 임시 번호. 진짜 번호가 정해지면 바꾸고 아래 .tl2를 전화 링크(a href="tel:")로 되돌릴 것
+// A/S 페이지. menu:한국어 메뉴에 표시(중문·영문은 번역 전이라 숨김). open:false면 "준비 중" 띠가 보임. 내용 확정 후 true
+const CARE={nav:"A/S·기술지원",menu:true,open:false,sent:false,tel:"031-308-8989"};
 const careSel=(id,l,o)=>`<div class="fd"><label class="l" for="${id}">${l}<span class="rq">*</span></label><select id="${id}" data-rq><option value="">선택해 주세요</option>${o.map(x=>`<option>${x}</option>`).join("")}</select><div class="er" id="e-${id}"></div></div>`;
 const careIn=(id,l,p,r,t)=>`<div class="fd"><label class="l" for="${id}">${l}${r?'<span class="rq">*</span>':""}</label><input type="${t||"text"}" id="${id}" placeholder="${p||""}"${r?" data-rq":""}><div class="er" id="e-${id}"></div></div>`;
 const REG=["서울·경기","인천","강원","대전·세종·충청","광주·전라","대구·경북","부산·울산·경남","제주"];
@@ -639,8 +661,8 @@ function carePage(d){const PB=[["포장기·충전기","실링이 터지거나 �
 const FV=[["접수","신청서나 전화로 증상과 사진을 받습니다."],["원인 확인","담당자가 전화로 확인하고, 필요하면 제조사에 자료를 요청합니다."],["견적 검토","수리업체 견적을 저희가 한 번 더 살펴본 뒤 안내합니다."],["수리","비용과 일정에 동의하시면 전문 기술자가 방문합니다."],["기록","고친 내용과 바꾼 부품을 남겨 다음 고장에 대비합니다."]];
 const FQ=[["한가트레이딩에서 사지 않은 기계도 되나요?","신청하실 수 있습니다. 기종과 제조사를 확인한 뒤 지원할 수 있는지 먼저 알려 드립니다."],["비용은 어떻게 정해지나요?","출장비, 수리비, 부품비로 나누어 견적을 드립니다. 동의하시기 전에는 수리를 시작하지 않습니다."],["도면이나 매뉴얼이 없는데 괜찮나요?","명판 사진을 보내 주세요. 칭다오 법인이 현지 제조사에 자료를 요청합니다. 제조사가 없어졌거나 자료를 주지 않으면 현품을 보고 대체 부품을 찾습니다."],["어느 지역까지 방문하나요?","공장 지역을 적어 주시면 방문할 수 있는지 확인해 드립니다."],["부품만 살 수도 있나요?","네. 신청서에서 ‘부품만 필요해요’를 고르고 부품 사진이나 규격을 보내 주세요."]];
 const sub=["지금 바로 도움이 필요합니다","소음, 불량, 반복되는 오류","모델명을 몰라도 됩니다","고장 나기 전에 미리"];
-return `${CARE.open?"":'<p class="pvw">준비 중인 페이지입니다. 전화번호는 임시 번호입니다.</p>'}<section class="sh ch"><div class="w"><div><div class="bc2"><a href="#home">${d.ap.home}</a> › ${CARE.nav}</div><h1>A/S·기술지원</h1><p class="en2">HANGA CARE</p><p class="ch1">설비 공급에서 사후관리까지,<br>한가트레이딩이 함께합니다.</p><p class="ld">고객의 안정적인 생산 운영을 지원합니다.</p></div>
-<div class="qk"><h2>어떤 도움이 필요하세요?</h2>${ST.map((t,i)=>`<button type="button" data-care data-go data-st="${i}"><span>${t}<small>${sub[i]}</small></span><i aria-hidden="true">→</i></button>`).join("")}<div class="tl2"><span>급하면 전화가 빠릅니다</span><b>${CARE.tel}</b></div></div></div></section>
+return `${CARE.open?"":'<p class="pvw">준비 중인 페이지입니다.</p>'}<section class="sh ch"><div class="w"><div><div class="bc2"><a href="#home">${d.ap.home}</a> › ${CARE.nav}</div><h1>A/S·기술지원</h1><p class="en2">HANGA CARE</p><p class="ch1">설비 공급에서 사후관리까지,<br>한가트레이딩이 함께합니다.</p><p class="ld">고객의 안정적인 생산 운영을 지원합니다.</p></div>
+<div class="qk"><h2>어떤 도움이 필요하세요?</h2>${ST.map((t,i)=>`<button type="button" data-care data-go data-st="${i}"><span>${t}<small>${sub[i]}</small></span><i aria-hidden="true">→</i></button>`).join("")}<a class="tl2" href="tel:+82313088989"><span>급하면 전화가 빠릅니다</span><b>${CARE.tel}</b></a></div></div></section>
 <section class="sx"><div class="w"><h2>이런 문제로 연락하세요</h2><p class="in">원인을 몰라도 괜찮습니다. 보이는 증상만 알려 주시면 됩니다.</p><dl class="pb">${PB.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl></div></section>
 <section class="rl"><div class="w"><h2>공장은 한 곳에만 연락하면 됩니다</h2><p class="in">현지 제조사와의 통역, 도면 요청, 부품 주문을 고객이 직접 하지 않아도 됩니다.</p><ul><li><b>고객 공장</b><span>증상과 사진을 보냅니다.</span></li><li class="ln" aria-hidden="true"></li><li class="me"><b>한가트레이딩</b><span>원인을 확인하고, 견적을 검토하고, 일정을 맞춥니다.</span></li><li class="ln" aria-hidden="true"></li><li class="two"><div><b>국내 전문 기술자</b><span>현장을 방문해 점검하고 수리합니다.</span></div><div><b>칭다오 법인과 현지 제조사</b><span>도면, 제어 프로그램, 부품 규격을 확인합니다.</span></div></li></ul></div></section>
 <section class="sx g"><div class="w"><h2>접수부터 기록까지</h2><p class="in">단계마다 담당자가 진행 상황을 알려 드립니다.</p><ol class="fv">${FV.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join("")}</ol></div></section>
@@ -664,6 +686,22 @@ document.addEventListener("submit",e=>{if(e.target.id!=="caref")return;e.prevent
  fetch("/api/inquiry",{method:"POST",body:fd}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw 0}))
  .then(()=>{CARE.sent=true;const w=document.querySelector("#cform .fw");if(!w)return;w.innerHTML=careForm();$("cok").scrollIntoView({block:"center"});$("cok").focus({preventScroll:true})})
  .catch(()=>{btn.disabled=false;btn.textContent=old;es.textContent="전송하지 못했습니다. 잠시 후 다시 시도하시거나 "+CARE.tel+"로 전화해 주세요."})});
+
+// 첫 화면 소식 팝업. 끄려면 on:false. 소식을 바꿀 때 id도 바꾸면 "오늘 하루 보지 않기"를 누른 사람에게도 새로 뜸
+const POP={on:true,id:"steam-2026-12",img:"pop-steam.jpg",
+ko:{k:"HANGA TECH · STEAM FILTER",h:"국내 대기업 DS식품 스팀 여과 필터 추가 수주",p:["한가테크의 스팀 여과 필터가 국내 대기업인 DS식품의 생산라인에 적용되어 우수한 효과를 보이고 있습니다.","스팀 배관에 설치된 본 제품은 스팀 내 녹 입자, 스케일 등 각종 이물질을 효과적으로 제거할 뿐만 아니라, 안정적인 스팀 공급을 통해 스팀 품질 및 생산공정 효율 향상에도 기여하고 있습니다."],s:[["2026년 10월","첫 발주"],["2026년 11월","설치 완료"],["2026년 12월","추가 발주"],["2027년 1월","추가 설치 예정"]],e:"한가트레이딩은 식품 제조현장에 대한 전문성과 풍부한 경험을 바탕으로 고객의 품질 향상과 생산공정 효율화를 위한 최적의 솔루션을 제공합니다.",q:"제품·기술 상담",t:"031-308-8989",d:"오늘 하루 보지 않기",c:"닫기"},
+zh:{k:"HANGA TECH · STEAM FILTER",h:"韩国大型企业DS食品追加订购蒸汽过滤器",p:["HANGA TECH的蒸汽过滤器已应用于韩国大型企业DS食品的生产线，效果良好。","产品安装在蒸汽管道上，可有效去除蒸汽中的铁锈、水垢等杂质，并通过稳定供汽，帮助提升蒸汽品质与生产效率。"],s:[["2026年10月","首次订购"],["2026年11月","安装完成"],["2026年12月","追加订购"],["2027年1月","计划追加安装"]],e:"韩嘉行凭借对食品生产现场的专业知识和丰富经验，为客户提升品质、优化生产工艺提供合适的解决方案。",q:"产品与技术咨询",t:"+82 31-308-8989",d:"今天不再显示",c:"关闭"},
+en:{k:"HANGA TECH · STEAM FILTER",h:"DS Food, a major Korean company, places a repeat order for our steam filters",p:["HANGA TECH steam filters are now running on the production line of DS Food, a major Korean food company, with excellent results.","Installed on the plant's steam piping, they remove rust, scale and other debris from the steam. The steady steam supply also helps improve steam quality and process efficiency."],s:[["October 2026","First order"],["November 2026","Installation completed"],["December 2026","Repeat order"],["January 2027","Further installation planned"]],e:"Hanga Trading draws on its expertise and experience in food manufacturing to help customers raise quality and run more efficient processes.",q:"Ask about this product",t:"+82 31-308-8989",d:"Don't show again today",c:"Close"}};
+function popup(){
+ const home=!SL.includes(page)&&!["about","contact","care"].includes(page),day=new Date().toDateString();
+ if(!POP.on||!home||!window.HTMLDialogElement)return;
+ try{if(localStorage.getItem("hanga-pop")===POP.id+day)return}catch(e){}
+ const x=POP[lang]||POP.ko,D=document.createElement("dialog");D.id="pop";D.setAttribute("aria-labelledby","poph");
+ D.innerHTML=`<div class="pi"><div class="pm"><img src="img/${POP.img}" alt=""></div><div class="pt"><p class="pk">${x.k}</p><h2 id="poph" tabindex="-1" autofocus style="outline:0">${x.h}</h2>${x.p.map(t=>`<p>${t}</p>`).join("")}<ol>${x.s.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("")}</ol><p>${x.e}</p><div class="pa"><a href="#contact?b=materials&i=4">${x.q}</a><a href="tel:+82313088989">${x.t}</a></div></div></div><div class="pz"><button type="button" data-pd>${x.d}</button><button type="button" data-pc>${x.c}</button></div>`;
+ D.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-pd]"))try{localStorage.setItem("hanga-pop",POP.id+day)}catch(x){}if(t===D||t.closest("[data-pd],[data-pc],a[href^='#']"))D.close()});
+ D.addEventListener("close",()=>{document.documentElement.style.overflow="";D.remove()});
+ document.body.append(D);document.documentElement.style.overflow="hidden";D.showModal();
+}
 let sent=false,saved={};
 const FS=()=>{const o={};document.querySelectorAll("#cf [id]").forEach(e=>{if(e.type==="file"||e.classList.contains("er"))return;o[e.id]=/radio|checkbox/.test(e.type)?e.checked:e.value});return o};
 const PG=h=>{h=h.split("?")[0].slice(1);return h==="about"||h==="contact"||h==="care"||SL.includes(h)&&!OFF[h]?h:"home"};
@@ -706,8 +744,9 @@ function reveal(){
   }
 }
 render();
+popup();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
-addEventListener("hashchange",()=>{page=PG(location.hash);pre(location.hash);scrollTo(0,0);render()});
+addEventListener("hashchange",()=>{document.getElementById("pop")?.close();page=PG(location.hash);pre(location.hash);scrollTo(0,0);render()});
 window.claude?.hot?.snapshot?.(()=>({form:{...saved,...FS()}}));
 document.addEventListener("input",e=>{const x=e.target.closest("#cf [id]");if(x){const er=document.getElementById("e-"+(x.name==="tp"?"tp":x.id));if(er)er.textContent=""}});
 document.addEventListener("submit",e=>{if(e.target.id!=="cf")return;e.preventDefault();const f=T[lang].C.f;let bad=null;

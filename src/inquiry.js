@@ -129,7 +129,7 @@ async function sendMail(env, { to, subject, html, reply_to }) {
   } catch { return false; }
 }
 
-const SIGN = `HANGA TRADING · 한가트레이딩 / 青岛韩嘉行国际贸易有限公司<br>Korea +82 10-2330-6183 · WeChat hangelita88 · hangelita@hanmail.net`;
+const SIGN = `HANGA TRADING · 한가트레이딩 / 青岛韩嘉行国际贸易有限公司<br>Korea +82 31-308-8989 · WeChat hangelita88 · hangelita@hanmail.net`;
 const AUTO = {
   ko: { s: "[한가트레이딩] 문의가 접수되었습니다", h: (n, m) => `<p>${n} 님, 문의해 주셔서 감사합니다.<br>내용을 확인한 뒤 담당자가 연락드리겠습니다.</p><p style="white-space:pre-wrap;color:#555;border-left:3px solid #ccc;padding-left:12px">${m}</p><p style="color:#888;font-size:13px">${SIGN}</p>` },
   zh: { s: "【韩嘉行】已收到您的咨询", h: (n, m) => `<p>${n}，感谢您的咨询。<br>我们确认内容后将尽快与您联系。</p><p style="white-space:pre-wrap;color:#555;border-left:3px solid #ccc;padding-left:12px">${m}</p><p style="color:#888;font-size:13px">${SIGN}</p>` },
