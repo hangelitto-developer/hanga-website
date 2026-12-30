@@ -404,6 +404,31 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 #pop .pz button{border:0;background:none;color:#fff;min-height:52px;padding:0 22px;font-size:15.5px;font-weight:600}
 @media(max-width:700px){#pop .pi{grid-template-columns:1fr}#pop .pm{height:260px}#pop .pm img{object-position:50% 24%}#pop .pt{padding:22px 20px;border-top:0}#pop h2{font-size:22px}}
 </style>
+<style>
+/* 홈: 구축 사례 및 회사 소식 */
+.nws{background:#f4f5f7;padding:clamp(60px,8vw,112px) 0}
+.nws .t{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.nws .t small{font:800 13px Inter,var(--f);letter-spacing:.08em;color:#8a6a22}
+.nws .t h2{font-size:clamp(28px,3.4vw,42px);line-height:1.25;font-weight:800;letter-spacing:-.02em;margin:10px 0 0;color:#1b1e27}
+.nws button{font:inherit;color:inherit;text-align:left;border:0;cursor:pointer}
+.nf{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);width:100%;padding:0;background:#fff;min-height:500px}
+.nf .im{position:relative;overflow:hidden;display:block}
+.nf .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .5s}
+.nf:hover .im img{transform:scale(1.03)}
+.nf .tx2{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,4vw,56px)}
+.nd{display:flex;align-items:center;gap:12px;font-size:15px;color:#5d626a}
+.nw1{font:800 13px/1 Inter,sans-serif;color:#fff;background:var(--red);padding:6px 9px}
+.nf b{display:block;font-size:clamp(23px,2.6vw,34px);line-height:1.36;font-weight:800;letter-spacing:-.02em;margin:18px 0 16px;text-wrap:balance}
+.nf .ex{font-size:17px;line-height:1.75;color:#4a4f57}
+.nf .go{margin-top:28px;padding-bottom:6px;font-weight:700;font-size:16.5px;border-bottom:2px solid var(--red)}
+.nl{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.nl a{display:block;height:100%;background:#fff;padding:28px 30px}
+.nl a:hover b,.nf:hover b{color:var(--red)}
+.nl b{display:block;font-size:20px;line-height:1.45;font-weight:800;margin:12px 0 6px}
+.nl .ex{font-size:16px;line-height:1.65;color:#4a4f57}
+@media(max-width:800px){.nf{grid-template-columns:1fr;min-height:0}.nf .im{height:300px}.nl{grid-template-columns:1fr}.nl a{padding:22px 24px}}
+@media(prefers-reduced-motion:reduce){.nf .im img{transition:none}.nf:hover .im img{transform:none}}
+</style>
 <main id="stage"></main>
 
 <script>
@@ -692,16 +717,25 @@ const POP={on:true,id:"steam-2026-12",img:"pop-steam.jpg",
 ko:{k:"HANGA TECH · STEAM FILTER",h:"국내 대기업 DS식품 스팀 여과 필터 추가 수주",p:["한가테크의 스팀 여과 필터가 국내 대기업인 DS식품의 생산라인에 적용되어 우수한 효과를 보이고 있습니다.","스팀 배관에 설치된 본 제품은 스팀 내 녹 입자, 스케일 등 각종 이물질을 효과적으로 제거할 뿐만 아니라, 안정적인 스팀 공급을 통해 스팀 품질 및 생산공정 효율 향상에도 기여하고 있습니다."],s:[["2026년 10월","첫 발주"],["2026년 11월","설치 완료"],["2026년 12월","추가 발주"],["2027년 1월","추가 설치 예정"]],e:"한가트레이딩은 식품 제조현장에 대한 전문성과 풍부한 경험을 바탕으로 고객의 품질 향상과 생산공정 효율화를 위한 최적의 솔루션을 제공합니다.",q:"제품·기술 상담",t:"031-308-8989",d:"오늘 하루 보지 않기",c:"닫기"},
 zh:{k:"HANGA TECH · STEAM FILTER",h:"韩国大型企业DS食品追加订购蒸汽过滤器",p:["HANGA TECH的蒸汽过滤器已应用于韩国大型企业DS食品的生产线，效果良好。","产品安装在蒸汽管道上，可有效去除蒸汽中的铁锈、水垢等杂质，并通过稳定供汽，帮助提升蒸汽品质与生产效率。"],s:[["2026年10月","首次订购"],["2026年11月","安装完成"],["2026年12月","追加订购"],["2027年1月","计划追加安装"]],e:"韩嘉行凭借对食品生产现场的专业知识和丰富经验，为客户提升品质、优化生产工艺提供合适的解决方案。",q:"产品与技术咨询",t:"+82 31-308-8989",d:"今天不再显示",c:"关闭"},
 en:{k:"HANGA TECH · STEAM FILTER",h:"DS Food, a major Korean company, places a repeat order for our steam filters",p:["HANGA TECH steam filters are now running on the production line of DS Food, a major Korean food company, with excellent results.","Installed on the plant's steam piping, they remove rust, scale and other debris from the steam. The steady steam supply also helps improve steam quality and process efficiency."],s:[["October 2026","First order"],["November 2026","Installation completed"],["December 2026","Repeat order"],["January 2027","Further installation planned"]],e:"Hanga Trading draws on its expertise and experience in food manufacturing to help customers raise quality and run more efficient processes.",q:"Ask about this product",t:"+82 31-308-8989",d:"Don't show again today",c:"Close"}};
-function popup(){
+function popup(force){
  const home=!SL.includes(page)&&!["about","contact","care"].includes(page),day=new Date().toDateString();
- if(!POP.on||!home||!window.HTMLDialogElement)return;
- try{if(localStorage.getItem("hanga-pop")===POP.id+day)return}catch(e){}
+ if(!window.HTMLDialogElement||!force&&(!POP.on||!home))return;
+ if(!force)try{if(localStorage.getItem("hanga-pop")===POP.id+day)return}catch(e){}
  const x=POP[lang]||POP.ko,D=document.createElement("dialog");D.id="pop";D.setAttribute("aria-labelledby","poph");
  D.innerHTML=`<div class="pi"><div class="pm"><img src="img/${POP.img}" alt=""></div><div class="pt"><p class="pk">${x.k}</p><h2 id="poph" tabindex="-1" autofocus style="outline:0">${x.h}</h2>${x.p.map(t=>`<p>${t}</p>`).join("")}<ol>${x.s.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("")}</ol><p>${x.e}</p><div class="pa"><a href="#contact?b=materials&i=4">${x.q}</a><a href="tel:+82313088989">${x.t}</a></div></div></div><div class="pz"><button type="button" data-pd>${x.d}</button><button type="button" data-pc>${x.c}</button></div>`;
  D.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-pd]"))try{localStorage.setItem("hanga-pop",POP.id+day)}catch(x){}if(t===D||t.closest("[data-pd],[data-pc],a[href^='#']"))D.close()});
  D.addEventListener("close",()=>{document.documentElement.style.overflow="";D.remove()});
  document.body.append(D);document.documentElement.style.overflow="hidden";D.showModal();
 }
+
+// 홈 "구축 사례 및 회사 소식". 맨 앞이 큰 칸(누르면 팝업 내용이 열림), 나머지는 아래 칸. 실제 있었던 일만 올릴 것. 큰 칸에만 날짜로부터 60일 동안 NEW 표시
+const NEWS={h:{ko:"구축 사례 및 회사 소식",zh:"项目案例与公司动态",en:"Projects and company news"},m:{ko:"자세히 보기",zh:"查看详情",en:"Read more"},it:[
+{d:"2026-12-30",img:"pop-steam.jpg",ko:["국내 대기업 DS식품 스팀 여과 필터 추가 수주","2026년 11월 생산라인 설치를 마친 뒤, 현장에서 확인한 효과를 바탕으로 12월 추가 발주가 이루어졌습니다. 2027년 1월 추가 설치할 예정입니다."],zh:["韩国大型企业DS食品追加订购蒸汽过滤器","2026年11月完成生产线安装后，基于现场的良好效果，12月获得追加订购，计划于2027年1月追加安装。"],en:["DS Food places a repeat order for our steam filters","After installation on the production line in November 2026, the results on site led to a repeat order in December. Further units will be installed in January 2027."]},
+{d:"2026-12-30",u:"tel:+82313088989",ko:["대표전화 031-308-8989 개통","설비와 소모품 견적, A/S 문의를 새 번호로 받습니다."],zh:["新总机电话 +82 31-308-8989 开通","设备与耗材报价、售后咨询，请拨打新号码。"],en:["New main phone line: +82 31-308-8989","Call the new number for quotes, supplies and service."]},
+{d:"2026-12-21",u:"catalog.pdf",ko:["2026 종합 카탈로그 발행","가공·포장설비부터 기자재, 소모품, 컨설팅까지 한 권에 담았습니다."],zh:["2026综合产品目录发布","从加工包装设备到器材、耗材与咨询，一册尽览。（韩文版）"],en:["2026 catalog published","Processing and packaging equipment, materials, supplies and consulting in one PDF (in Korean)."]}]};
+function news(l){const dt=x=>`<span class="nd">${x===NEWS.it[0]&&Date.now()-new Date(x.d)<5184e6?'<span class="nw1">NEW</span>':""}<time datetime="${x.d}">${x.d.replace(/-/g,".")}</time></span>`,[f,...o]=NEWS.it;
+ return `<section class="nws" id="news"><div class="w"><div class="t"><small>NEWS</small><h2>${NEWS.h[l]}</h2></div><button type="button" class="nf" data-news><span class="im"><img src="img/${f.img}" alt="" loading="lazy"></span><span class="tx2">${dt(f)}<b>${f[l][0]}</b><span class="ex">${f[l][1]}</span><span class="go">${NEWS.m[l]}</span></span></button><ul class="nl">${o.map(x=>`<li><a href="${x.u}"${x.u.endsWith(".pdf")?' target="_blank" rel="noopener"':""}>${dt(x)}<b>${x[l][0]}</b><span class="ex">${x[l][1]}</span></a></li>`).join("")}</ul></div></section>`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-news]"))popup(true)});
 let sent=false,saved={};
 const FS=()=>{const o={};document.querySelectorAll("#cf [id]").forEach(e=>{if(e.type==="file"||e.classList.contains("er"))return;o[e.id]=/radio|checkbox/.test(e.type)?e.checked:e.value});return o};
 const PG=h=>{h=h.split("?")[0].slice(1);return h==="about"||h==="contact"||h==="care"||SL.includes(h)&&!OFF[h]?h:"home"};
@@ -720,7 +754,7 @@ function render(){
   const pn=page==="about"?d.menu[0]:page==="contact"?d.C.btn:page==="care"?CARE.nav:SL.includes(page)?d.cats[SL.indexOf(page)][0]:"";
   document.title=pn?`${pn} | ${d.brand}`:`${d.brand} HANGA TRADING`;
   saved={...saved,...FS()};
-  document.getElementById("stage").innerHTML=head(d,v)+(SL.includes(page)?bizPage(d,lang,SL.indexOf(page))+cta(d):page==="about"?aboutPage(d,lang)+cta(d):page==="contact"?contactPage(d):page==="care"?carePage(d):hero(d,v)+biz(d,lang)+about(d)+proc(d)+cta(d))+foot(d);
+  document.getElementById("stage").innerHTML=head(d,v)+(SL.includes(page)?bizPage(d,lang,SL.indexOf(page))+cta(d):page==="about"?aboutPage(d,lang)+cta(d):page==="contact"?contactPage(d):page==="care"?carePage(d):hero(d,v)+biz(d,lang)+news(lang)+about(d)+proc(d)+cta(d))+foot(d);
   for(const k in saved){const e=document.getElementById(k);if(e&&e.closest("#cf")){if(/radio|checkbox/.test(e.type))e.checked=saved[k];else e.value=saved[k]}}
   document.querySelector(".ann").style.background=v===1?"var(--navy)":"var(--red)";
   document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
@@ -734,7 +768,7 @@ function reveal(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window))return;
   io&&io.disconnect();
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
-  const box=".pl,.bg,.bls,.gp";
+  const box=".pl,.bg,.bls,.gp,.nl";
   const els=[...document.querySelectorAll("#stage section:not(.hero):not(.sh) .w>*,#stage .pl>li,#stage .bg>*,#stage .bls>a,#stage .gp>*")].filter(e=>!e.matches(box));
   const n=new Map();
   for(const e of els){
