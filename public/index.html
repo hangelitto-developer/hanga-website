@@ -397,12 +397,16 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 #pop ol{list-style:none;margin:20px 0;padding:0;border-top:1px solid #d9dde2}
 #pop ol li{display:grid;grid-template-columns:9em minmax(0,1fr);padding:9px 0;border-bottom:1px solid #d9dde2;font-size:15.5px}
 #pop ol b{font-weight:700}#pop ol span{color:#3f444c}
+#pop .pv{display:block}#pop .pv .pm{height:auto;background:#111d2e}#pop .pv video{display:block;width:100%;aspect-ratio:16/9;max-height:56dvh;object-fit:contain}#pop .pv .pt{border-top:0}
+.nf .ba{position:absolute;top:0;background:#1b1e27;color:#fff;font-size:15px;font-weight:700;padding:8px 14px}.nf .ba+.ba{left:50%;background:var(--red)}
+#pop h3{font-size:18px;font-weight:800;margin:22px 0 8px}
+#pop ul{margin:0;padding:0 0 0 1.1em;font-size:16px;line-height:1.75;color:#3f444c}#pop ul li::marker{color:var(--red)}
 #pop .pa{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 #pop .pa a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;font-weight:700;font-size:16px;border:1.5px solid var(--red);background:var(--red);color:#fff;white-space:nowrap}
 #pop .pa a+a{background:none;border-color:#1b1e27;color:#1b1e27}
 #pop .pz{display:flex;justify-content:space-between;background:#1b1e27}
 #pop .pz button{border:0;background:none;color:#fff;min-height:52px;padding:0 22px;font-size:15.5px;font-weight:600}
-@media(max-width:700px){#pop .pi{grid-template-columns:1fr}#pop .pm{height:260px}#pop .pm img{object-position:50% 24%}#pop .pt{padding:22px 20px;border-top:0}#pop h2{font-size:22px}}
+@media(max-width:700px){#pop .pi{grid-template-columns:minmax(0,1fr)}#pop .pm{height:260px}#pop .pm img{object-position:50% 24%}#pop .pt{padding:22px 20px;border-top:0}#pop h2{font-size:22px}}
 </style>
 <style>
 /* 홈: 구축 사례 및 회사 소식 */
@@ -421,12 +425,10 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .nf b{display:block;font-size:clamp(23px,2.6vw,34px);line-height:1.36;font-weight:800;letter-spacing:-.02em;margin:18px 0 16px;text-wrap:balance}
 .nf .ex{font-size:17px;line-height:1.75;color:#4a4f57}
 .nf .go{margin-top:28px;padding-bottom:6px;font-weight:700;font-size:16.5px;border-bottom:2px solid var(--red)}
-.nl{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.nl a{display:block;height:100%;background:#fff;padding:28px 30px}
-.nl a:hover b,.nf:hover b{color:var(--red)}
-.nl b{display:block;font-size:20px;line-height:1.45;font-weight:800;margin:12px 0 6px}
-.nl .ex{font-size:16px;line-height:1.65;color:#4a4f57}
-@media(max-width:800px){.nf{grid-template-columns:1fr;min-height:0}.nf .im{height:300px}.nl{grid-template-columns:1fr}.nl a{padding:22px 24px}}
+.nfs{display:grid;gap:20px}
+.nf:hover b{color:var(--red)}
+@media(min-width:801px){.nf:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.nf:nth-child(even) .im{order:1}}
+@media(max-width:800px){.nf{grid-template-columns:1fr;min-height:0}.nf .im{height:300px}}
 @media(prefers-reduced-motion:reduce){.nf .im img{transition:none}.nf:hover .im img{transform:none}}
 </style>
 <main id="stage"></main>
@@ -717,23 +719,28 @@ const POP={on:true,id:"steam-2026-12",img:"pop-steam.jpg",
 ko:{k:"HANGA TECH · STEAM FILTER",h:"국내 대기업 DS식품 스팀 여과 필터 추가 수주",p:["한가테크의 스팀 여과 필터가 국내 대기업인 DS식품의 생산라인에 적용되어 우수한 효과를 보이고 있습니다.","스팀 배관에 설치된 본 제품은 스팀 내 녹 입자, 스케일 등 각종 이물질을 효과적으로 제거할 뿐만 아니라, 안정적인 스팀 공급을 통해 스팀 품질 및 생산공정 효율 향상에도 기여하고 있습니다."],s:[["2026년 10월","첫 발주"],["2026년 11월","설치 완료"],["2026년 12월","추가 발주"],["2027년 1월","추가 설치 예정"]],e:"한가트레이딩은 식품 제조현장에 대한 전문성과 풍부한 경험을 바탕으로 고객의 품질 향상과 생산공정 효율화를 위한 최적의 솔루션을 제공합니다.",q:"제품·기술 상담",t:"010-2330-6183",d:"오늘 하루 보지 않기",c:"닫기"},
 zh:{k:"HANGA TECH · STEAM FILTER",h:"韩国大型企业DS食品追加订购蒸汽过滤器",p:["HANGA TECH的蒸汽过滤器已应用于韩国大型企业DS食品的生产线，效果良好。","产品安装在蒸汽管道上，可有效去除蒸汽中的铁锈、水垢等杂质，并通过稳定供汽，帮助提升蒸汽品质与生产效率。"],s:[["2026年10月","首次订购"],["2026年11月","安装完成"],["2026年12月","追加订购"],["2027年1月","计划追加安装"]],e:"韩嘉行凭借对食品生产现场的专业知识和丰富经验，为客户提升品质、优化生产工艺提供合适的解决方案。",q:"产品与技术咨询",t:"+82 10-2330-6183",d:"今天不再显示",c:"关闭"},
 en:{k:"HANGA TECH · STEAM FILTER",h:"DS Food, a major Korean company, places a repeat order for our steam filters",p:["HANGA TECH steam filters are now running on the production line of DS Food, a major Korean food company, with excellent results.","Installed on the plant's steam piping, they remove rust, scale and other debris from the steam. The steady steam supply also helps improve steam quality and process efficiency."],s:[["October 2026","First order"],["November 2026","Installation completed"],["December 2026","Repeat order"],["January 2027","Further installation planned"]],e:"Hanga Trading draws on its expertise and experience in food manufacturing to help customers raise quality and run more efficient processes.",q:"Ask about this product",t:"+82 10-2330-6183",d:"Don't show again today",c:"Close"}};
-function popup(force){
+// 뉴스 "자세히 보기"로만 열리는 소식(첫 화면 팝업으로는 안 뜸). u: 견적문의 연결, video: 맨 위에 넓게 나오는 영상(소리 없음), f: 효과 목록
+const PANEL={video:"panel-before-after.mp4",poster:"panel-poster.jpg",u:"#contact?b=materials&i=0",
+ko:{k:"SUS304 스텐복합판넬",h:"스텐복합판넬 적용을 통한 식품공장 위생환경 개선",p:["상기 영상은 국내 김치 제조공장의 실제 시공 현장을 바탕으로 제작한 설치 전후 비교 영상입니다.","노후화된 식품공장, 더욱 깨끗하고 위생적인 생산환경으로 변화하다.","한가트레이딩은 국내 김치 제조공장의 절임실, 내포장실, 위생전실에 SUS304 스텐복합판넬을 공급하였습니다.","염분과 수분에 지속적으로 노출되는 식품 제조시설의 특성을 고려하여 기존 벽체의 부식, 도장 박리 및 오염 문제를 개선하고, 더욱 쾌적하고 위생적인 생산환경을 조성할 수 있도록 지원합니다."],fh:"주요 적용 효과",f:["SUS304 적용으로 우수한 내식성 및 내구성","세척 및 위생관리 용이","기존 벽체의 부식 및 도장 박리 문제 개선","기존 벽체를 활용한 효율적인 리모델링","HACCP 시설 위생환경 개선","깔끔하고 현대적인 공장 내부 환경 조성"],s:[["주요 적용 대상","김치공장, 육가공공장, 수산물 가공공장, 소스공장, HMR 및 각종 식음료 제조시설"]],e:"한가트레이딩은 고객의 생산환경과 현장 여건에 적합한 제품 선정부터 공급 및 시공까지 최적의 솔루션을 제공합니다.",q:"제품·시공 문의",t:"010-2330-6183",c:"닫기"},
+zh:{k:"SUS304不锈钢复合板",h:"以不锈钢复合板改善食品工厂卫生环境",p:["以上视频根据韩国一家泡菜工厂的实际施工现场制作，对比安装前后。（字幕为韩文：설치 전 = 安装前，설치 후 = 安装后）","让老旧食品工厂焕然一新，打造更洁净、更卫生的生产环境。","我们为韩国一家泡菜工厂的腌制间、内包装间和卫生前室供应了SUS304不锈钢复合板。","针对食品车间长期接触盐分和水分的特点，改善原有墙体的腐蚀、漆面脱落和污染问题，帮助营造更舒适、更卫生的生产环境。"],fh:"主要效果",f:["采用SUS304，耐腐蚀、耐用","便于清洗和卫生管理","改善原有墙体腐蚀和漆面脱落","利用原有墙体，高效改造","改善HACCP设施卫生环境","车间内部整洁、现代"],s:[["适用场所","泡菜、肉类加工、水产加工、酱料、即食食品（HMR）及各类食品饮料工厂"]],e:"从选材、供货到施工，我们根据客户的生产环境和现场条件提供合适的方案。",q:"产品与施工咨询",t:"+82 10-2330-6183",c:"关闭"},
+en:{k:"SUS304 stainless sandwich panels",h:"Better hygiene in food plants with stainless sandwich panels",p:["The video compares the rooms before and after installation at an actual kimchi plant in Korea. (Korean captions: 설치 전 = before, 설치 후 = after)","Turning an ageing food plant into a cleaner, more hygienic place to work.","Hanga Trading supplied SUS304 stainless sandwich panels for the brining room, inner packing room and hygiene anteroom of a kimchi plant in Korea.","Food plants are constantly exposed to salt and moisture. The panels address corrosion, peeling paint and dirt on existing walls and help create a more pleasant, hygienic workplace."],fh:"Main benefits",f:["Corrosion-resistant, durable SUS304","Easy to wash and keep hygienic","Fixes corroded walls and peeling paint","Efficient remodelling over existing walls","Better hygiene in HACCP facilities","Clean, modern plant interior"],s:[["Suitable for","Kimchi, meat, seafood, sauce, ready-meal and other food and beverage plants"]],e:"From product selection to supply and installation, we offer a solution that fits your production environment and site.",q:"Ask about panels",t:"+82 10-2330-6183",c:"Close"}};
+function popup(force,P=POP){
  const home=!SL.includes(page)&&!["about","contact","care"].includes(page),day=new Date().toDateString();
  if(!window.HTMLDialogElement||!force&&(!POP.on||!home))return;
  if(!force)try{if(localStorage.getItem("hanga-pop")===POP.id+day)return}catch(e){}
- const x=POP[lang]||POP.ko,D=document.createElement("dialog");D.id="pop";D.setAttribute("aria-labelledby","poph");
- D.innerHTML=`<div class="pi"><div class="pm"><img src="img/${POP.img}" alt=""></div><div class="pt"><p class="pk">${x.k}</p><h2 id="poph" tabindex="-1" autofocus style="outline:0">${x.h}</h2>${x.p.map(t=>`<p>${t}</p>`).join("")}<ol>${x.s.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("")}</ol><p>${x.e}</p><div class="pa"><a href="#contact?b=materials&i=4">${x.q}</a><a href="tel:+821023306183">${x.t}</a></div></div></div><div class="pz"><button type="button" data-pd>${x.d}</button><button type="button" data-pc>${x.c}</button></div>`;
+ const x=P[lang]||P.ko,D=document.createElement("dialog");D.id="pop";D.setAttribute("aria-labelledby","poph");
+ D.innerHTML=`<div class="pi${P.video?" pv":""}"><div class="pm">${P.video?`<video src="video/${P.video}" poster="img/${P.poster}" aria-label="${x.h}" controls muted playsinline loop preload="metadata"${matchMedia("(prefers-reduced-motion:reduce)").matches?"":" autoplay"}></video>`:`<img src="img/${P.img}" alt="">`}</div><div class="pt"><p class="pk">${x.k}</p><h2 id="poph" tabindex="-1" autofocus style="outline:0">${x.h}</h2>${x.p.map(t=>`<p>${t}</p>`).join("")}${x.f?`<h3>${x.fh}</h3><ul>${x.f.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}<ol>${x.s.map(t=>`<li><b>${t[0]}</b><span>${t[1]}</span></li>`).join("")}</ol><p>${x.e}</p><div class="pa"><a href="${P.u||"#contact?b=materials&i=4"}">${x.q}</a><a href="tel:+821023306183">${x.t}</a></div></div></div><div class="pz">${force?"<span></span>":`<button type="button" data-pd>${x.d}</button>`}<button type="button" data-pc>${x.c}</button></div>`;
  D.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-pd]"))try{localStorage.setItem("hanga-pop",POP.id+day)}catch(x){}if(t===D||t.closest("[data-pd],[data-pc],a[href^='#']"))D.close()});
  D.addEventListener("close",()=>{document.documentElement.style.overflow="";D.remove()});
  document.body.append(D);document.documentElement.style.overflow="hidden";D.showModal();
 }
 
-// 홈 "구축 사례 및 회사 소식". 맨 앞이 큰 칸(누르면 팝업 내용이 열림), 나머지는 아래 칸. 실제 있었던 일만 올릴 것. 큰 칸에만 날짜로부터 60일 동안 NEW 표시
+// 홈 "구축 사례 및 회사 소식". 누르면 pop의 자세한 내용이 열림. 새 소식은 맨 앞에. 실제 있었던 일만 올릴 것. 맨 앞 칸에만 날짜로부터 60일 동안 NEW 표시
 const NEWS={h:{ko:"구축 사례 및 회사 소식",zh:"项目案例与公司动态",en:"Projects and company news"},m:{ko:"자세히 보기",zh:"查看详情",en:"Read more"},it:[
-{d:"2026-12-30",img:"pop-steam.jpg",ko:["국내 대기업 DS식품 스팀 여과 필터 추가 수주","2026년 11월 생산라인 설치를 마친 뒤, 현장에서 확인한 효과를 바탕으로 12월 추가 발주가 이루어졌습니다. 2027년 1월 추가 설치할 예정입니다."],zh:["韩国大型企业DS食品追加订购蒸汽过滤器","2026年11月完成生产线安装后，基于现场的良好效果，12月获得追加订购，计划于2027年1月追加安装。"],en:["DS Food places a repeat order for our steam filters","After installation on the production line in November 2026, the results on site led to a repeat order in December. Further units will be installed in January 2027."]}]};
-function news(l){const dt=x=>`<span class="nd">${x===NEWS.it[0]&&Date.now()-new Date(x.d)<5184e6?'<span class="nw1">NEW</span>':""}<time datetime="${x.d}">${x.d.replace(/-/g,".")}</time></span>`,[f,...o]=NEWS.it;
- return `<section class="nws" id="news"><div class="w"><div class="t"><small>NEWS</small><h2>${NEWS.h[l]}</h2></div><button type="button" class="nf" data-news><span class="im"><img src="img/${f.img}" alt="" loading="lazy"></span><span class="tx2">${dt(f)}<b>${f[l][0]}</b><span class="ex">${f[l][1]}</span><span class="go">${NEWS.m[l]}</span></span></button>${o.length?`<ul class="nl">${o.map(x=>`<li><a href="${x.u}"${x.u.endsWith(".pdf")?' target="_blank" rel="noopener"':""}>${dt(x)}<b>${x[l][0]}</b><span class="ex">${x[l][1]}</span></a></li>`).join("")}</ul>`:""}</div></section>`}
-document.addEventListener("click",e=>{if(e.target.closest("[data-news]"))popup(true)});
+{d:"2026-12-31",img:"panel-ba.jpg",ba:{ko:["설치 전","설치 후"],zh:["安装前","安装后"],en:["Before","After"]},pop:PANEL,ko:["스텐복합판넬 적용을 통한 식품공장 위생환경 개선","국내 김치 제조공장의 절임실, 내포장실, 위생전실에 SUS304 스텐복합판넬을 공급하였습니다. 기존 벽체의 부식, 도장 박리 및 오염 문제를 개선합니다."],zh:["以不锈钢复合板改善食品工厂卫生环境","为韩国一家泡菜工厂的腌制间、内包装间和卫生前室供应SUS304不锈钢复合板，改善原有墙体的腐蚀、漆面脱落和污染问题。"],en:["Better hygiene in food plants with stainless sandwich panels","We supplied SUS304 stainless sandwich panels for the brining room, inner packing room and hygiene anteroom of a kimchi plant in Korea, addressing corroded walls and peeling paint."]},
+{d:"2026-12-30",img:"pop-steam.jpg",pop:POP,ko:["국내 대기업 DS식품 스팀 여과 필터 추가 수주","2026년 11월 생산라인 설치를 마친 뒤, 현장에서 확인한 효과를 바탕으로 12월 추가 발주가 이루어졌습니다. 2027년 1월 추가 설치할 예정입니다."],zh:["韩国大型企业DS食品追加订购蒸汽过滤器","2026年11月完成生产线安装后，基于现场的良好效果，12月获得追加订购，计划于2027年1月追加安装。"],en:["DS Food places a repeat order for our steam filters","After installation on the production line in November 2026, the results on site led to a repeat order in December. Further units will be installed in January 2027."]}]};
+function news(l){return `<section class="nws" id="news"><div class="w"><div class="t"><small>NEWS</small><h2>${NEWS.h[l]}</h2></div><div class="nfs">${NEWS.it.map((x,i)=>`<button type="button" class="nf" data-news="${i}"><span class="im"><img src="img/${x.img}" alt="" loading="lazy">${x.ba?x.ba[l].map(t=>`<span class="ba">${t}</span>`).join(""):""}</span><span class="tx2"><span class="nd">${!i&&Date.now()-new Date(x.d)<5184e6?'<span class="nw1">NEW</span>':""}<time datetime="${x.d}">${x.d.replace(/-/g,".")}</time></span><b>${x[l][0]}</b><span class="ex">${x[l][1]}</span><span class="go">${NEWS.m[l]}</span></span></button>`).join("")}</div></div></section>`}
+document.addEventListener("click",e=>{const n=e.target.closest("[data-news]");if(n)popup(true,NEWS.it[n.dataset.news].pop)});
 let sent=false,saved={};
 const FS=()=>{const o={};document.querySelectorAll("#cf [id]").forEach(e=>{if(e.type==="file"||e.classList.contains("er"))return;o[e.id]=/radio|checkbox/.test(e.type)?e.checked:e.value});return o};
 const PG=h=>{h=h.split("?")[0].slice(1);return h==="about"||h==="contact"||h==="care"||SL.includes(h)&&!OFF[h]?h:"home"};
@@ -766,7 +773,7 @@ function reveal(){
   if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver" in window))return;
   io&&io.disconnect();
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
-  const box=".pl,.bg,.bls,.gp,.nl";
+  const box=".pl,.bg,.bls,.gp,.nfs";
   const els=[...document.querySelectorAll("#stage section:not(.hero):not(.sh) .w>*,#stage .pl>li,#stage .bg>*,#stage .bls>a,#stage .gp>*")].filter(e=>!e.matches(box));
   const n=new Map();
   for(const e of els){
