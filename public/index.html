@@ -147,7 +147,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 <style>
 .ft{background:#121318;color:#b9bcc4;padding:56px 0 28px;font-size:15px}
 .ft>.w:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:32px}
-.fa{display:flex;gap:14px;align-items:flex-start}
+.fa>svg{margin-top:-3px;flex:none}.fa{display:flex;gap:14px;align-items:flex-start}
 .fa b{display:block;font:900 24px/1 Inter,sans-serif;letter-spacing:.07em;color:#fff}
 .fa .tr{display:block;font:800 11px/1 Inter,sans-serif;letter-spacing:.52em;color:var(--gold);margin-top:6px}
 .fa p{margin:14px 0 0;font:600 11.5px/1.4 Inter,sans-serif;letter-spacing:.18em;color:#8a8e97}
@@ -475,19 +475,19 @@ en:{brand:"Hanga Trading",ann:"Korea +82 31-308-8989 · WeChat hangelita88 · Ko
 names:["Red centered","Navy & gold","Left + business bar","Slider","Giant outline type"],
 notes:["Brand red leads. Closest to your reference: bar, big centered title on photo, outline button.","Like the back of your card: deep navy bar with gold accents, leading with Korea · China · Global.","Title on the left, five-business bar overlapping the photo bottom.","Three photos and messages rotate: equipment, automation, consulting.","Giant HANGA outline letters behind and a 30-year badge for the strongest brand presence."]}};
 for(const l in X)Object.assign(T[l],X[l]);
-const LOGO=s=>`<svg width="${s}" height="${Math.round(s*202/142)}" viewBox="0 0 142 202" aria-hidden="true"><path fill="#df1f22" d="M0 18 45 0V182L0 202zM97 18 142 0V182L97 202z"/><path fill="#c0933e" d="M0 120 142 48V100L0 175z"/></svg>`;
+const LOGO=s=>`<svg width="${s}" height="${Math.round(s*189/142)}" viewBox="0 0 142 189" aria-hidden="true"><path fill="#df1f22" d="M0 23 47 0V166L0 189zM95 23 142 0V166L95 189z"/><path fill="#c0933e" d="M0 106 142 37V92L0 160z"/></svg>`;
 const EN=T.en.cats.map(c=>c[0]);
 const ACC=["#c63a2f","#a8873f","#c63a2f","#c63a2f","#c63a2f"];
 const NAVY=["#1b1e27","#1b1e27","#1b1e27","#1b1e27","#16171b"];
 const LG=c=>`<div class="lg ${c}" role="group" aria-label="Language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="zh">中文</button><button type="button" data-l="en">EN</button></div>`;
 const S=(p)=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const IC=['<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>','<path d="M4 5h16v11H9l-4 4z"/><path d="M8 10h8"/>','<path d="M4 5h7v15H4zM13 5h7v15h-7z"/>'];
-function head(d,v){return `<header class="hd"><div class="w"><a class="wm" href="#home" aria-label="HANGA TRADING · HANGA TECH">${LOGO(40)}<span><b>HANGA</b><span class="tr">TRADING</span></span><span class="tc">HANGA <i>TECH</i></span></a>
+function head(d,v){return `<header class="hd"><div class="w"><a class="wm" href="#home" aria-label="HANGA TRADING · HANGA TECH">${LOGO(35)}<span><b>HANGA</b><span class="tr">TRADING</span></span><span class="tc">HANGA <i>TECH</i></span></a>
 <form class="sr" onsubmit="return false"><input id="q" type="search" placeholder="${d.search}" aria-label="search"><button type="submit" aria-label="search">${S('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>')}</button></form>
 <div class="ic">${d.ic.map((t,i)=>`<a href="${i<2?"#contact":"/catalog.pdf"}"${i==2?' target="_blank" rel="noopener"':""}>${S(IC[i])}<span>${t}</span></a>`).join("")}</div>${LG("lg2")}<div class="ann">${d.ann}</div></div></header>
 <div class="mn"><div class="w"><nav>${d.menu.map((m,i)=>{const h=i?SL[i-1]:"about";return OFF[h]?"":`<a href="#${h}"${page===h?' aria-current="page"':""}>${m}</a>`}).join("")}${CARE.menu&&lang==="ko"?`<a href="#care"${page==="care"?' aria-current="page"':""}>${CARE.nav}</a>`:""}</nav><a class="cbt" href="#contact"${page==="contact"?' aria-current="page"':""}>${d.C.btn}</a>${LG("")}</div></div>
 <div class="fl"><a href="tel:+82313088989">${S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}${d.call}</a><a href="#contact">${S(IC[1])}WeChat</a></div>`}
-function foot(d){return `<footer class="ft"><div class="w"><div class="fa">${LOGO(48)}<div><b>HANGA</b><span class="tr">TRADING</span><p>FOOD · EQUIPMENT · GLOBAL SOURCING</p></div></div>
+function foot(d){return `<footer class="ft"><div class="w"><div class="fa">${LOGO(35)}<div><b>HANGA</b><span class="tr">TRADING</span><p>FOOD · EQUIPMENT · GLOBAL SOURCING</p></div></div>
 <div class="fc"><div><em>${d.f[0]}</em><span>HANGA TRADING</span></div><div><em>${d.f[1]}</em><span>青岛韩嘉行国际贸易有限公司</span></div><div><em>${d.f[2]}</em><span class="ad">${d.addr}</span></div></div>
 <div class="fc"><div><em>Korea</em><span>+82 31-308-8989</span></div><div><em>E-mail</em><span>hangelita@hanmail.net</span></div><div><em>WeChat</em><span>hangelita88</span></div></div></div>
 <div class="w fb">© 2026 HANGA TRADING · ${d.ceo}</div></footer>`}
