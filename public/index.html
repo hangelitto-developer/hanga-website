@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>한가트레이딩 HANGA TRADING</title>
-<meta name="description" content="식품공장 가공·포장설비, 공장 기자재, 소모품, 공장 컨설팅. 한국 본사 · 중국 칭다오 법인. 한국어 · 中文 · English 상담.">
+<title>한가트레이딩 | 식품공장 설비·기자재·소모품·컨설팅 HANGA TRADING</title>
+<meta name="description" content="식품가공·포장설비, 여과기, 스테인리스 복합판넬, 스팀 여과 필터, 니트릴 장갑 등 식품공장에 필요한 설비·기자재·소모품을 공급하고 공장 컨설팅을 합니다. 한국 본사, 중국 칭다오 법인.">
+<link rel="canonical" href="https://hangatrading.com/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://hangatrading.com/#org", "name": "한가트레이딩", "alternateName": ["HANGA TRADING", "한가테크", "HANGA TECH"], "url": "https://hangatrading.com/", "logo": "https://hangatrading.com/icon-512.png", "image": "https://hangatrading.com/og.png", "description": "식품가공·포장설비, 여과기, 스테인리스 복합판넬, 스팀 여과 필터, 니트릴 장갑 등 식품공장에 필요한 설비·기자재·소모품을 공급하고 공장 컨설팅을 합니다. 한국 본사, 중국 칭다오 법인.", "email": "hangelita@hanmail.net"}, {"@type": "WebSite", "@id": "https://hangatrading.com/#site", "name": "한가트레이딩", "alternateName": "HANGA TRADING", "url": "https://hangatrading.com/", "inLanguage": ["ko", "zh-CN", "en"], "publisher": {"@id": "https://hangatrading.com/#org"}}]}</script>
+<script>document.documentElement.classList.add("js")</script>
 <meta name="theme-color" content="#1b1e27">
 <!-- 링크 미리보기 (카카오톡·문자·페이스북) -->
 <meta property="og:type" content="website">
@@ -30,6 +33,7 @@
 <link rel="stylesheet" href="/fonts/pretendard/pretendard.css">
 <link rel="stylesheet" href="/fonts/google/google.css">
 <style>
+.js #seo{display:none}
 :root{color-scheme:light;--acc:#c63a2f;--navy:#1b1e27;--gold:#b5944d;--red:#c63a2f;--f:"Pretendard Variable",Pretendard,"Noto Sans SC",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:#fff;color:#1a1a1a;font:16px/1.55 var(--f);word-break:keep-all;overflow-x:clip}
@@ -435,7 +439,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 @media(max-width:800px){.nf{grid-template-columns:1fr;min-height:0}.nf .im{height:300px}}
 @media(prefers-reduced-motion:reduce){.nf .im img{transition:none}.nf:hover .im img{transform:none}}
 </style>
-<main id="stage"></main>
+<!-- 검색 로봇용 본문: 화면 글(T)과 품목이 바뀌면 여기도 같이 고칠 것. 일반 방문자에게는 바로 실제 화면으로 바뀜 -->
+<main id="stage"><div id="seo"><h1>한가트레이딩 HANGA TRADING</h1><p>식품가공·포장설비, 여과기, 스테인리스 복합판넬, 스팀 여과 필터, 니트릴 장갑 등 식품공장에 필요한 설비·기자재·소모품을 공급하고 공장 컨설팅을 합니다. 한국 본사, 중국 칭다오 법인.</p><h2><a href="#processing">식품가공·포장설비</a></h2><p>자동포장기, 산업용 스팀 컨벡션 오븐, 밀폐형 가열·교반 탱크, 자동 교반 가열솥, 산업용 경사식 조리솥, 여과기, 맞춤 제작 식품용 보관탱크</p><h2><a href="#materials">공장 기자재</a></h2><p>스테인리스 복합판넬, 스테인리스 위생문, 세척용 릴호스, 유량계, 스팀 여과 하우징 필터, 버터플라이 밸브·밸브류, 이동용 대차·선반, 실험실 미세저울</p><h2><a href="#consumables">식품공장 소모품</a></h2><p>니트릴·PU 장갑, 스트레치필름·기계식 테이프, 카트리지 필터</p><h2><a href="#consulting">식품공장 컨설팅</a></h2><p>공장 신설·증설 기획, 공정 설계·레이아웃, 생산성 향상·원가절감, 작업인원 효율화, 맞춤형 설비 발굴·소싱</p><p><a href="#about">회사 소개</a> <a href="#contact">상담 및 견적문의</a> <a href="/catalog.pdf">카탈로그</a></p></div></main>
 
 <script>
 {
@@ -761,7 +766,7 @@ function render(){
   r.setProperty("--acc",ACC[v]);r.setProperty("--navy",NAVY[v]);
   document.documentElement.lang=lang==="zh"?"zh-CN":lang;
   const pn=page==="about"?d.menu[0]:page==="contact"?d.C.btn:page==="care"?CARE.nav:SL.includes(page)?d.cats[SL.indexOf(page)][0]:"";
-  document.title=pn?`${pn} | ${d.brand}`:`${d.brand} HANGA TRADING`;
+  document.title=pn?`${pn} | ${d.brand}`:lang==="ko"?"한가트레이딩 | 식품공장 설비·기자재·소모품·컨설팅 HANGA TRADING":`${d.brand} HANGA TRADING`;
   saved={...saved,...FS()};
   document.getElementById("stage").innerHTML=head(d,v)+(SL.includes(page)?bizPage(d,lang,SL.indexOf(page))+cta(d):page==="about"?aboutPage(d,lang)+cta(d):page==="contact"?contactPage(d):page==="care"?carePage(d):hero(d,v)+biz(d,lang)+news(lang)+about(d)+proc(d)+cta(d))+foot(d);
   for(const k in saved){const e=document.getElementById(k);if(e&&e.closest("#cf")){if(/radio|checkbox/.test(e.type))e.checked=saved[k];else e.value=saved[k]}}
