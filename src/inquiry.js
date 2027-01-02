@@ -120,7 +120,7 @@ ${problems.length ? `<p style="color:#b3261e">확인 필요:<br>${problems.map(e
 
 
 
-async function sendMail(env, { to, subject, html, reply_to }) {
+export async function sendMail(env, { to, subject, html, reply_to }) {
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",

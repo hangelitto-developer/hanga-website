@@ -1,7 +1,11 @@
 // Cloudflare Worker 진입점
 // - /api/inquiry : 상담·견적문의 접수 (src/inquiry.js)
+// - /admin, /api/admin/* : 직원용 관리자 페이지 (src/admin.js)
+// - /zh : 중국어 주소 (src/zh.js)
 // - 그 밖의 주소  : public/ 폴더의 정적 파일 (index.html)
 import { onRequestPost } from "./inquiry.js";
+import { zhPage } from "./zh.js";
+import { onAdmin, adminPage } from "./admin.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -12,6 +16,10 @@ export default {
       }
       return onRequestPost({ request, env, waitUntil: p => ctx.waitUntil(p) });
     }
+    if (url.pathname.startsWith("/api/admin/")) return onAdmin({ request, env, waitUntil: p => ctx.waitUntil(p) });
+    if (/^\/admin(\.html)?\/?$/.test(url.pathname)) return adminPage(request, env);
+    if (url.pathname === "/zh/") return Response.redirect(new URL("/zh", url), 301);
+    if (url.pathname === "/zh") return zhPage(request, env);
     if (url.pathname.startsWith("/video/")) return video(request, env);
     return env.ASSETS.fetch(request);
   }
