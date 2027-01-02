@@ -392,6 +392,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .urg{background:#1b1e27;color:#fff;padding:20px 24px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px}.urg b{display:block;font-size:17px}.urg p{margin:2px 0 0;color:#c9ccd3;font-size:15px}.urg a{font:800 24px/1.2 Inter,var(--f)}
 .pvw{margin:0;background:#f3e6c4;color:#1b1e27;text-align:center;font-size:15px;font-weight:700;padding:10px 16px}.fm .er:empty{display:none}.cok{background:#fff;padding:48px 32px}.cok h3{font-size:26px;margin:0 0 12px}.cok p{font-size:17px;line-height:1.75;color:#4a4f57;margin:0 0 24px}.cok button{min-height:52px;padding:0 24px;border:1.5px solid #1b1e27;background:none;color:inherit;font-weight:700;font-size:16px}
 @media(min-width:900px) and (max-width:1200px){.mn nav a{padding-left:8px;padding-right:8px;font-size:14.5px}}
+.spl{margin:18px 0 0;font-size:clamp(16.5px,1.5vw,19px);line-height:1.75;max-width:44em}.spn{margin:0;padding:18px 20px 18px 38px;background:#fff;border-left:4px solid var(--red);font-size:15.5px;line-height:1.8;color:#333}.spg{font-size:20px;font-weight:800;margin:36px 0 18px;padding-bottom:12px;border-bottom:2px solid #1b1e27}#spf>.spg:first-child{margin-top:0}.spg i,.sphw i{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:800 16px/1 Inter,sans-serif;margin-right:10px}.sphw{background:#fff;padding:clamp(36px,4.5vw,60px) 0}.sphw h2{font-size:clamp(24px,2.4vw,32px);font-weight:800;margin:0 0 24px}.sphw ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}.sphw li{display:flex;align-items:flex-start;border-top:2px solid #1b1e27;padding-top:18px}.sphw b{display:block;font-size:18.5px;line-height:30px;margin-bottom:4px}.sphw span{font-size:16px;line-height:1.65;color:#4a4f57}.sphw p{margin:24px 0 0;font-size:15.5px;line-height:1.65;color:#4a4f57}@media(max-width:760px){.sphw ol{grid-template-columns:1fr;gap:16px}}
+.sph{font-size:14.5px;color:#5d626a;margin:-10px 0 0;line-height:1.6}.spm{margin-bottom:22px}#spf details{margin-top:8px}
 .lim{color:#5d626a;font-size:14.5px;line-height:1.7;margin:18px 0 0}
 @media(max-width:900px){.ch .w,.cf>.w{grid-template-columns:1fr}.rl ul{grid-template-columns:1fr}.rl li.ln{width:2px;height:22px;justify-self:center}.fv{grid-template-columns:1fr}.fv li{display:grid;grid-template-columns:40px minmax(0,1fr);padding:16px 0;border-bottom:1px solid #d9dde2}.fv li::before{grid-row:1/3}.fv b{margin:0 0 2px}.pb div{grid-template-columns:1fr;gap:4px;padding:16px 0}.cf .fw{order:-1}.cf .fm{order:0}}
 @media(max-width:560px){.ch .bts a{flex:1;padding:0 10px;font-size:16px}}
@@ -739,6 +741,56 @@ document.addEventListener("submit",e=>{if(e.target.id!=="caref")return;e.prevent
  .then(()=>{CARE.sent=true;const w=document.querySelector("#cform .fw");if(!w)return;w.innerHTML=careForm();$("cok").scrollIntoView({block:"center"});$("cok").focus({preventScroll:true})})
  .catch(()=>{btn.disabled=false;btn.textContent=old;es.textContent="전송하지 못했습니다. 잠시 후 다시 시도하시거나 "+CARE.tel+"로 전화해 주세요."})});
 
+// 중국 업체 자료 접수(#submit). 메뉴에는 없고 주소로만 열림. 접수는 비공개 저장, 자동 공개 없음. 한국어는 내부 확인용(영어 선택 시 중국어로 표시)
+const SUP={sent:false,zh:{nav:"产品与技术推荐",h:"产品与技术推荐",ld:"欢迎中国食品机械与食品工厂相关企业，向韩嘉行介绍贵公司的新产品与新技术。",ld2:"无需注册，填写表格即可提交。",
+how:"三步完成提交",hs:[["填写公司信息","公司名称、联系人，以及电话或微信号"],["介绍产品","选择类别，写明产品名称、主要功能和优势，中文即可"],["上传资料并提交","上传图片或产品目录，勾选同意后点击“提交资料”"]],hn:"带 * 的为必填项。建议提前准备：产品图片、产品目录（PDF）、主要规格。",
+st:"提交后的流程",s:[["韩嘉行审核","由我们的工作人员确认资料内容"],["编辑与翻译","整理并翻译成韩文"],["批准后发布","经内部批准后，才会在网站上介绍"]],
+nt:["提交的资料不会自动公开。","价格、联系人及联系方式仅供内部参考，不会公开。","提交资料不代表一定会发布或采购。"],
+g:["公司信息","产品信息","上传资料"],co:"公司名称",web:"公司网站",nm:"联系人",ph:"电话",wx:"微信号",em:"邮箱",cp:"电话和微信号，请至少填写一项。",
+cat:"产品类别",sel:"请选择",cs:["食品加工设备","包装设备","自动化·机器人","工厂材料与配件","工厂耗材","新技术·其他"],prd:"设备或产品名称",ft:"技术特点与优势",ftp:"例如：主要功能、适用食品、产能、规格，以及与现有设备的不同之处",pr:"参考价格（选填，不公开）",
+vd:"视频链接（选填）",vdp:"视频文件较大时，请填写链接，或通过微信 hangelita88 发送。",fl:"图片与产品资料",flp:"JPG、PNG、PDF、Word、Excel，最多5个，每个不超过10MB",
+a1:"我同意韩嘉行收集和使用上述个人信息。",a2:"我确认有权提供以上资料，并同意韩嘉行将其编辑、翻译后，用于网站介绍及宣传。",pvs:"查看个人信息说明",pv:"收集项目：公司名称、联系人、电话、微信号、邮箱<br>使用目的：审核资料及联系合作事宜<br>保存地点：韩国境内的服务器<br>如需查询或删除，请联系 hangelita@hanmail.net",
+send:"提交资料",ing:"正在提交…",req:"此项为必填",ag:"请勾选同意",big:"请上传 JPG、PNG、PDF、Word、Excel 文件，最多5个，每个不超过10MB。",fail:"提交失败。请稍后重试，或通过微信 hangelita88 联系我们。",ok:"资料已提交",okp:"感谢您的推荐。我们审核资料后，如需进一步了解，将与您联系。",again:"继续提交其他产品"},
+ko:{nav:"기술·제품 제안",h:"기술·제품 제안",ld:"중국의 식품기계·식품공장 관련 업체가 신제품과 신기술을 한가트레이딩에 소개하는 페이지입니다.",ld2:"회원가입 없이 양식만 작성하면 됩니다.",
+how:"3단계로 접수하기",hs:[["업체 정보 입력","회사명, 담당자, 전화번호나 위챗 ID"],["제품 소개 작성","분류를 고르고 제품명, 주요 기능과 장점을 중국어로 작성"],["자료 첨부 후 보내기","사진이나 카탈로그를 올리고, 동의에 체크한 뒤 '자료 보내기' 누르기"]],hn:"* 표시는 필수 항목입니다. 미리 준비하면 좋은 자료: 제품 사진, 카탈로그(PDF), 주요 규격",
+st:"접수 후 진행 순서",s:[["한가트레이딩 검토","담당 직원이 자료 내용을 확인"],["편집·번역","내용을 정리하고 한국어로 번역"],["승인 후 게시","내부 승인을 거친 자료만 홈페이지에 소개"]],
+nt:["접수한 자료는 자동으로 공개되지 않습니다.","가격, 담당자, 연락처는 내부에서만 보고 공개하지 않습니다.","자료를 접수해도 게시나 구매가 확정되는 것은 아닙니다."],
+g:["업체 정보","제품 정보","자료 첨부"],co:"회사명",web:"회사 홈페이지",nm:"담당자",ph:"전화번호",wx:"위챗 ID",em:"이메일",cp:"전화번호와 위챗 중 하나는 꼭 적어 주세요.",
+cat:"제품 분류",sel:"선택해 주세요",cs:["식품가공설비","포장설비","자동화·로봇","공장 기자재","공장 소모품","신기술·기타"],prd:"설비 또는 제품명",ft:"기술 특징 및 장점",ftp:"예: 주요 기능, 적용 식품, 생산량, 규격, 기존 설비와 다른 점",pr:"참고 가격 (선택, 비공개)",
+vd:"영상 링크 (선택)",vdp:"영상 파일이 크면 링크를 적거나 위챗 hangelita88로 보내 주세요.",fl:"사진·제품 자료",flp:"JPG, PNG, PDF, Word, Excel, 5개까지, 하나에 10MB 이하",
+a1:"한가트레이딩이 위 개인정보를 수집·이용하는 데 동의합니다.",a2:"자료를 제공할 권리가 있으며, 한가트레이딩이 편집·번역해 홈페이지 소개와 홍보에 사용하는 데 동의합니다.",pvs:"개인정보 안내 보기",pv:"수집 항목: 회사명, 담당자, 전화번호, 위챗 ID, 이메일<br>이용 목적: 자료 검토 및 협력 관련 연락<br>보관 장소: 한국 내 서버<br>조회나 삭제 요청: hangelita@hanmail.net",
+send:"자료 보내기",ing:"보내는 중…",req:"필수 항목입니다",ag:"동의해 주세요",big:"JPG, PNG, PDF, Word, Excel 파일만 5개까지, 하나에 10MB 이하로 올려 주세요.",fail:"전송하지 못했습니다. 잠시 후 다시 시도하시거나 위챗 hangelita88로 연락해 주세요.",ok:"자료가 접수되었습니다",okp:"감사합니다. 자료를 검토한 뒤 더 확인할 내용이 있으면 연락드리겠습니다.",again:"다른 제품 보내기"}};
+const supT=()=>SUP[lang]||SUP.zh;
+function supPage(d){const x=supT(),q='<span class="rq">*</span>',er=id=>`<div class="er" id="e-${id}"></div>`,
+ F=(id,l,o={})=>`<div class="fd"><label class="l" for="${id}">${l}${o.r?q:""}</label><input type="${o.t||"text"}" id="${id}" maxlength="${o.m||200}"${o.a?` autocomplete="${o.a}"`:""}${o.r?" data-rq":""}>${er(id)}</div>`;
+ return `<section class="sh"><div class="w"><div class="bc2"><a href="#home">${d.ap.home}</a> › ${x.nav}</div><div class="tg2" style="margin-bottom:14px">PRODUCT &amp; TECHNOLOGY</div><h1>${x.h}</h1><p class="spl">${x.ld}<br>${x.ld2}</p></div></section>
+${SUP.sent?"":`<section class="sphw"><div class="w"><h2>${x.how}</h2><ol>${x.hs.map((a,i)=>`<li><i>${i+1}</i><div><b>${a[0]}</b><span>${a[1]}</span></div></li>`).join("")}</ol><p>${x.hn}</p></div></section>`}
+<section class="cf"><div class="w"><div><h2 class="cft">${x.st}</h2><ol>${x.s.map(a=>`<li><b>${a[0]}</b><span>${a[1]}</span></li>`).join("")}</ol><ul class="spn">${x.nt.map(a=>`<li>${a}</li>`).join("")}</ul></div>
+<div class="fw">${SUP.sent?`<div class="cok" id="spok" tabindex="-1"><h3>${x.ok}</h3><p>${x.okp}</p><button type="button" id="spagain">${x.again}</button></div>`:`<form id="spf" class="fm" novalidate>
+<h3 class="spg"><i>1</i>${x.g[0]}</h3><div class="g2">${F("s-co",x.co,{r:1,a:"organization"})}${F("s-web",x.web,{a:"url"})}${F("s-nm",x.nm,{r:1,m:100,a:"name"})}${F("s-em",x.em,{t:"email",a:"email"})}${F("s-ph",x.ph,{t:"tel",m:40,a:"tel"})}${F("s-wx",x.wx,{m:60})}</div><p class="sph">${x.cp}</p>
+<h3 class="spg"><i>2</i>${x.g[1]}</h3><div class="g2"><div class="fd"><label class="l" for="s-cat">${x.cat}${q}</label><select id="s-cat" data-rq><option value="">${x.sel}</option>${x.cs.map((c,i)=>`<option value="${i+1}">${c}</option>`).join("")}</select>${er("s-cat")}</div>${F("s-prd",x.prd,{r:1,m:150})}</div>
+<div class="fd spm"><label class="l" for="s-ft">${x.ft}${q}</label><textarea id="s-ft" maxlength="3500" placeholder="${x.ftp}" data-rq></textarea>${er("s-ft")}</div><div class="spm">${F("s-pr",x.pr)}</div>
+<h3 class="spg"><i>3</i>${x.g[2]}</h3><label class="l" for="s-fl">${x.fl}</label><div class="fl2"><input type="file" id="s-fl" multiple accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx"><span>${x.flp}</span></div>${er("s-fl")}
+<div class="spm" style="margin-top:22px">${F("s-vd",x.vd,{m:500})}<p class="sph" style="margin:8px 0 0">${x.vdp}</p></div>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" id="s-hp" tabindex="-1" autocomplete="off"></label></div>
+<label class="ag"><input type="checkbox" id="s-a2"><span>${x.a2}${q}</span></label>${er("s-a2")}<label class="ag"><input type="checkbox" id="s-a1"><span>${x.a1}${q}</span></label>${er("s-a1")}<details><summary>${x.pvs}</summary><p>${x.pv}</p></details>
+<button class="sb" type="submit">${x.send}</button><div class="er" id="e-s-send" role="alert" style="text-align:center"></div></form>`}</div></div></section>`}
+document.addEventListener("click",e=>{if(e.target.closest("#spagain")){SUP.sent=false;render();document.getElementById("spf").scrollIntoView({block:"start"})}});
+document.addEventListener("submit",e=>{if(e.target.id!=="spf")return;e.preventDefault();const F=e.target,x=supT(),$=id=>document.getElementById(id),g=id=>$(id).value.trim();let bad=null;
+ const chk=(id,ok,msg)=>{$("e-"+id).textContent=ok?"":msg;if(!ok&&!bad)bad=$(id)};
+ F.querySelectorAll("[data-rq]").forEach(i=>{chk(i.id,i.value.trim()!=="",x.req);if(i.id==="s-nm")chk("s-ph",!!(g("s-ph")||g("s-wx")),x.cp)});
+ const fl=[...$("s-fl").files];
+ chk("s-fl",fl.length<=5&&fl.every(f=>f.size<=10485760&&/\.(jpe?g|png|pdf|docx?|xlsx?)$/i.test(f.name)),x.big);
+ for(const a of["s-a2","s-a1"])chk(a,$(a).checked,x.ag);
+ if(bad){bad.focus();return}
+ const k=+g("s-cat")-1,L=[["제품 분류",SUP.ko.cs[k]+" / "+SUP.zh.cs[k]],["설비·제품명",g("s-prd")],["회사 홈페이지",g("s-web")],["참고 가격(비공개)",g("s-pr")],["영상 링크",g("s-vd")],["자료 편집·홍보 사용 동의","동의함 (2027-01 문구)"],["기술 특징·장점","\n"+g("s-ft")]].filter(a=>a[1]).map(a=>a[0]+": "+a[1]).join("\n");
+ const fd=new FormData(),V={inquiry_type:"중국 업체 자료 접수",category:"supplier",product:g("s-prd"),company:g("s-co"),name:g("s-nm"),phone:g("s-ph")||"위챗 "+g("s-wx"),wechat:g("s-wx"),email:g("s-em"),message:L,website:g("s-hp"),agree:"1",lang:lang==="ko"?"ko":"zh"};
+ for(const n in V)fd.append(n,V[n]);fl.forEach(f=>fd.append("files",f));
+ const b=F.querySelector(".sb"),es=$("e-s-send");b.disabled=true;b.textContent=x.ing;es.textContent="";
+ fetch("/api/inquiry",{method:"POST",body:fd}).then(r=>r.json().catch(()=>({})).then(j=>{if(!r.ok||!j.ok)throw 0}))
+ .then(()=>{F.remove();for(const n in saved)if(n.startsWith("s-"))delete saved[n];SUP.sent=true;if(page!=="submit")return;render();$("spok").scrollIntoView({block:"center"});$("spok").focus({preventScroll:true})})
+ .catch(()=>{b.disabled=false;b.textContent=x.send;es.textContent=x.fail})});
+
 // 첫 화면 소식 팝업. 끄려면 on:false. 소식을 바꿀 때 id도 바꾸면 "오늘 하루 보지 않기"를 누른 사람에게도 새로 뜸
 const POP={on:true,id:"steam-2026-12",img:"pop-steam.jpg",
 ko:{k:"HANGA TECH · STEAM FILTER",h:"국내 대기업 DS식품 스팀 여과 필터 추가 수주",p:["한가테크의 스팀 여과 필터가 국내 대기업인 DS식품의 생산라인에 적용되어 우수한 효과를 보이고 있습니다.","스팀 배관에 설치된 본 제품은 스팀 내 녹 입자, 스케일 등 각종 이물질을 효과적으로 제거할 뿐만 아니라, 안정적인 스팀 공급을 통해 스팀 품질 및 생산공정 효율 향상에도 기여하고 있습니다."],b:"2026년 10월 첫 발주를 시작으로 11월 설치를 완료하였으며, 현장에서의 우수한 적용 효과를 바탕으로 12월 추가 발주가 이루어져 2027년 1월 추가 설치 예정입니다.",e:"한가트레이딩은 식품 제조현장에 대한 전문성과 풍부한 경험을 바탕으로 고객의 품질 향상과 생산공정 효율화를 위한 최적의 솔루션을 제공합니다.",q:"제품·기술 상담",t:"010-2330-6183",d:"오늘 하루 보지 않기",c:"닫기"},
@@ -750,7 +802,7 @@ ko:{k:"SUS304 스텐복합판넬",h:"스텐복합판넬 적용을 통한 식품�
 zh:{k:"SUS304不锈钢复合板",h:"以不锈钢复合板改善食品工厂卫生环境",p:["以上视频根据韩国一家泡菜工厂的实际施工现场制作，对比安装前后。（字幕为韩文：설치 전 = 安装前，설치 후 = 安装后）","让老旧食品工厂焕然一新，打造更洁净、更卫生的生产环境。","我们为韩国一家泡菜工厂的腌制间、内包装间和卫生前室供应了SUS304不锈钢复合板。","针对食品车间长期接触盐分和水分的特点，改善原有墙体的腐蚀、漆面脱落和污染问题，帮助营造更舒适、更卫生的生产环境。"],fh:"主要效果",f:["采用SUS304，耐腐蚀、耐用","便于清洗和卫生管理","改善原有墙体腐蚀和漆面脱落","利用原有墙体，高效改造","改善HACCP设施卫生环境","车间内部整洁、现代"],s:[["适用场所","泡菜、肉类加工、水产加工、酱料、即食食品（HMR）及各类食品饮料工厂"]],e:"从选材、供货到施工，我们根据客户的生产环境和现场条件提供合适的方案。",q:"产品与施工咨询",t:"+82 10-2330-6183",c:"关闭"},
 en:{k:"SUS304 stainless sandwich panels",h:"Better hygiene in food plants with stainless sandwich panels",p:["The video compares the rooms before and after installation at an actual kimchi plant in Korea. (Korean captions: 설치 전 = before, 설치 후 = after)","Turning an ageing food plant into a cleaner, more hygienic place to work.","Hanga Trading supplied SUS304 stainless sandwich panels for the brining room, inner packing room and hygiene anteroom of a kimchi plant in Korea.","Food plants are constantly exposed to salt and moisture. The panels address corrosion, peeling paint and dirt on existing walls and help create a more pleasant, hygienic workplace."],fh:"Main benefits",f:["Corrosion-resistant, durable SUS304","Easy to wash and keep hygienic","Fixes corroded walls and peeling paint","Efficient remodelling over existing walls","Better hygiene in HACCP facilities","Clean, modern plant interior"],s:[["Suitable for","Kimchi, meat, seafood, sauce, ready-meal and other food and beverage plants"]],e:"From product selection to supply and installation, we offer a solution that fits your production environment and site.",q:"Ask about panels",t:"+82 10-2330-6183",c:"Close"}};
 function popup(force,P=POP){
- const home=!SL.includes(page)&&!["about","contact","care"].includes(page),day=new Date().toDateString();
+ const home=!SL.includes(page)&&!["about","contact","care","submit"].includes(page),day=new Date().toDateString();
  if(!window.HTMLDialogElement||!force&&(!POP.on||!home))return;
  if(!force)try{if(localStorage.getItem("hanga-pop")===POP.id+day)return}catch(e){}
  const x=P[lang]||P.ko,D=document.createElement("dialog");D.id="pop";D.setAttribute("aria-labelledby","poph");
@@ -767,25 +819,26 @@ const NEWS={h:{ko:"구축 사례 및 회사 소식",zh:"项目案例与公司动
 function news(l){return `<section class="nws" id="news"><div class="w"><div class="t"><small>NEWS</small><h2>${NEWS.h[l]}</h2></div><div class="nfs">${NEWS.it.map((x,i)=>`<button type="button" class="nf${x.pair?" wide":""}" data-news="${i}"><span class="im${x.pair?" two":""}">${x.pair?x.pair.map((f,k)=>`<span><img src="img/${f}" alt="" loading="lazy"><i>${x.ba[l][k]}</i></span>`).join(""):`<img src="img/${x.img}" alt="" loading="lazy">`}</span><span class="tx2"><span class="nd">${!i&&Date.now()-new Date(x.d)<5184e6?'<span class="nw1">NEW</span>':""}<time datetime="${x.d}">${x.d.replace(/-/g,".")}</time></span><b>${x[l][0]}</b><span class="ex">${x[l][1]}</span><span class="go">${NEWS.m[l]}</span></span></button>`).join("")}</div></div></section>`}
 document.addEventListener("click",e=>{const n=e.target.closest("[data-news]");if(n){popup(true,NEWS.it[n.dataset.news].pop);if(e.detail)document.getElementById("pop").addEventListener("close",()=>n.blur())}});
 let sent=false,saved={};
-const FS=()=>{const o={};document.querySelectorAll("#cf [id]").forEach(e=>{if(e.type==="file"||e.classList.contains("er"))return;o[e.id]=/radio|checkbox/.test(e.type)?e.checked:e.value});return o};
-const PG=h=>{h=h.split("?")[0].slice(1);return h==="about"||h==="contact"||h==="care"||SL.includes(h)&&!OFF[h]?h:"home"};
+const FS=()=>{const o={};document.querySelectorAll("#cf [id],#spf [id]").forEach(e=>{if(e.type==="file"||e.classList.contains("er"))return;o[e.id]=/radio|checkbox/.test(e.type)?e.checked:e.value});return o};
+const PG=h=>{h=h.split("?")[0].slice(1);return h==="about"||h==="contact"||h==="care"||h==="submit"||SL.includes(h)&&!OFF[h]?h:"home"};
 function pre(h){const m=h.match(/^#contact\?(.+)$/);if(!m)return;const q=new URLSearchParams(m[1]),n=SL.indexOf(q.get("b")),it=n<0?null:ALL(T[lang].B.biz[n])[+q.get("i")];
  history.replaceState(null,"","#contact");if(!it)return;sent=false;saved={...saved,cat:SL[n],prd:it[0]};for(let k=0;k<5;k++)saved["tp"+k]=k===(it[2]||0)}
 let page=PG(location.hash);
 const ids=["a","b","c","d","e"];
 let lang="ko",v=1,timer=0,si=0;
 try{const s=localStorage.getItem("hanga-lang");if(T[s])lang=s}catch(e){}
+if(page==="submit")lang="zh";
 pre(location.hash);
 function go(n){const sl=document.getElementById("sl");if(!sl)return;si=n;[...sl.children].forEach((c,i)=>c.classList.toggle("on",i===n));document.querySelectorAll("[data-s]").forEach((b,i)=>b.setAttribute("aria-current",i===n))}
 function render(){
   const d=T[lang],r=document.documentElement.style;
   r.setProperty("--acc",ACC[v]);r.setProperty("--navy",NAVY[v]);
   document.documentElement.lang=lang==="zh"?"zh-CN":lang;
-  const pn=page==="about"?d.menu[0]:page==="contact"?d.C.btn:page==="care"?CARE.nav:SL.includes(page)?d.cats[SL.indexOf(page)][0]:"";
+  const pn=page==="about"?d.menu[0]:page==="contact"?d.C.btn:page==="care"?CARE.nav:page==="submit"?supT().nav:SL.includes(page)?d.cats[SL.indexOf(page)][0]:"";
   document.title=pn?`${pn} | ${d.brand}`:lang==="ko"?"한가트레이딩 | 식품공장 설비·기자재·소모품·컨설팅 HANGA TRADING":`${d.brand} HANGA TRADING`;
   saved={...saved,...FS()};
-  document.getElementById("stage").innerHTML=head(d,v)+(SL.includes(page)?bizPage(d,lang,SL.indexOf(page))+cta(d):page==="about"?aboutPage(d,lang)+cta(d):page==="contact"?contactPage(d):page==="care"?carePage(d):hero(d,v)+biz(d,lang)+news(lang)+about(d)+proc(d)+cta(d))+foot(d);
-  for(const k in saved){const e=document.getElementById(k);if(e&&e.closest("#cf")){if(/radio|checkbox/.test(e.type))e.checked=saved[k];else e.value=saved[k]}}
+  document.getElementById("stage").innerHTML=head(d,v)+(SL.includes(page)?bizPage(d,lang,SL.indexOf(page))+cta(d):page==="about"?aboutPage(d,lang)+cta(d):page==="contact"?contactPage(d):page==="care"?carePage(d):page==="submit"?supPage(d):hero(d,v)+biz(d,lang)+news(lang)+about(d)+proc(d)+cta(d))+foot(d);
+  for(const k in saved){const e=document.getElementById(k);if(e&&e.closest("#cf,#spf")){if(/radio|checkbox/.test(e.type))e.checked=saved[k];else e.value=saved[k]}}
   document.querySelector(".ann").style.background=v===1?"var(--navy)":"var(--red)";
   document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
   const cu=document.querySelector('nav a[aria-current="page"]');if(cu){const n=cu.closest("nav");n.scrollLeft+=cu.getBoundingClientRect().right-n.getBoundingClientRect().right+16}
@@ -810,7 +863,7 @@ function reveal(){
 render();
 popup();
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("/sw.js").catch(()=>{});
-addEventListener("hashchange",()=>{document.getElementById("pop")?.close();page=PG(location.hash);pre(location.hash);scrollTo(0,0);render()});
+addEventListener("hashchange",()=>{document.getElementById("pop")?.close();page=PG(location.hash);if(page==="submit")lang="zh";pre(location.hash);scrollTo(0,0);render()});
 window.claude?.hot?.snapshot?.(()=>({form:{...saved,...FS()}}));
 document.addEventListener("input",e=>{const x=e.target.closest("#cf [id]");if(x){const er=document.getElementById("e-"+(x.name==="tp"?"tp":x.id));if(er)er.textContent=""}});
 document.addEventListener("submit",e=>{if(e.target.id!=="cf")return;e.preventDefault();const f=T[lang].C.f;let bad=null;
