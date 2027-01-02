@@ -260,7 +260,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 <style>
 .mn .cbt{flex:none;background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;margin-left:8px}
 .mn .cbt[aria-current=page]{background:#1b1e27}
-.mn nav a{padding:17px 13px;font-size:15px}
+.mn nav{gap:clamp(18px,2.3vw,34px)}.mn nav a{position:relative;padding:17px 0;font-size:16px;white-space:nowrap}.mn nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--red)}.mn .ms{display:none}
+@media(max-width:1000px){.mn .ml{display:none}.mn .ms{display:inline}}
+@media(max-width:860px){.mn .cbt{margin-left:22px}.mn nav{gap:8px;justify-content:space-between}.mn nav a{padding:15px 0;font-size:clamp(12.5px,3.75vw,16px);letter-spacing:-.02em}}
 .cp{padding:clamp(48px,6vw,88px) 0 clamp(56px,7vw,96px);background:#f4f5f7}
 .cp>.w{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:start}
 .ci h2{font-size:clamp(24px,2.4vw,30px);line-height:1.4;margin:0 0 20px;font-weight:800}
@@ -394,7 +396,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .cf ol b{display:block;font-size:17px}.cf ol span{color:#5d626a;font-size:15px}.cf ol b,.cf ol span{grid-column:2}
 .urg{background:#1b1e27;color:#fff;padding:20px 24px;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px}.urg b{display:block;font-size:17px}.urg p{margin:2px 0 0;color:#c9ccd3;font-size:15px}.urg a{font:800 24px/1.2 Inter,var(--f)}
 .pvw{margin:0;background:#f3e6c4;color:#1b1e27;text-align:center;font-size:15px;font-weight:700;padding:10px 16px}.fm .er:empty{display:none}.cok{background:#fff;padding:48px 32px}.cok h3{font-size:26px;margin:0 0 12px}.cok p{font-size:17px;line-height:1.75;color:#4a4f57;margin:0 0 24px}.cok button{min-height:52px;padding:0 24px;border:1.5px solid #1b1e27;background:none;color:inherit;font-weight:700;font-size:16px}
-@media(min-width:900px) and (max-width:1200px){.mn nav a{padding-left:8px;padding-right:8px;font-size:14.5px}}
+@media(min-width:861px) and (max-width:1200px){.mn nav a{font-size:15px}}
 .spl{margin:18px 0 0;font-size:clamp(16.5px,1.5vw,19px);line-height:1.75;max-width:44em}.spn{margin:0;padding:18px 20px 18px 38px;background:#fff;border-left:4px solid var(--red);font-size:15.5px;line-height:1.8;color:#333}.spg{font-size:20px;font-weight:800;margin:36px 0 18px;padding-bottom:12px;border-bottom:2px solid #1b1e27}#spf>.spg:first-child{margin-top:0}.spg i,.sphw i{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:800 16px/1 Inter,sans-serif;margin-right:10px}.sphw{background:#fff;padding:clamp(36px,4.5vw,60px) 0}.sphw h2{font-size:clamp(24px,2.4vw,32px);font-weight:800;margin:0 0 24px}.sphw ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}.sphw li{display:flex;align-items:flex-start;border-top:2px solid #1b1e27;padding-top:18px}.sphw b{display:block;font-size:18.5px;line-height:30px;margin-bottom:4px}.sphw span{font-size:16px;line-height:1.65;color:#4a4f57}.sphw p{margin:24px 0 0;font-size:15.5px;line-height:1.65;color:#4a4f57}@media(max-width:760px){.sphw ol{grid-template-columns:1fr;gap:16px}}
 .sph{font-size:14.5px;color:#5d626a;margin:-10px 0 0;line-height:1.6}.spm{margin-bottom:22px}#spf details{margin-top:8px}
 .lim{color:#5d626a;font-size:14.5px;line-height:1.7;margin:18px 0 0}
@@ -491,10 +493,15 @@ const NAVY=["#1b1e27","#1b1e27","#1b1e27","#1b1e27","#16171b"];
 const LG=c=>`<div class="lg ${c}" role="group" aria-label="Language"><button type="button" data-l="ko">한국어</button><button type="button" data-l="zh">中文</button><button type="button" data-l="en">EN</button></div>`;
 const S=(p)=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const IC=['<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>','<path d="M4 5h16v11H9l-4 4z"/><path d="M8 10h8"/>','<path d="M4 5h7v15H4zM13 5h7v15h-7z"/>'];
+// 메뉴 이름: [넓은 화면, 휴대폰·태블릿]. 휴대폰에서도 한 줄에 다 보이게 짧은 이름을 씀. 페이지 제목은 CC의 cats·menu 그대로
+const MN={ko:{about:["회사 소개","회사 소개"],automation:["자동화 설비","자동화"],processing:["식품가공·포장설비","가공·포장"],materials:["공장 기자재","기자재"],consumables:["소모품","소모품"],consulting:["컨설팅","컨설팅"],care:["A/S·기술지원","A/S"]},
+zh:{about:["关于我们","关于我们"],automation:["自动化设备","自动化"],processing:["食品加工·包装设备","加工·包装"],materials:["工厂材料与配件","材料配件"],consumables:["耗材","耗材"],consulting:["工厂咨询","工厂咨询"]},
+en:{about:["About Us","About"],automation:["Automation","Automation"],processing:["Processing & Packaging","Equipment"],materials:["Factory Materials","Materials"],consumables:["Consumables","Supplies"],consulting:["Consulting","Consulting"]}};
+const mnA=h=>{const n=MN[lang][h];return `<a href="#${h}"${page===h?' aria-current="page"':""}>${n[0]===n[1]?n[0]:`<span class="ml">${n[0]}</span><span class="ms">${n[1]}</span>`}</a>`};
 function head(d,v){return `<header class="hd"><div class="w"><a class="wm" href="#home" aria-label="HANGA TRADING · HANGA TECH">${LOGO(35)}<span><b>HANGA</b><span class="tr">TRADING</span></span><span class="tc">HANGA <i>TECH</i></span></a>
 <form class="sr" onsubmit="return false"><input id="q" type="search" placeholder="${d.search}" aria-label="search"><button type="submit" aria-label="search">${S('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>')}</button></form>
 <div class="ic">${d.ic.map((t,i)=>`<a href="${i<2?"#contact":"/catalog.pdf"}"${i==2?' target="_blank" rel="noopener"':""}>${S(IC[i])}<span>${t}</span></a>`).join("")}</div>${LG("lg2")}<div class="ann">${d.ann}</div></div></header>
-<div class="mn"><div class="w"><nav>${d.menu.map((m,i)=>{const h=i?SL[i-1]:"about";return OFF[h]?"":`<a href="#${h}"${page===h?' aria-current="page"':""}>${m}</a>`}).join("")}${CARE.menu&&lang==="ko"?`<a href="#care"${page==="care"?' aria-current="page"':""}>${CARE.nav}</a>`:""}</nav><a class="cbt" href="#contact"${page==="contact"?' aria-current="page"':""}>${d.C.btn}</a>${LG("")}</div></div>
+<div class="mn"><div class="w"><nav>${["about",...SL].filter(h=>!OFF[h]).map(mnA).join("")}${CARE.menu&&lang==="ko"?mnA("care"):""}</nav><a class="cbt" href="#contact"${page==="contact"?' aria-current="page"':""}>${d.C.btn}</a>${LG("")}</div></div>
 <div class="fl"><a href="tel:+82313088989">${S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>')}${d.call}</a><a href="#contact">${S(IC[1])}WeChat</a></div>`}
 function foot(d){return `<footer class="ft"><div class="w"><div class="fa">${LOGO(35)}<div><b>HANGA</b><span class="tr">TRADING</span><p>FOOD · EQUIPMENT · GLOBAL SOURCING</p></div></div>
 <div class="fc"><div><em>${d.f[0]}</em><span>HANGA TRADING</span></div><div><em>${d.f[1]}</em><span>青岛韩嘉行国际贸易有限公司</span></div><div><em>${d.f[2]}</em><span class="ad">${d.addr}</span></div></div>
